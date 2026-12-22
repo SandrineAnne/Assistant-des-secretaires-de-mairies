@@ -1,0 +1,20 @@
+@font-face{font-family:"Bodoni Moda";font-weight:800;font-display:swap;src:url(polices/bodoni-moda-800.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(polices/hanken-grotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(polices/hanken-grotesk-500.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600 800;font-display:swap;src:url(polices/hanken-grotesk-600.woff2) format("woff2")}
+:root{color-scheme:light;--encre:#0f1419;--brique:#a33a22;--ardoise:#1d2b3a;--ocre:#e0a52e;--ocre2:#bc8520;--vert:#1e4a3c;--doux:#515a64;--trait:#d5d8dc;--fond:#f4f5f6;--titre:"Bodoni Moda",Didot,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--encre);font:400 18px/1.55 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);font-weight:800;line-height:1.08;letter-spacing:-.018em;margin:0;text-wrap:balance}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit;text-underline-offset:.18em}img{max-width:100%;display:block;height:auto}b,strong{font-weight:600}
+[hidden]{display:none!important}
+.btn,button{font:600 17px/1.25 "Hanken Grotesk",Arial,sans-serif;min-height:48px;padding:12px 20px;border:2px solid var(--encre);border-radius:4px;background:#fff;color:var(--encre);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,color .15s,transform .1s}
+.btn:hover,button:hover{background:var(--encre);color:#fff}.btn:active,button:active{transform:translateY(1px)}
+.fort{background:var(--brique);border-color:var(--brique);color:#fff}.fort:hover{background:#7f2a17;border-color:#7f2a17}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}h1:focus{outline:0}
+.petit{font-size:16px;color:var(--doux)}.lien{border:0;background:none;padding:6px 0;min-height:44px;text-decoration:underline;font-weight:500}.lien:hover{background:none;color:var(--brique)}
+.barre{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px)}.barre .marque{font-family:var(--titre);font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em}.barre nav{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:500;font-size:17px}.barre nav a{padding:10px 0;text-decoration:none}.barre nav a:hover{text-decoration:underline}
+footer{background:var(--ardoise);color:#fff;padding:clamp(36px,5vw,64px) clamp(16px,4vw,48px)}footer .in{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 56px}footer h2{font-size:36px;grid-column:1/-1}footer p{font-size:17px}footer .petit{color:#c3cbd4;grid-column:1/-1;max-width:90ch;font-size:15.5px}
+dialog{border:0;border-radius:6px;padding:22px;width:min(1000px,94vw);max-height:92vh;overflow:auto;color:inherit}dialog::backdrop{background:#0f1419cc}
+@media(max-width:560px){body{font-size:17px}.barre .marque{font-size:19px;width:100%}.barre nav{gap:0 18px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

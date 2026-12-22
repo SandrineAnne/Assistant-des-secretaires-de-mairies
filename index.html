@@ -1,285 +1,219 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Assistant des secrétaires de mairie</title>
-<meta name="description" content="L'assistant IA qui connaît déjà votre commune. Mode d'emploi gratuit pour les secrétaires de mairie et les maires.">
+<title>Préparez l’assistant de votre mairie</title>
+<meta name="description" content="Tapez le nom de votre commune : le mode d'emploi de son assistant IA est déjà écrit. Gratuit, pour toutes les mairies de France.">
 <meta property="og:title" content="L'assistant IA qui connaît déjà votre commune"><meta property="og:description" content="Mode d'emploi gratuit pour les secrétaires de mairie et les maires."><meta property="og:image" content="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/images/mairies/partage-reseaux.png"><meta property="og:type" content="website">
-<meta name="claude:search" content="Page simple pour installer l'assistant IA des secrétaires de mairie. On cherche sa commune ou son intercommunalité parmi toutes celles de France, on relit sa fiche déjà remplie avec les données publiques, puis on copie les instructions complètes à coller dans Mistral Vibe. Étapes illustrées, questions à copier, quatre documents d'exemple, comparaison avec les autres offres. Fond blanc, bleu foncé et turquoise. Autres noms : guide d'installation, assistant mairie, instructions personnalisées par commune.">
+<link rel="preload" as="font" type="font/woff2" href="polices/bodoni-moda-800.woff2" crossorigin><link rel="stylesheet" href="style.css">
 <style>
-:root{color-scheme:light;--bleu:#283583;--turq:#44bdd0;--rose:#ed6e6c;--jaune:#fab40a;--ink:#1d2340;--doux:#525a78;--trait:#d4dae6}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
-.w{max-width:1140px;margin:auto;padding:clamp(34px,5vw,68px) max(5vw,16px)}section+section>.w{border-top:1px solid var(--trait)}
-h1,h2,h3{color:var(--bleu);line-height:1.12;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(33px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,36px)}h3{font-size:20px}
-p{margin:0 0 1em;max-width:68ch}a{color:var(--bleu)}img{max-width:100%;display:block}.lead{font-size:19px}.petit{font-size:15px;color:var(--doux)}
-button,.btn{font:bold 16px Arial,sans-serif;min-height:46px;padding:11px 20px;border-radius:6px;border:2px solid var(--bleu);background:#fff;color:var(--bleu);cursor:pointer;text-decoration:none;display:inline-block}
-.fort{background:var(--bleu);color:#fff}button:hover,.btn:hover{border-color:var(--turq)}:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
-.scroll{overflow-x:auto}
-@media(max-width:700px){.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--trait)}.stack td,.stack th{display:block;border:0!important;padding:3px 0!important}.stack td::before{content:attr(data-l);display:block;font-size:14px;color:var(--doux)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-dialog{width:min(1100px,94vw);max-width:none;max-height:92vh;border:1px solid var(--trait);border-radius:8px;padding:16px;overflow:auto}dialog::backdrop{background:#1d2340aa}dialog img{margin-top:14px;min-width:700px;width:100%}
+/* accueil */
+.accueil{background:var(--ocre);position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto;min-height:calc(100svh - 72px)}
+.accueil .in{padding:clamp(28px,6vh,72px) clamp(16px,4vw,48px) 36px;max-width:1240px;width:100%;margin:0 auto}
+.accueil h1{font-size:clamp(42px,7vw,92px);max-width:13em}.accueil .in>p{font-size:clamp(19px,2vw,24px);margin:18px 0 26px;font-weight:500}
+.cherche{position:relative;max-width:820px}.cherche label{display:block;font-weight:600;margin-bottom:8px}
+.cherche input{width:100%;font:500 clamp(21px,2.4vw,28px)/1.2 "Hanken Grotesk",Arial,sans-serif;min-height:76px;padding:16px 22px 16px 68px;border:3px solid var(--encre);border-radius:4px;background:#fff;color:var(--encre)}.cherche input::placeholder{color:#6b737c;opacity:1}
+.cherche .loupe{position:absolute;left:22px;bottom:23px;width:30px;height:30px;pointer-events:none}
+#choix{position:absolute;z-index:9;left:0;right:0;top:100%;margin:-3px 0 0;padding:0;list-style:none;background:#fff;border:3px solid var(--encre);border-radius:0 0 4px 4px;max-height:min(392px,48vh);overflow:auto}
+#choix li{padding:13px 22px;min-height:56px;cursor:pointer;border-bottom:1px solid var(--trait);display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;justify-content:space-between;font-weight:600;font-size:20px}#choix li:last-child{border:0}#choix li[aria-selected=true],#choix li:hover{background:var(--encre);color:#fff}#choix small{font-weight:400;font-size:16px;opacity:.78}
+.sous{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;margin-top:12px}.sous p{margin:0}
+#reprendre{margin-top:22px}
+.rue{position:relative;height:clamp(150px,27vh,290px);margin-top:10px;border-bottom:clamp(38px,8vh,80px) solid var(--ocre2)}.rue img{position:absolute;bottom:0;height:auto;max-width:none}
+/* outil */
+.outil{display:grid;grid-template-columns:minmax(300px,27vw) minmax(0,1fr);align-items:start}
+.terr{position:sticky;top:0;height:100vh;background:var(--ardoise);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.terr .ciel{position:absolute;inset:0;overflow:hidden}.ciel img{position:absolute;max-width:none;opacity:0;transition:opacity .5s}.ciel img.la{opacity:1}.terr::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b1016d9,#0b101600 24%,#0b101600 44%,#0b1016b0 66%,#0b1016e6)}
+.terr>div:not(.ciel):not(.haut){position:relative;z-index:1}.terr .haut{position:absolute;z-index:1;top:22px;left:28px;right:28px}.terr .haut a{font-weight:600;text-decoration:none;display:inline-block;padding:10px 0}.terr .haut a:hover{text-decoration:underline}
+.terr h2{font-size:clamp(32px,3.2vw,54px);overflow-wrap:break-word;hyphens:manual}.terr p{margin:10px 0 0;font-size:18px}.terr .act{display:grid;gap:10px;margin-top:22px}.terr .act button{border-color:#fff;background:#0b101659;color:#fff;font-size:16.5px}.terr .act button:hover{background:#fff;color:var(--encre)}.terr .act button.ok{background:#fff;color:#1E4A3C}.terr .act button.ok::before,button.ok::before{content:"✓"}.terr .credit{font-size:13.5px;opacity:.75;margin-top:14px}
+.trav{min-height:100vh;display:flex;flex-direction:column}
+.prog{display:flex;gap:8px;list-style:none;margin:0;padding:22px clamp(18px,4.4vw,72px) 0}.prog li{flex:1}.prog a{display:block;border-top:6px solid var(--trait);padding-top:10px;text-decoration:none;font-weight:500;font-size:16.5px;color:var(--doux)}.prog .fait a{border-color:var(--encre);color:var(--encre)}.prog [aria-current]{border-color:var(--brique)!important;color:var(--encre)!important;font-weight:600}.prog a:hover{text-decoration:underline}
+.ecran{flex:1;padding:clamp(28px,5vh,56px) clamp(18px,4.4vw,72px) 40px;max-width:1080px;width:100%}.ecran h1{font-size:clamp(34px,4.2vw,58px)}.ecran .chapo{font-size:20px;margin:16px 0 30px}.ecran h2{font-size:32px;margin:44px 0 6px}
+.pied{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--encre);padding:14px clamp(18px,4.4vw,72px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;z-index:4}.pied .g{display:flex;gap:26px;align-items:center;font-weight:500}.pied .fort{min-width:210px;min-height:54px;font-size:19px}
+.cles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 44px;margin:0}.cles div{border-top:2px solid var(--encre);padding:14px 0 22px}.cles dt{font-size:16px;color:var(--doux)}.cles dd{margin:2px 0 0;font-weight:600;font-size:20px;line-height:1.32;overflow-wrap:anywhere}
+.qui{width:100%;border-collapse:collapse;margin-top:16px}.qui th{text-align:left;vertical-align:top;font-weight:600;width:34%;padding:16px 24px 16px 0}.qui td{padding:16px 0;vertical-align:top}.qui tr{border-top:1px solid var(--trait)}.qui tr:first-child{border-top:2px solid var(--encre)}.qui small{display:block;font-weight:500;font-size:15.5px;color:var(--brique)}
+details{margin-top:30px;border-top:2px solid var(--encre)}summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:48px}#texte h3{font-size:24px;margin:24px 0 4px}#texte p{margin:0;padding:8px 0;border-bottom:1px solid var(--trait);max-width:none;overflow-wrap:anywhere;font-size:17px}
+/* questions */
+.qs{display:grid;gap:0;max-width:820px}.qs fieldset,.qs .champ{border:0;border-top:2px solid var(--encre);margin:0;padding:18px 0 26px}.qs legend,.qs label.t{font-weight:600;font-size:20px;padding:0;float:left;width:100%;margin-bottom:12px;display:block}.seg{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.seg span{display:block;border:2px solid #868e97;border-radius:4px;padding:11px 18px;font-weight:500}.seg input:hover+span{border-color:var(--encre)}.seg input:checked+span{background:var(--encre);border-color:var(--encre);color:#fff;font-weight:600}.seg input:focus-visible+span{outline:3px solid #2f6fd6;outline-offset:3px}
+.qs input[type=text]{clear:both;width:100%;max-width:520px;font:500 18px "Hanken Grotesk",Arial,sans-serif;min-height:52px;padding:12px 14px;border:2px solid #868e97;border-radius:4px;color:inherit}
+/* installer */
+.inst{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:start;margin-top:30px}.listeS{list-style:none;margin:0;padding:0;font-size:17px}.listeS a{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 0;text-decoration:none;align-items:start;line-height:1.3;color:var(--doux);font-weight:500}.listeS a:hover{text-decoration:underline}.listeS i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border:2px solid #868e97;border-radius:4px;font-weight:600;font-size:16px;margin-top:-4px}.listeS .ok i{background:var(--encre);border-color:var(--encre);color:#fff}.listeS .ok a{color:var(--encre)}.listeS [aria-current]{color:var(--encre);font-weight:600}.listeS [aria-current] i{background:var(--brique);border-color:var(--brique);color:#fff}.listeS .sep{font-weight:600;padding:18px 0 4px;margin-top:12px;border-top:1px solid var(--trait)}
+#e-installer.court h1{font-size:23px;letter-spacing:0}#e-installer.court .inst{margin-top:26px}#etapeN{font-weight:600;color:var(--brique);margin:0 0 6px}.pas h2{margin:0 0 16px;font-size:clamp(30px,3vw,42px)}.pas ol{padding-left:0;list-style:none;counter-reset:n;margin:0 0 22px;max-width:66ch}.pas ol>li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);padding:9px 0}.pas ol>li::before{content:counter(n)".";font-weight:600;color:var(--brique)}
+.capt{border:2px solid var(--encre);border-radius:4px;margin:8px 0 22px;width:100%}
+.gros{background:var(--encre);color:#fff;border-radius:6px;padding:26px;margin:4px 0 24px;display:grid;gap:14px;justify-items:start}.gros p{margin:0}.gros .fort{font-size:21px;min-height:64px;padding:16px 28px}.gros.fini{background:var(--vert)}.gros .lien{color:#fff}
+textarea{width:100%;font:16px/1.4 "Hanken Grotesk",Arial,sans-serif;padding:14px;border:2px solid var(--encre);border-radius:4px;color:inherit}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--trait)}.cp span{font-size:15.5px;color:var(--doux);grid-column:1/-1}.cp code{font:500 17px/1.4 "Hanken Grotesk",Arial,sans-serif;overflow-wrap:anywhere}.cp button{min-height:44px;padding:8px 16px}.pas h3{font-size:25px;margin:26px 0 8px}
+.avis{border-left:6px solid var(--ocre);padding:4px 0 4px 18px;margin:0 0 22px}
+/* mise à jour */
+.maj{max-width:1000px;margin:auto;padding:clamp(32px,6vh,72px) clamp(16px,4vw,48px) 80px}.maj h1{font-size:clamp(38px,5vw,68px)}.maj .chapo{font-size:21px;margin:18px 0 26px}.maj ol{padding-left:1.3em;max-width:66ch}.maj li{margin:8px 0}.maj label{font-weight:600;display:block;margin:22px 0 8px}.maj textarea{height:170px}
+#carte canvas{width:min(100%,74vh);aspect-ratio:1;display:block;cursor:pointer;margin:auto}#carte p{text-align:center;min-height:1.6em;margin:8px auto 0;font-weight:600}
+@media(max-width:1020px){.inst{grid-template-columns:minmax(0,1fr)}.listeS{display:none}}
+@media(max-width:820px){.outil{grid-template-columns:minmax(0,1fr)}.terr{position:relative;height:auto;min-height:270px;padding:70px 18px 20px}.terr .haut{left:18px;top:10px}.terr .act{grid-template-columns:1fr 1fr}.terr .credit{margin-top:8px}.qui th,.qui td{display:block;width:auto;padding:14px 0 0}.qui td{padding:2px 0 14px}.prog a{font-size:15px}.trav{min-height:0}}
+@media(max-width:560px){.cherche input{padding-left:56px;min-height:68px}.cherche .loupe{left:18px;bottom:21px;width:26px}.pied .fort{flex:1}.pied{flex-wrap:nowrap}.pied .g a{display:none}.gros{padding:20px}.gros .fort{width:100%;font-size:19px}.seg span{padding:11px 14px}}
 </style></head><body>
 
-<style>
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.top .w{padding:0}.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.pile{position:relative;aspect-ratio:1/1.02}.pile img{position:absolute;width:52%;border:1px solid var(--trait);box-shadow:0 8px 22px #28358326;background:#fff}
-.pile img:nth-child(1){left:0;top:4%;transform:rotate(-5deg)}.pile img:nth-child(2){right:0;top:0;transform:rotate(4deg)}
-.pile img:nth-child(3){right:3%;bottom:0;transform:rotate(-2deg)}.pile img:nth-child(4){left:11%;bottom:-1%;transform:rotate(3deg)}
-@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.pile{max-width:400px}}
-</style>
-<header class="w top"><div>
-<h1>L'expertise d'une grande ville, dans toutes les mairies</h1>
-<p class="lead">Posez votre question avec vos mots. L'assistant cherche la règle, vous dit quoi faire et prépare le document.</p>
-<p>Il connaît déjà votre commune. Conçu pour les secrétaires de mairie et les maires, même quand il n'y a qu'une personne au secrétariat. Vous pouvez commencer gratuitement.</p>
-<div class="act"><a class="btn fort" href="#commune">Trouver ma commune</a><a class="btn" href="#exemples">Voir des documents</a></div>
-</div><picture><source media="(prefers-reduced-motion:reduce)" srcset="images/mairies/1-vraies-mairies.webp"><img src="images/mairies/1-vraies-mairies-anime.webp" width="1280" height="720" style="height:auto" alt="De vraies mairies du Loiret, de 29 à 13 459 habitants. L'assistant connaît déjà votre commune."></picture></header>
+<header class="barre"><a class="marque" href="#">L’assistant des secrétaires de mairie</a>
+<nav aria-label="Pages"><a href="#mettre-a-jour">Déjà installé&nbsp;?</a><a href="decouvrir.html">Exemples et questions</a><a href="#aide">Aide</a></nav></header>
 
-<style>
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}.tri>div{border-top:5px solid var(--turq);padding-top:16px}.tri>div.nous{border-color:var(--rose)}
-.tri svg{width:64px;height:64px;margin-bottom:8px}.tri b{display:block;color:var(--bleu);font-size:21px;margin-bottom:4px}.tri p{margin:0 0 .5em}@media(max-width:640px){.tri{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
-#commune .w{padding-top:clamp(28px,4vw,48px)}.cherche{position:relative;max-width:680px;margin:22px 0 8px}.cherche label{font-size:17px}.cherche input{font-size:20px;min-height:58px;padding:12px 16px;border:2px solid var(--bleu)}
-#choix{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:#fff;border:2px solid var(--bleu);border-radius:6px;max-height:352px;overflow:auto;box-shadow:0 10px 26px #28358333}
-#choix li{padding:11px 16px;min-height:46px;cursor:pointer;border-bottom:1px solid var(--trait)}#choix li:last-child{border:0}#choix li[aria-selected=true],#choix li:hover{background:#e8f6f9}#choix small{color:var(--doux);font-size:15px}
-.fic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,52px);margin-top:30px;align-items:start}.fic[hidden]{display:none}.fic h3{font-size:28px;margin-bottom:.2em}
-.cles{margin:18px 0 0;padding:0;list-style:none}.cles li{border-top:1px solid var(--trait);padding:11px 0}.cles b{display:block;color:var(--bleu);font-size:15px}
-#texte{border:1px solid var(--trait);border-radius:6px;padding:4px 20px 14px;max-height:560px;overflow:auto;font-size:15.5px}#texte h4{margin:20px 0 6px}#texte p{margin:0;padding:6px 0;border-bottom:1px solid var(--trait);max-width:none;overflow-wrap:anywhere}
-.haut{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 40px;align-items:center}#carte{margin:0}#carte[hidden]{display:none}#carte canvas{width:100%;aspect-ratio:1;display:block;cursor:pointer}#carte figcaption{font-size:15px;color:var(--doux);min-height:1.5em}
-@media(min-width:1041px){.haut:has(#carte:not([hidden])){grid-template-columns:minmax(0,1fr) 500px}}@media(min-width:641px) and (max-width:1040px){#carte{display:none}}
-#moi{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-left:5px solid var(--turq);padding:6px 0 6px 16px;margin:0 0 18px;font-size:19px}#moi p{margin:0}
-@media(max-width:760px){.fic{grid-template-columns:minmax(0,1fr)}#texte{max-height:420px}}
-</style>
-<section id="commune"><div class="w"><div class="haut"><div><h2>Choisissez votre commune&nbsp;: la fiche est déjà remplie</h2>
-<p>Toutes les communes et intercommunalités de France sont là. Les données viennent des fichiers publics de l'État. Vous n'avez rien à chercher.</p>
-<div class="cherche"><label for="q">Nom ou code postal de la commune, ou nom de l'intercommunalité</label><input id="q" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="choix" aria-autocomplete="list"><ul id="choix" role="listbox" aria-label="Résultats" hidden></ul></div>
-<p class="petit" id="info" role="status">Votre recherche reste dans votre navigateur.</p></div>
-<figure id="carte" hidden><canvas aria-hidden="true"></canvas><figcaption>Chaque point est une commune. Outre-mer à d'autres échelles.</figcaption></figure></div>
-<div class="fic" id="fic" hidden><div><h3 id="fnom"></h3><p class="petit" id="fsous"></p><ul class="cles" id="cles"></ul>
-<div class="act"><a class="btn fort" href="#installer">Installer mon assistant</a></div></div>
-<div><p><b>Ce que l'assistant saura.</b> Relisez surtout « qui fait quoi » : c'est là que les données de l'État se trompent le plus.</p><div id="texte" tabindex="0" role="region" aria-label="Fiche complète"></div></div></div>
-</div></section>
+<main>
+<section id="v-accueil" class="accueil"><div class="in">
+<h1 tabindex="-1">Préparez l’assistant de votre mairie</h1>
+<p>Tapez le nom de votre commune. Son mode d’emploi est déjà écrit.</p>
+<div class="cherche"><label for="q">Votre commune ou votre intercommunalité</label><input id="q" type="text" placeholder="Nom ou code postal" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="choix" aria-autocomplete="list"><svg class="loupe" viewBox="0 0 30 30" fill="none" stroke="#0f1419" stroke-width="3" aria-hidden="true"><circle cx="12.5" cy="12.5" r="9.5"/><path d="M20 20l8 8"/></svg><ul id="choix" role="listbox" aria-label="Résultats" hidden></ul></div>
+<div class="sous"><p id="info" role="status">Toutes les communes de France. Gratuit, sans inscription.</p><button class="lien" id="surcarte" type="button" hidden>Choisir sur la carte</button><button class="lien voirfilm" type="button" hidden>Voir la vidéo (3 min)</button></div>
+<a class="btn" id="reprendre" hidden></a></div>
+<div class="rue" id="rue" aria-hidden="true"></div></section>
 
-<style>
-.dial{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,52px);margin-top:26px;align-items:start}.dial .q{border:2px solid var(--bleu);border-radius:14px 14px 14px 2px;padding:18px 20px;font-size:19px;color:var(--bleu)}
-.dial .r{border-top:5px solid var(--turq);padding-top:18px}.dial .r p:first-child{font-size:21px;line-height:1.35}.dial ol{padding-left:1.3em;margin:0 0 1em}
-.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:760px;margin:26px 0 0;padding:0;list-style:none}.sem li{border:2px solid var(--trait);border-radius:6px;text-align:center;padding:8px 0;font-size:14px;color:var(--doux)}.sem b{display:block;font-size:clamp(24px,5vw,40px);line-height:1.1;color:var(--bleu)}.sem .e{border:3px solid #0f7f92;background:#e2f5f8}.sem .d{border:3px solid var(--rose)}.sem .f{border:3px solid var(--bleu)}.sem .c{background:var(--bleu);border-color:var(--bleu);color:#fff}.sem .c b{color:#fff}.sem .v b{color:#8b94ad}
-.semk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:760px;margin:8px 0 0;font-size:15px;font-weight:bold;color:var(--bleu);line-height:1.25}.semk span{text-align:center}.semk .t{grid-column:4/7;border-top:4px solid var(--bleu);padding-top:6px}@media(max-width:640px){.sem small{display:none}.semk{font-size:13px}.sem,.semk{gap:4px}}
-.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 48px;margin-top:22px}.serv>div{border-top:1px solid var(--trait);padding:15px 0;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 14px;align-items:center}.serv b{color:var(--bleu)}.serv p{margin:0}.serv button{min-height:44px;padding:8px 14px}
-@media(max-width:640px){.dial{grid-template-columns:minmax(0,1fr)}.serv>div{grid-template-columns:minmax(0,1fr) auto}.serv b{grid-column:1/-1}}
-</style>
-<section id="reponse"><div class="w"><h2>Une question simple, une réponse simple</h2>
-<div class="dial"><div><p class="petit">Vous écrivez</p><p class="q">Conseil le jeudi 14 janvier, j'envoie quand la convocation ?</p><p class="petit">Exemple pour une commune de 300 habitants</p></div>
-<div class="r"><p><b>Au plus tard le dimanche 10 janvier. En pratique, envoyez-la le vendredi 8.</b></p>
-<p>Il faut trois jours entiers entre l'envoi et la réunion : lundi, mardi et mercredi.</p>
-<ol><li>Le maire arrête la liste des sujets.</li><li>Vous envoyez la convocation par courriel, ou par courrier à ceux qui l'ont demandé.</li><li>Vous l'affichez ou la publiez, et vous la notez au registre.</li></ol>
-<p>Donnez-moi les sujets et l'heure : je prépare la convocation.</p>
-<p class="petit">Textes vérifiés : code général des collectivités territoriales, articles <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041410274">L. 2121-10</a> et <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389867">L.&nbsp;2121-11</a></p></div></div>
-<ul class="sem" aria-hidden="true"><li class="e"><small>ven.</small><b>8</b></li><li class="v"><small>sam.</small><b>9</b></li><li class="d"><small>dim.</small><b>10</b></li><li class="f"><small>lun.</small><b>11</b></li><li class="f"><small>mar.</small><b>12</b></li><li class="f"><small>mer.</small><b>13</b></li><li class="c"><small>jeu.</small><b>14</b></li></ul><div class="semk" aria-hidden="true"><span>Envoyez</span><span></span><span>Dernier jour</span><span class="t">Trois jours entiers</span><span>Conseil</span></div>
-<p class="petit" style="margin-top:20px">C'est le modèle de réponse donné à l'assistant. Les siennes peuvent varier.</p></div></section>
+<section id="v-outil" class="outil" hidden>
+<aside class="terr" aria-label="Votre commune"><div class="ciel" aria-hidden="true"></div><div class="haut"><a href="#">← Changer de commune</a></div>
+<div><h2 id="nom"></h2><p id="ou"></p><div class="act"><button type="button" id="copie0">Copier le mode d’emploi</button><button type="button" id="lien">Copier le lien à partager</button></div><p class="credit" id="credit" hidden>Vue du ciel : IGN</p></div></aside>
+<div class="trav"><nav aria-label="Étapes"><ol class="prog" id="prog"></ol></nav>
+<div class="ecran">
+<div id="e-fiche"><h1 tabindex="-1" id="tf"></h1><p class="chapo">Lisez surtout « qui fait quoi ». Vous voyez une erreur ? Continuez : l’assistant vous proposera de la corriger.</p>
+<dl class="cles" id="cles"></dl><h2 id="tq">Qui fait quoi</h2><table class="qui" id="qui"></table>
+<details id="tout"><summary></summary><div id="texte"></div></details></div>
+<div id="e-questions" hidden><h1 tabindex="-1">Six réponses que l’État n’a pas</h1><p class="chapo">C’est facultatif. Si vous ne savez pas, passez : l’assistant vous le redemandera.</p><div class="qs" id="qs"></div></div>
+<div id="e-installer" hidden><h1 tabindex="-1">Installez-le dans Mistral Vibe</h1><p class="chapo" id="chapoI">Une seule action à la fois. Vous pouvez vous arrêter et revenir : votre progression est gardée sur cet ordinateur. <button class="lien voirfilm" type="button" hidden>Voir la vidéo (3 min)</button></p>
+<div class="inst"><ol class="listeS" id="listeS"></ol><div class="pas" id="pas" aria-live="polite"></div></div></div>
+</div>
+<div class="pied"><span class="g"><button class="lien" id="retour" type="button">Retour</button><a href="#aide">Besoin d’aide ?</a></span><button class="fort" id="suite" type="button">Continuer</button></div></div></section>
 
-<section id="services"><div class="w"><h2>Une grande ville a un service par sujet. Vous avez une question à poser</h2>
-<p>Voici des questions de tous les jours. Copiez-en une, changez les détails, et voyez ce qu'il répond.</p><div class="serv" id="serv"></div>
-<p style="margin-top:26px"><b>Il tient compte de vos moyens.</b> Il sépare ce qui est obligatoire de ce qui est utile si vous avez le temps, et cherche l'aide gratuite avant la dépense.</p>
-<p><b>Il ne remplace personne.</b> Pour un litige, une sanction ou un accident, il vous aide à préparer le dossier et vous dit qui appeler.</p></div></section>
+<section id="v-maj" class="maj" hidden><h1 tabindex="-1">Mettez votre assistant à jour en deux minutes</h1>
+<p class="chapo">Les fiches sont refaites chaque mois, mais celle que vous avez collée dans Vibe ne change pas toute seule. Deux fois par an suffisent.</p>
+<ol><li>Dans votre projet Vibe, cliquez sur <b>⋮</b>, puis <b>Paramètres du projet</b>.</li><li>Cliquez dans <b>Instructions supplémentaires</b>, sélectionnez tout (<b>Ctrl + A</b>) et copiez (<b>Ctrl + C</b>).</li><li>Collez ci-dessous (<b>Ctrl + V</b>).</li></ol>
+<label for="ancien">Vos instructions actuelles</label><textarea id="ancien" spellcheck="false"></textarea>
+<p style="margin:16px 0"><button class="fort" id="maj" type="button">Préparer la version à jour</button></p>
+<p id="majetat" role="status"></p><textarea id="majsecours" aria-label="Version à jour à copier" readonly hidden></textarea>
+<p class="petit">Vos réponses aux questions de l’assistant sont gardées. Le texte reste dans votre navigateur. Si vous aviez modifié d’autres parties, gardez-en une copie avant.</p></section>
+</main>
 
-<style>
-.onglets{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:20px -4px 14px}.onglets button{flex:none}.onglets [aria-selected=true]{background:var(--bleu);color:#fff}
-.ex{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start}.ex[hidden]{display:none}.ex .img{border:1px solid var(--trait)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 Arial,sans-serif;border:1px solid var(--trait);border-left:1px solid var(--trait);border-radius:6px;padding:16px;margin:0 0 10px}
-.piege{margin-top:24px;padding-top:16px;border-top:3px solid var(--rose)}@media(max-width:640px){.ex{grid-template-columns:minmax(0,1fr)}.ex .img{max-width:330px}}
-</style>
-<section id="exemples"><div class="w"><h2>Quatre documents, et la demande à copier pour les refaire</h2>
-<p>La commune de Val-Exemple est fictive. Copiez la demande, changez les détails et collez-la dans votre assistant.</p>
-<div class="onglets" role="tablist" aria-label="Exemples"></div><div id="liste"></div></div></section>
+<footer id="aide"><div class="in"><h2>Besoin d’un coup de main ?</h2>
+<div><p><b>Dans le Loiret</b></p><p>Le Département aide gratuitement les communes, hors Orléans Métropole, avec Cap Loiret. Le maire fait la demande au développeur territorial de votre secteur.</p><p>Question juridique : Association des maires du Loiret (AML 45), 02&nbsp;38&nbsp;54&nbsp;45&nbsp;46, am.loiret@aml45.asso.fr</p></div>
+<div><p><b>Ailleurs</b></p><p>Votre intercommunalité, l’association des maires de votre département, ou la structure qui aide déjà votre mairie pour l’informatique.</p></div>
+<div><p><b>Vous êtes bloquée ?</b></p><p>Le <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/INSTALLATION_MISTRAL_VIBE.md">guide détaillé</a> traite les pannes et les licences achetées à plusieurs.</p><p>Vous accompagnez plusieurs communes ? <a href="decouvrir.html#territoire">Équipez-les en une fois</a>.</p></div>
+<p class="petit">Textes de loi vérifiés le 22 décembre 2026.<span id="datefiches"></span> Sources des fiches : Insee, OFGL, BANATIC, Géorisques, Géoportail de l’urbanisme, Annuaire de l’administration, ministères (<a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/outils/SOURCES.md">liste complète</a>). Pour montrer la vue du ciel, votre navigateur demande la photo à l’IGN avec le code de la commune ; rien d’autre n’est envoyé. Photos des mairies : <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/images/mairies/CREDITS.md">auteurs et licences</a>. Textes sous Licence Ouverte 2.0, en citant « Conseil départemental du Loiret » et la date de version.</p></div></footer>
 
-<style>
-.etape{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;padding:28px 0;border-top:1px solid var(--trait)}.etape:first-of-type{border:0}
-.num{width:46px;height:46px;border:3px solid var(--turq);border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:20px;color:var(--bleu)}
-.etape ol,.etape ul{margin:0 0 1em;padding-left:1.3em}.etape li{margin-bottom:.45em}
-.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 20px;margin:16px 0}label{font-weight:bold;font-size:15px;color:var(--bleu);display:block}
-input,select{width:100%;font:16px Arial,sans-serif;min-height:46px;padding:9px 11px;border:1.5px solid #7f89a6;border-radius:6px;background:#fff;color:var(--ink);margin-top:5px}
-summary{cursor:pointer;font-weight:bold;color:var(--bleu);padding:10px 0;min-height:44px}
-h4{margin:22px 0 2px;color:var(--bleu);font-size:17px}.cp{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--trait)}.cp code{font:15px/1.4 Consolas,Menlo,monospace;overflow-wrap:anywhere}.cp button{min-height:44px;padding:8px 14px}
-.stop{border:2px solid var(--rose);border-radius:6px;padding:14px 18px;margin:0 0 1em}.stop p:last-child{margin:0}
-#installer .capt{display:block;width:100%;height:auto;margin:16px 0 20px}
-#secours{width:100%;height:170px;margin-top:12px;font:14px/1.4 Arial,sans-serif;padding:10px}
-@media(max-width:640px){.etape{grid-template-columns:minmax(0,1fr)}.num{margin-bottom:12px}.cp{grid-template-columns:minmax(0,1fr) auto}.cp span{grid-column:1/-1;font-size:15px;color:var(--doux)}}
-</style>
-<section id="installer"><div class="w"><h2>Commencez par deux étapes, le reste viendra après</h2>
-<p>Il vous faut un ordinateur et l'adresse électronique de la mairie. Les noms de boutons sont ceux de décembre 2026 : ils peuvent changer un peu.</p>
-<div id="film" hidden><p><b>Voyez d'abord toutes les étapes en 3 minutes.</b> Une partie des écrans est simplifiée.</p>
-<video id="vid" controls preload="metadata" playsinline poster="video/affiche.jpg" style="width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:8px;margin:0 0 10px" aria-label="Vidéo : installer l'assistant de mairie, pas à pas"></video>
-<p><a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/video/README.md">Lire la vidéo en texte</a></p></div>
-<script>{const v=document.getElementById("vid");v.onloadedmetadata=()=>{document.getElementById("film").hidden=false};v.src="video/installer-l-assistant.mp4"}</script>
-<p><b>Vous préférez le faire avec quelqu'un ?</b> C'est prévu : <a href="#aide">demandez de l'aide</a>.</p>
-
-<div class="etape"><div class="num">1</div><div><h3>Ouvrez un compte gratuit et protégez vos échanges</h3>
-<ol><li>Allez sur <a href="https://chat.mistral.ai">chat.mistral.ai</a>, le site de Mistral Vibe, une IA française. Cliquez sur <b>Sign up</b> (s'inscrire).</li>
-<li>Dans Vibe, cliquez sur votre nom, en bas à gauche, puis sur <b>Paramètres</b> et <b>Confidentialité</b>.</li>
-<li>Désactivez <b>Autoriser l'utilisation de vos interactions avec Vibe pour entraîner les modèles d'IA de Mistral</b>. L'interrupteur doit être gris. Sinon, ce que vous écrivez peut servir à améliorer l'IA.</li>
-<li>Plus bas sur la même page, désactivez les <b>Apprentissages</b>. Vibe ne gardera alors rien en mémoire d'une conversation à l'autre.</li></ol><img class="capt" loading="lazy" src="images/etapes/1-confidentialite.png" alt="La page Confidentialité de Vibe, avec les deux interrupteurs désactivés" width="1492" height="658"></div></div>
-
-<div class="etape"><div class="num">2</div><div><h3>Copiez le mode d'emploi, puis collez-le dans Vibe</h3>
-<div id="moi"><p id="qui">Aucune commune choisie</p><a class="btn" href="#commune" id="chg">Choisir ma commune</a></div>
-<p>La commune se choisit <b>ici, et non dans Vibe</b>. Sa fiche est placée toute seule en haut du texte que vous allez copier.</p>
-<details id="plus"><summary>Ajouter ce que l'État ne sait pas (facultatif : l'assistant vous le demandera)</summary><div class="champs" id="c2"></div></details>
-<div class="act"><button class="fort" id="copier">Copier le mode d'emploi de l'assistant</button><button id="fichier">Le garder dans un fichier</button></div>
-<p class="petit" id="etat" role="status" style="margin-top:10px"></p><textarea id="secours" aria-label="Instructions complètes à copier" readonly hidden></textarea>
-<ol style="margin-top:16px"><li>Dans Vibe, à côté de <b>Projets</b>, cliquez sur <b>Nouveau Projet</b>. Nommez-le « Assistant mairie », puis cliquez sur <b>Créer</b>.</li>
-<li>Dans le projet, cliquez sur les trois points <b>⋮</b>, puis sur <b>Paramètres du projet</b>. Collez dans <b>Instructions supplémentaires</b> et cliquez sur <b>Enregistrer</b>. La fiche de votre commune est déjà dans le texte, tout en haut.</li>
-<li>Vérifiez que la fin du texte est bien là : la dernière partie s'appelle <b>RAPPEL FINAL</b>. <span id="long">Si elle manque, le texte était trop long pour Vibe. Dans ce cas, <button type="button" id="seule" style="min-height:0;padding:3px 10px">séparez la fiche</button> : elle se télécharge, et le texte copié est plus court. Collez ce texte, puis ajoutez la fiche dans <b>Fichiers</b>, à côté de Conversations.</span></li></ol><img class="capt" loading="lazy" src="images/etapes/3-parametres-du-projet.png" alt="Le menu du projet dans Vibe, avec Paramètres du projet" width="1630" height="584"><img class="capt" loading="lazy" src="images/etapes/4-instructions.png" alt="La fenêtre Instructions de Vibe : le champ Instructions supplémentaires et le bouton Enregistrer" width="1346" height="923">
-<p class="stop"><b>Vous pouvez déjà vous en servir</b> pour les courriers, les affiches, les articles et les messages aux habitants. Pour une question de droit, faites d'abord l'étape 3&nbsp;: sans elle, il n'a pas les textes sous les yeux.</p></div></div>
-
-<div class="etape"><div class="num">3</div><div><h3>Donnez-lui accès aux textes de loi</h3><p>C'est l'étape la plus technique, à faire une seule fois.</p>
-<ol><li>Créez un compte gratuit sur <a href="https://www.openlegi.fr/accounts/signup/">openlegi.fr</a>. Ce service privé fait le lien avec les textes officiels de Légifrance.</li>
-<li>Dans Vibe : <b>Connecteurs</b> &gt; <b>+ Ajouter un connecteur</b> &gt; <b>Connecteur MCP personnalisé</b>.</li><li>Copiez ces valeurs, puis cliquez sur <b>Connecter</b> et identifiez-vous.</li></ol><div id="k1"></div></div></div>
-
-<div class="etape"><div class="num">4</div><div><h3>Ajoutez la carte et les chiffres de votre commune</h3><p>Même chemin, mais sans compte ni mot de passe. L'<b>IGN</b> donne la parcelle, la zone du plan d'urbanisme et les monuments proches. <b>data.gouv.fr</b> donne des chiffres publics, comme les comptes de la commune. <b>Libre justice</b>, facultatif, ajoute les décisions de justice.</p><p>Si un champ <b>Token</b> apparaît, laissez-le vide.</p><div id="k2"></div></div></div>
-
-<div class="etape"><div class="num">5</div><div><h3>Première conversation : vous vérifiez la fiche ensemble</h3>
-<p>Ouvrez une conversation <b>depuis le projet</b>. Cliquez sur <b>+</b>, puis <b>Outils</b>, et activez les services que vous avez ajoutés.</p><div id="k3"></div>
-<ol style="margin-top:16px"><li>L'assistant montre l'essentiel de la fiche. Dites-lui ce qui est faux. Il pose ensuite quelques questions. « Je ne sais pas » est une bonne réponse.</li><li>Il vous donne un court texte complété. Copiez-le.</li><li>Dans le projet, retournez dans <b>⋮</b> &gt; <b>Paramètres du projet</b>, remplacez la partie <b>COMPLÉMENTS À REMPLIR</b> et enregistrez. L'assistant ne peut pas le faire à votre place, mais c'est une seule fois.</li></ol>
-<p>Au début de chaque conversation, l'assistant vous demande de confirmer qu'il n'y a aucune donnée personnelle : c'est normal, répondez « oui » si c'est le cas. Au deuxième essai, il doit parler de trois jours entiers (« francs ») et donner un lien vers l'article L. 2121-11. <b>Ouvrez le lien</b> pour vérifier.</p>
-<p class="doc">Un blocage ? Le <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/INSTALLATION_MISTRAL_VIBE.md">guide détaillé</a> traite aussi les pannes et les licences achetées à plusieurs.</p></div></div>
-</div></section>
-
-<section id="mettre-a-jour"><div class="w"><h2>Déjà installé ? Mettez-le à jour en deux minutes</h2>
-<p>Les fiches sont refaites chaque mois. Celle que vous avez collée dans Vibe ne change pas toute seule. Deux fois par an suffisent.</p>
-<ol style="max-width:68ch;padding-left:1.3em"><li>Dans votre projet Vibe : <b>⋮</b>, puis <b>Paramètres du projet</b>. Cliquez dans <b>Instructions supplémentaires</b>, sélectionnez tout (<b>Ctrl + A</b>) et copiez (<b>Ctrl + C</b>).</li><li>Collez ici (<b>Ctrl + V</b>).</li></ol>
-<label for="ancien" style="font-size:17px">Vos instructions actuelles</label><textarea id="ancien" spellcheck="false" style="width:100%;max-width:760px;height:130px;margin:6px 0 4px;padding:12px;font:15px/1.4 Arial,sans-serif;border:2px solid var(--bleu);border-radius:6px"></textarea>
-<div class="act" style="margin-top:10px"><button class="fort" id="maj">Préparer la version à jour</button></div>
-<p id="majetat" role="status" style="margin-top:14px"></p><textarea id="majsecours" aria-label="Version à jour à copier" readonly hidden style="width:100%;height:170px;padding:10px"></textarea>
-<p class="petit">Vos réponses aux questions de l'assistant sont gardées. Rien n'est envoyé : tout se passe dans votre navigateur. Si vous aviez modifié d'autres parties du texte, gardez-en une copie avant.</p></div></section>
-
-<section id="comprendre"><div class="w"><h2>Comment ça marche</h2>
-<p>Une IA seule ne connaît pas votre métier. Nous lui donnons un mode d'emploi, et vous la reliez aux textes de loi.</p>
-<div class="tri" id="briques">
-<div><svg viewBox="0 0 64 64" fill="none" stroke="#283583" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h48v32H30L18 55V44H8z"/><path d="M18 23h28M18 32h18" stroke="#44bdd0"/></svg><b>Le moteur</b><p>Il comprend votre demande et rédige.</p><p class="petit">Mistral Vibe, une IA française</p></div>
-<div class="nous"><svg viewBox="0 0 64 64" fill="none" stroke="#283583" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h28l10 10v40H14z"/><path d="M42 7v10h10"/><path d="M22 28l3 3 6-6M22 42l3 3 6-6M36 29h9M36 43h9" stroke="#ed6e6c"/></svg><b>Le mode d'emploi</b><p>Il lui apprend vos règles, votre commune et ce qu'il ne doit jamais faire.</p><p class="petit">Nos instructions, à copier</p></div>
-<div><svg viewBox="0 0 64 64" fill="none" stroke="#283583" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M10 10h12v44H10zM22 10h12v44H22zM37 13l11-3 8 42-11 3z"/><path d="M10 20h24M10 44h24" stroke="#44bdd0"/></svg><b>La bibliothèque</b><p>Elle lui donne les textes, les cartes et les chiffres.</p><p class="petit">Légifrance, IGN, data.gouv.fr</p></div>
-</div></div></section>
-
-<style>
-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px}th{text-align:left;color:var(--bleu);vertical-align:top}thead th{border-bottom:3px solid var(--turq);padding:8px 14px 8px 0;font-size:15px}
-td,tbody th{padding:14px 16px 14px 0;border-bottom:1px solid var(--trait);vertical-align:top}tbody tr:first-child>*{border-bottom:3px solid var(--rose)}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;margin-top:26px}.deux ul{margin:0;padding-left:1.2em}.deux li{margin-bottom:.5em}@media(max-width:700px){.deux{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="comparer"><div class="w"><h2>Les autres offres sont des services tout faits, la nôtre est à installer</h2>
-<p>Avec les autres, tout est fourni par l'éditeur. Avec la nôtre, il faut une installation, mais le mode d'emploi est à vous : vous pouvez le lire, le changer et l'emporter. Selon vos besoins, une autre offre peut mieux vous convenir.</p>
-<table class="stack"><thead><tr><th>Offre</th><th>Ce que c'est</th><th>À savoir</th><th>Prix trouvé</th></tr></thead><tbody id="offres"></tbody></table>
-<p class="petit">Informations au 22 décembre 2026, tirées des sites des éditeurs et de la presse. Liste non exhaustive, par ordre alphabétique après la nôtre. Nous n'avons pas testé ces offres et cette page ne recommande aucun achat.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/COMPARER_LES_OFFRES.md">Comparaison complète et sources</a></span></p>
-<div class="deux"><div><h3>Les limites de notre assistant</h3><ul><li>Il faut l'installer soi-même.</li><li>Il dépend de Mistral, d'OpenLegi, de l'IGN et de data.gouv.fr.</li><li>Les mises à jour sont à recopier, deux fois par an.</li><li>La version 3 est récente et doit encore être éprouvée sur le terrain.</li><li>Il peut se tromper, comme les autres.</li></ul></div>
-<div><h3>À demander avant de payer une offre</h3><ul><li>Le prix par an, toutes taxes comprises</li><li>La durée d'engagement et la façon d'arrêter</li><li>Un lien vers la source de chaque règle</li><li>Un essai sur une vraie question de votre mairie, sans donnée personnelle</li></ul></div></div></div></section>
-
-<section id="territoire"><div class="w"><h2>Vous accompagnez plusieurs communes ?</h2>
-<p>Département, intercommunalité, association de maires, centre de gestion ou structure d'aide au numérique (OPSN) : un outil prépare en une fois les instructions de toutes les communes de votre territoire. Vous y ajoutez vos services et vos contacts.</p>
-<img class="doc" loading="lazy" src="images/mairies/8-un-territoire.webp" alt="Une demande, 313 communes équipées : la liste des communes du Loiret jusqu'à 10 000 habitants." width="1400" height="1190" style="height:auto;width:100%;max-width:640px;margin:10px 0 24px">
-<p>Il existe en deux formes : une compétence (<i>skill</i>) à donner à une IA qui sait les utiliser, et un petit programme gratuit, sans installation.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/POUR_UN_TERRITOIRE.md">Le mode d'emploi pour un territoire</a></span></p></div></section>
-
-<section id="regles"><div class="w"><h2>Trois règles à garder près de l'écran</h2>
-<div class="tri"><div class="nous"><b>Aucune donnée personnelle</b><p>Ni nom, ni adresse, ni situation d'un habitant ou d'un agent. Écrivez [PERSONNE A] et complétez le document sur votre poste.</p></div>
-<div><b>Ouvrez le lien</b><p>L'assistant peut se tromper. Avant de citer une règle, ouvrez le lien vers Légifrance. Pas de lien ? À vérifier.</p></div><div><b>Le maire relit et signe</b><p>Tout document produit par l'assistant reste un projet.</p></div></div><p class="doc" style="margin-top:26px"><a class="btn" href="images/mairies/affiche-trois-regles.pdf" download>Imprimer l'affichette (PDF)</a></p></div></section>
-
-<dialog id="grand"><button type="button">Fermer</button><div class="scroll"><img alt=""></div></dialog>
-<footer id="aide"><div class="w" style="border-top:5px solid var(--turq)"><h2>Besoin d'un coup de main ?</h2>
-<p><b>Dans le Loiret</b>, le Département aide gratuitement les communes, hors Orléans Métropole, avec Cap Loiret. Le maire fait la demande au développeur territorial de votre secteur. Pour une question juridique : Association des maires du Loiret (AML 45), 02&nbsp;38&nbsp;54&nbsp;45&nbsp;46, am.loiret@aml45.asso.fr</p>
-<p><b>Ailleurs</b>, adressez-vous à votre intercommunalité, à l'association des maires de votre département ou à la structure qui aide déjà votre mairie pour l'informatique.</p>
-<p class="petit">Textes de loi vérifiés le 22 décembre 2026.<span id="datefiches"></span> Sources des fiches : Insee, Observatoire des finances et de la gestion publique locales, BANATIC, Géorisques, Géoportail de l'urbanisme, Annuaire de l'administration, ministères.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/outils/SOURCES.md">Liste complète</a>.</span> Contenu réutilisable sous Licence Ouverte 2.0, en citant « Conseil départemental du Loiret » et la date de version.</p></div></footer>
+<dialog id="carte" aria-label="Carte des communes"><canvas aria-hidden="true"></canvas><p></p><form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="film" aria-label="Vidéo"><video id="vid" controls preload="metadata" playsinline poster="video/affiche.jpg" style="width:100%;height:auto;aspect-ratio:16/9;display:block" aria-label="Vidéo : installer l’assistant de mairie, pas à pas"></video><p style="margin:12px 0"><a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/video/README.md">Lire la vidéo en texte</a></p><form method="dialog"><button>Fermer</button></form></dialog>
 
 <script>{
-const $=s=>document.querySelector(s),E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-const dansClaude=/claude/.test(location.hostname);
-if(dansClaude)document.querySelectorAll('.doc').forEach(e=>e.hidden=true);
-const copie=async(b,t)=>{const a=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copié';setTimeout(()=>b.textContent=a,1800);return true}catch{return false}};
-const bouton=(t,txt)=>{const b=E('button',{textContent:txt,type:'button'});b.onclick=async()=>{if(!await copie(b,t))b.textContent='Sélectionnez le texte'};return b};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},H=(h,c)=>{const d=E('div',{className:c||''});d.innerHTML=h;return d};
+const SITE='https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/';
+const mem={lis(){try{return JSON.parse(localStorage.getItem('mairie'))||{}}catch{return{}}},ecris(o){try{localStorage.setItem('mairie',JSON.stringify(o))}catch{}}};
+const colle=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
+const flash=(b,m)=>{const a=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=m;b.classList.toggle('ok',m==='Copié');clearTimeout(b.h);b.h=setTimeout(()=>{b.textContent=b.dataset.t;b.classList.remove('ok')},2600)};
+const bouton=(t,txt='Copier')=>{const b=E('button',{textContent:txt,type:'button'});b.onclick=async()=>flash(b,await colle(t)?'Copié':'Sélectionnez le texte');return b};
+const ligne=(l,v)=>E('div',{className:'cp'},E('span',{textContent:l}),E('code',{textContent:v}),bouton(v));
 
-const X=[
-['Présidentielle','01-presidentielle-lettre-et-planning','docx','01','Lettre aux conseillers et planning du bureau de vote',"Notre commune a un seul bureau de vote. Prépare une lettre aux conseillers municipaux pour organiser les permanences de la présidentielle 2027, avec un tableau de disponibilités pour les deux tours et un planning à remplir. Vérifie les règles sur les assesseurs et les suppléants.","Un suppléant ne peut remplacer l'assesseur ni pour le dépouillement, ni pour signer le procès-verbal. L'assesseur titulaire doit revenir à la fermeture."],
-['Panneaux solaires','02-urbanisme-reponse-panneaux-solaires','docx','02','Réponse à un habitant, en une page',"Un habitant demande s'il peut poser des panneaux solaires sur le toit de sa maison. Rédige une réponse claire en une page : démarche, délai, pièces, et ce qui change aux abords d'un monument historique. Aucun nom, laisse les champs à compléter.","Aux abords d'un monument historique, les règles changent et le délai augmente d'un mois. Vérifiez la parcelle avant de répondre."],
-['Marché de Noël','03-arrete-marche-de-noel','docx','03','Arrêté complet en 11 articles',"Rédige l'arrêté du marché de Noël organisé par le comité des fêtes sur la place de l'Église, le samedi 11 décembre 2027 de 7 h à 22 h. Voies communales, en agglomération. Il faut autoriser l'occupation de la place, interdire le stationnement dès la veille, fermer une rue et prévoir une déviation.","La buvette n'est pas couverte par cet arrêté. Elle demande une autorisation séparée."],
-['Cimetière','04-cimetiere-liberer-des-emplacements','pdf','04','Schéma d\'une page des trois voies légales',"Notre cimetière est presque plein. Fais un schéma d'une page des solutions légales pour libérer des emplacements : terrain commun, concession expirée, concession abandonnée. Indique les délais, qui décide et les articles du CGCT.","Pour une concession abandonnée, le délai est d'un an depuis 2022. Les anciens modèles indiquent encore trois ans."]];
-const tabs=$('.onglets'),L=$('#liste');
-const voir=n=>{[...tabs.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});[...L.children].forEach((d,i)=>d.hidden=i!==n)};
-X.forEach(([nom,f,ext,v,titre,dem,pg],i)=>{
- const b=E('button',{textContent:nom,type:'button',id:'t'+i});b.setAttribute('role','tab');b.setAttribute('aria-controls','p'+i);b.onclick=()=>voir(i);
- b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+X.length)%X.length;voir(n);tabs.children[n].focus()}};tabs.append(b);
- const img=E('img',{className:'img',src:`exemples/vignettes/${v}.png`,alt:'Première page : '+titre,width:620,height:877,loading:'lazy'});img.style.height='auto';
- const g=E('div',{},img,E('p',{className:'petit',style:'margin-top:10px'},E('button',{type:'button',textContent:'Agrandir le document entier',onclick(){const d=$('#grand'),m=d.querySelector('img');m.src=`exemples/${f}.png`;m.alt=titre;d.showModal()}})));
- if(!dansClaude)g.append(E('p',{},E('a',{className:'btn',href:`exemples/${f}.${ext}`,download:'',textContent:ext==='pdf'?'Télécharger le PDF':'Télécharger le fichier Word'})));
- const p=E('div',{className:'ex',id:'p'+i},g,E('div',{},E('h3',{textContent:titre}),E('p',{className:'petit',textContent:'La demande à copier'}),E('pre',{textContent:dem}),bouton(dem,'Copier la demande'),E('div',{className:'piege'},E('b',{textContent:'Le piège évité'}),E('p',{textContent:pg}))));
- p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t'+i);L.append(p)});voir(0);$('#grand button').onclick=()=>$('#grand').close();
+/* ---- la rue des mairies, à l'échelle de leur porte ---- */
+{const M=['feins-en-gatinais','champoulet','chalette-sur-loing','rozieres-en-beauce','chatenoy','gien','marigny-les-usages'],L={'feins-en-gatinais':2.32,'champoulet':4.1,'chalette-sur-loing':6.55,'rozieres-en-beauce':6.37,'chatenoy':6.29,'gien':4.95,'marigny-les-usages':4.99};
+const pose=()=>{const r=$('#rue'),h=r.clientHeight;if(!h)return;const p=Math.min(h/4.35,innerWidth/16),g=p*.55;let x=Math.max(16,innerWidth*.04);r.replaceChildren();for(const n of M){if(x>innerWidth)break;const w=L[n]*p;r.append(E('img',{src:`images/mairies/detourees/${n}.webp`,alt:'',style:`left:${x}px;width:${w}px`}));x+=w+g}};pose();let s=innerWidth;addEventListener('resize',()=>{if(s!==innerWidth){s=innerWidth;pose()}});addEventListener('pose',pose)}
 
-[['Droit','Un conseiller n\'a pas reçu la convocation. Est-ce que la séance est valable ?'],['Urbanisme','Un habitant veut poser une clôture. Qu\'est-ce que je lui réponds ?'],['Personnel','Notre agent technique est absent un mois. Comment le remplacer ?'],['Budget','On doit changer la chaudière de l\'école et ce n\'était pas prévu au budget. Comment faire ?'],['Achats et aides','On veut refaire le toit de la salle des fêtes. Par quoi commencer, et quelles aides chercher ?'],['Sécurité','Le comité des fêtes organise un feu d\'artifice. Que doit faire la mairie ?'],['Communication','Fais un message pour prévenir d\'une coupure d\'eau mardi de 9 h à 12 h.'],['Vie de la mairie','J\'ai reçu une circulaire de six pages. Qu\'est-ce que je dois faire, et avant quand ?']]
-.forEach(([a,q])=>$('#serv').append(E('div',{},E('b',{textContent:a}),E('p',{textContent:q}),bouton(q,'Copier'))));
-const C2=[['permis','Qui étudie les demandes de permis ?','Qui étudie les demandes de permis : [ ]'],['actes','Envoi à la préfecture par @ctes','@ctes : [OUI / NON]',['Oui','Non']],['publicite','Publicité des actes (moins de 3 500 habitants)','[AFFICHAGE / PAPIER / SITE INTERNET / PAS DE DÉLIBÉRATION]',['Affichage','Papier','Site internet','Pas de délibération']],['panneaupocket','PanneauPocket','PanneauPocket : [OUI / NON]',['Oui','Non']],['dpd','Délégué à la protection des données (organisme)','Délégué à la protection des données : [ORGANISME]'],['cimetiere','Règlement du cimetière (date, ou « aucun »)','Règlement du cimetière : [DATE / AUCUN]']];
-C2.forEach(([id,l,,o])=>{const f=o?E('select',{id},E('option',{value:'',textContent:'Je ne sais pas'}),...o.map(v=>E('option',{value:v,textContent:v}))):E('input',{id,type:'text',autocomplete:'off'});$('#c2').append(E('label',{htmlFor:id},l,f))});
+/* ---- données ---- */
 const lire=(u,j)=>fetch(u).then(r=>{if(!r.ok)throw 0;return j?r.json():r.text()});
 const GAB={communes:'Instructions_commune_V3.md',intercommunalites:'Instructions_intercommunalite_V3.md'},T={},D={};
 const gab=g=>T[g]||=lire(GAB[g]).then(t=>{if(!t.includes('RAPPEL FINAL'))throw 0;return t}).catch(e=>{delete T[g];throw e});gab('communes').catch(()=>{});
 const net=t=>t.replace(/œ/gi,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 let I=null,sel=null,R=[],k=-1;const q=$('#q'),ch=$('#choix'),info=$('#info');
-const idx=lire('donnees/index.json',1).then(d=>{const n=c=>net(c)+' ',par=Object.fromEntries(d.communes.map(c=>[c[1],c]));I=d;d.l=[...d.communes.map(c=>({g:'communes',n:c[0],c:c[1],p:c[2],d:c[3],s:n(c[0])})),...d.anciennes.map(a=>{const c=par[a[1]];return{g:'communes',n:c[0],a:a[0],c:c[1],p:c[2],d:c[3],s:n(a[0])}}),...d.intercommunalites.map(c=>({g:'intercommunalites',n:c[0],c:c[1],p:'',d:c[2],s:n(c[0])}))];$('#datefiches').textContent=` Fiches mises à jour le ${d.date.split('-').reverse().join('/')}.`;if(d.note)info.replaceChildren(d.note+' ',E('a',{href:'https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/',target:'_blank',textContent:'Ouvrir la page complète'}));}).catch(()=>{info.textContent="La liste des communes n'a pas pu être chargée. Vous pouvez copier le mode d'emploi : l'assistant vous demandera le nom de votre commune."});
+const idx=lire('donnees/index.json',1).then(d=>{const n=c=>net(c)+' ',par=Object.fromEntries(d.communes.map(c=>[c[1],c]));I=d;d.l=[...d.communes.map(c=>({g:'communes',n:c[0],c:c[1],p:c[2],d:c[3],s:n(c[0])})),...d.anciennes.map(a=>{const c=par[a[1]];return{g:'communes',n:c[0],a:a[0],c:c[1],p:c[2],d:c[3],s:n(a[0])}}),...d.intercommunalites.map(c=>({g:'intercommunalites',n:c[0],c:c[1],p:'',d:c[2],s:n(c[0])}))];$('#datefiches').textContent=` Fiches mises à jour le ${d.date.split('-').reverse().join('/')}.`}).catch(()=>{info.textContent="La liste des communes n’a pas pu être chargée. Vérifiez la connexion, puis rechargez la page."});
+const dep=x=>I.departements[x.d]||x.d;
+
+/* ---- recherche ---- */
 const ferme=()=>{ch.hidden=true;k=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')};
-const cherche=async()=>{await idx;if(!I)return;const v=net(q.value).replace(/^st(e?) /,'saint$1 ').replace(/ st(e?) /g,' saint$1 ');if(v.length<2)return ferme();
+const prend=x=>{ferme();R=[];q.value='';location.hash=x.c};
+const cherche=async()=>{await idx;if(!I)return;const v=net(q.value).replace(/^st(e?) /,'saint$1 ').replace(/ st(e?) /g,' saint$1 ');if(v.length<2){info.textContent='Toutes les communes de France. Gratuit, sans inscription.';return ferme()}
  const m=v.split(' '),cp=/^\d{4,5}$|^2[ab]\d+$/.test(v);R=I.l.map(x=>({x,r:cp?(x.a?9:x.p.split(' ').includes(v)||x.c.toLowerCase()===v?0:(' '+x.p).includes(' '+v)?1:9):x.s===v+' '?0:x.s.startsWith(v)?1:(' '+x.s).includes(' '+v)?2:m.every(w=>(' '+x.s).includes(' '+w))?3:9})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||(a.x.g>b.x.g)-(a.x.g<b.x.g)||!!a.x.a-!!b.x.a||a.x.n.length-b.x.n.length||a.x.n.localeCompare(b.x.n,'fr')).slice(0,40).map(o=>o.x);
- k=-1;q.removeAttribute('aria-activedescendant');ch.replaceChildren(...R.map((x,i)=>{const l=E('li',{id:'o'+i,onmousedown(e){e.preventDefault()},onclick(){prend(x)}},(x.a||x.n)+' ',E('small',{textContent:x.g==='communes'?`${x.a?'aujourd\'hui '+x.n+' · ':''}${x.p.split(' ')[0]} · ${I.departements[x.d]||x.d}`:`intercommunalité · ${I.departements[x.d]||x.d}`}));l.setAttribute('role','option');l.setAttribute('aria-selected','false');return l}));
- ch.hidden=!R.length;q.setAttribute('aria-expanded',String(!!R.length));info.textContent=R.length?`${R.length===40?'Plus de 40':R.length} résultat${R.length>1?'s':''}.`:'Aucune commune trouvée. Vérifiez l\'orthographe ou essayez le code postal.'};
-q.oninput=cherche;q.onblur=()=>setTimeout(ferme,150);q.onkeydown=e=>{if(e.key==='Escape')return ferme();if(e.key==='Enter'){e.preventDefault();if(R.length)prend(R[Math.max(k,0)]);return}if(!['ArrowDown','ArrowUp'].includes(e.key)||ch.hidden)return;e.preventDefault();ch.children[k]?.setAttribute('aria-selected','false');k=(k+(e.key==='ArrowDown'?1:-1)+R.length)%R.length;const l=ch.children[k];l.setAttribute('aria-selected','true');l.scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',l.id)};
-const prend=async x=>{ferme();R=[];q.value=x.n;info.textContent='Chargement de la fiche…';try{const f=`${x.g}/${x.d}`,j=await (D[f]||=lire(`donnees/${f}.json`,1)),a=j.fiches[x.c],g=P=>P.map(p=>typeof p==='number'?j.blocs[p]:p).join('\n').trim();
- const c=I.complements.includes(x.d)?await lire(`donnees/complements/${x.d}.md`).catch(()=>''):'';sel={...x,f:g(a.f),i:g(a.i)+(c?'\n'+c.trim():''),j:j.date.split('-').reverse().join('/')};montre()}catch{delete D[`${x.g}/${x.d}`];info.textContent="La fiche n'a pas pu être chargée. Vérifiez la connexion, puis réessayez."}};
-const cv=$('#carte canvas'),cx=cv.getContext('2d'),leg=$('#carte figcaption'),leg0=leg.textContent;let Pt=null,tic=0;
-const dessine=(k=1)=>{if(!Pt)return;const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2),e=w*d/1040,m=20*e;if(!w)return;if(cv.width!==Math.round(w*d))cv.width=cv.height=Math.round(w*d);cx.clearRect(0,0,cv.width,cv.height);
- const S=sel&&(sel.g==='communes'?[sel.c]:I.membres?.[sel.c]||[]),pose=(i,r)=>{cx.beginPath();cx.arc(m+Pt[2*i]*e,m+Pt[2*i+1]*e,r,0,7);cx.fill()};
- cx.fillStyle=S?'#aab2d0':'#283583';const t=Math.max(1.1*d,3*e);for(let i=0;i<Pt.length/2;i++)cx.fillRect(m+Pt[2*i]*e-t/2,m+Pt[2*i+1]*e-t/2,t,t);
- if(S){const seul=S.length===1;for(const c of S){const i=rang[c];if(i===undefined)continue;if(seul){cx.fillStyle='#ed6e6c33';pose(i,(10+26*k)*d);cx.fillStyle='#fff';pose(i,10*d)}cx.fillStyle='#ed6e6c';pose(i,seul?7*d:Math.max(2.4*d,5*e))}}};
-const anime=()=>{cancelAnimationFrame(tic);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return dessine(.5);const a=performance.now(),f=n=>{const x=Math.min((n-a)/900,1);dessine(Math.sin(x*Math.PI*1.5)**2*(1-x)+.5*x);if(x<1)tic=requestAnimationFrame(f)};tic=requestAnimationFrame(f)};
-let rang={};idx.then(()=>{if(!I||I.note)return;return lire('donnees/points.json',1).then(a=>{if(a.length!==2*I.communes.length)return;Pt=a;I.communes.forEach((c,i)=>rang[c[1]]=i);$('#carte').hidden=false;dessine();new ResizeObserver(()=>dessine(.5)).observe(cv)})}).catch(()=>{});
-const pres=e=>{if(!Pt)return -1;const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1040-20,y=(e.clientY-b.top)/b.height*1040-20;let m=200,k=-1;for(let i=0;i<Pt.length/2;i++){const q=(Pt[2*i]-x)**2+(Pt[2*i+1]-y)**2;if(q<m){m=q;k=i}}return k};
-cv.onpointermove=e=>{const k=pres(e);leg.textContent=k<0?leg0:`${I.communes[k][0]} (${I.departements[I.communes[k][3]]})`};cv.onpointerleave=()=>leg.textContent=leg0;cv.onclick=e=>{const k=pres(e);if(k>=0)prend(I.l[k])};
-const montre=()=>{anime();const s=sel,com=s.g==='communes',L=s.f.split('\n'),v=d=>(L.find(l=>l.startsWith('- '+d))||'').slice(2).replace(/^[^:]*: /,''),nb=L.filter(l=>l.startsWith('- ')).length+s.i.split('\n').length;
- $('#fnom').textContent=s.n;$('#fsous').textContent=`${I.departements[s.d]} · fiche du ${s.j} · ${nb} lignes d'information`;info.textContent=`Fiche de ${s.n} affichée ci-dessous.`;
- const K=com?[['Population',v('Population légale')],['Intercommunalité',v('Intercommunalité').replace(/\(.*/,'')],["Document d'urbanisme",v("Document d'urbanisme").split('.')[0]],['Risques',v('Risques recensés')],['Comptable public',(s.i.match(/Comptable public : ([^,;]+)/)||[])[1]]]:[['Population',v('Population')],['Compétences',v('Exercées')],['Comptable public',(s.i.match(/Comptable public : ([^,;]+)/)||[])[1]]];
- $('#cles').replaceChildren(...K.filter(x=>x[1]).map(([a,b])=>E('li',{},E('b',{textContent:a}),b[0].toUpperCase()+b.slice(1))));
- $('#texte').replaceChildren(...(s.f+'\n**À qui s\'adresser**\n'+s.i).split('\n').filter(l=>l.trim()).map(l=>l.startsWith('**')?E('h4',{textContent:l.replace(/\*\*/g,'')}):E('p',{textContent:l.replace(/^- /,'')})));$('#texte').scrollTop=0;
- $('#fic').hidden=false;$('#qui').innerHTML='';$('#qui').append(E('b',{textContent:s.n}),` (${I.departements[s.d]})`);$('#chg').textContent='Changer';$('#copier').textContent=$('#copier').dataset.t=`Copier le mode d'emploi pour ${s.n}`;$('#plus').hidden=!com;$('#etat').textContent=''};
+ k=-1;q.removeAttribute('aria-activedescendant');ch.replaceChildren(...R.map((x,i)=>{const l=E('li',{id:'o'+i,onmousedown(e){e.preventDefault()},onclick(){prend(x)}},E('span',{textContent:x.a||x.n}),E('small',{textContent:x.g==='communes'?`${x.a?'aujourd’hui '+x.n+', ':''}${dep(x)} (${x.p.split(' ')[0]})`:`Intercommunalité, ${dep(x)}`}));l.setAttribute('role','option');l.setAttribute('aria-selected','false');return l}));ch.scrollTop=0;
+ ch.hidden=!R.length;q.setAttribute('aria-expanded',String(!!R.length));info.textContent=R.length?`${R.length===40?'Plus de 40':R.length} résultat${R.length>1?'s':''}.`:'Rien trouvé. Vérifiez l’orthographe ou essayez le code postal.'};
+q.oninput=cherche;q.onfocus=()=>{if(R.length&&q.value)cherche()};q.onblur=()=>setTimeout(ferme,150);q.onkeydown=e=>{if(e.key==='Escape')return ferme();if(e.key==='Enter'){e.preventDefault();if(R.length)prend(R[Math.max(k,0)]);return}if(!['ArrowDown','ArrowUp'].includes(e.key)||ch.hidden)return;e.preventDefault();ch.children[k]?.setAttribute('aria-selected','false');k=k<0&&e.key==='ArrowUp'?R.length-1:(k+(e.key==='ArrowDown'?1:-1)+R.length)%R.length;const l=ch.children[k];l.setAttribute('aria-selected','true');l.scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',l.id)};
+
+/* ---- carte ---- */
+const dc=$('#carte'),cv=dc.querySelector('canvas'),cx=cv.getContext('2d'),leg=dc.querySelector('p');let Pt=null;leg.textContent='Chaque point est une commune';
+const dessine=(s=-1)=>{const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2),e=w*d/1040;if(!w||!Pt)return;cv.width=cv.height=Math.round(w*d);cx.fillStyle='#0f1419';const t=Math.max(1.3*d,3.2*e);for(let i=0;i<Pt.length/2;i++)cx.fillRect((20+Pt[2*i])*e-t/2,(20+Pt[2*i+1])*e-t/2,t,t);if(s>=0){cx.fillStyle='#a33a22';cx.beginPath();cx.arc((20+Pt[2*s])*e,(20+Pt[2*s+1])*e,8*d,0,7);cx.fill()}};
+const pres=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1040-20,y=(e.clientY-b.top)/b.height*1040-20;let m=200,r=-1;for(let i=0;i<Pt.length/2;i++){const z=(Pt[2*i]-x)**2+(Pt[2*i+1]-y)**2;if(z<m){m=z;r=i}}return r};
+let vu=-1;cv.onpointermove=e=>{const i=pres(e);if(i===vu)return;vu=i;leg.textContent=i<0?'Chaque point est une commune':`${I.communes[i][0]} (${I.departements[I.communes[i][3]]})`;dessine(i)};cv.onclick=e=>{const i=pres(e);if(i>=0){dc.close();prend(I.l[i])}};
+idx.then(()=>{if(I&&matchMedia('(pointer:fine)').matches)$('#surcarte').hidden=false});$('#surcarte').onclick=async()=>{Pt||=await lire('donnees/points.json',1).catch(()=>null);if(!Pt)return;dc.showModal();dessine()};
+{const v=$('#vid');v.onloadedmetadata=()=>$$('.voirfilm').forEach(b=>{b.hidden=false;b.onclick=()=>{$('#film').showModal();v.play().catch(()=>{})}});$('#film').onclose=()=>v.pause();v.src='video/installer-l-assistant.mp4'}
+
+/* ---- réponses facultatives ---- */
+const C2=[['permis','Qui étudie les demandes de permis ?','Qui étudie les demandes de permis : [ ]',[['La commune','la commune'],['L’intercommunalité','l’intercommunalité'],['Un autre service','un autre service, à préciser']]],['actes','Envoyez-vous vos actes à la préfecture par internet (@ctes) ?','@ctes : [OUI / NON]',[['Oui','Oui'],['Non','Non']]],['publicite','Comment publiez-vous les actes de la commune ?','[AFFICHAGE / PAPIER / SITE INTERNET / PAS DE DÉLIBÉRATION]',[['Affichage','Affichage'],['Papier','Papier'],['Site internet','Site internet'],['Le conseil n’a pas délibéré','Pas de délibération']]],['panneaupocket','Utilisez-vous PanneauPocket ?','PanneauPocket : [OUI / NON]',[['Oui','Oui'],['Non','Non']]],['dpd','Quel organisme est votre délégué à la protection des données ?','Délégué à la protection des données : [ORGANISME]'],['cimetiere','De quand date le règlement du cimetière ?','Règlement du cimetière : [DATE / AUCUN]']];
+let rep={},fait=new Set(),place='';const garde=()=>{if(sel)mem.ecris({c:sel.c,n:sel.n,rep,fait:[...fait],place})};
+$('#qs').append(...C2.map(([id,l,,o])=>{if(!o){const f=E('input',{id,type:'text',autocomplete:'off',placeholder:id==='dpd'?'Nom de l’organisme, pas de la personne':'Une année, ou « aucun »'});f.oninput=()=>{rep[id]=f.value;garde()};return E('div',{className:'champ'},E('label',{className:'t',htmlFor:id,textContent:l}),f)}
+ return E('fieldset',{},E('legend',{textContent:l}),E('div',{className:'seg'},...[...o,['Je ne sais pas','']].map(([t,v])=>{const i=E('input',{type:'radio',name:id,value:v});i.onchange=()=>{rep[id]=v;garde()};return E('label',{},i,E('span',{textContent:t}))})))}));
+const remetRep=()=>C2.forEach(([id,,,o])=>{if(!o)$('#'+id).value=rep[id]||'';else $$(`input[name=${id}]`).forEach(i=>i.checked=i.value===(rep[id]||''))});
+
+/* ---- texte à coller ---- */
 const entete=()=>`Fiche établie le ${sel.j} avec les données publiques de l'État. À relire une fois : des erreurs sont possibles.\n${sel.f}`;
-const texte=async()=>{let t=await gab(sel?sel.g:'communes'),n=0;if(sel)t=t.replace(/\[FICHE NON REMPLIE[^\]]*\]/,entete).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,()=>sel.i);
- for(const [id,,c] of C2){const v=$('#'+id).value.trim().replace(/[\[\]\n]/g,' ');if(v&&t.includes(c)){n++;t=t.replace(c,()=>c.replace(/\[[^\]]*\]/,()=>v))}}return[t,n]};
-const suite=()=>sel?`La fiche de ${sel.n} est dedans.`:"Aucune commune choisie : l'assistant vous demandera son nom.";
-const rate=()=>{$('#etat').textContent="Le mode d'emploi n'a pas pu être lu. Rechargez la page."};
-$('#copier').onclick=async e=>{const b=e.currentTarget;let r;try{r=await texte()}catch{return rate()}const z=$('#secours'),ok=await copie(b,r[0]);z.hidden=ok;z.value=r[0];if(!ok)z.select();
- $('#etat').textContent=(ok?"Mode d'emploi copié. Collez-le dans Vibe. ":'Copie automatique refusée : sélectionnez tout le texte ci-dessous et copiez-le. ')+suite()+(r[1]?` ${r[1]} complément${r[1]>1?'s ajoutés':' ajouté'}.`:'')};
+const texte=async()=>{let t=(await gab(sel.g)).replace(/\[FICHE NON REMPLIE[^\]]*\]/,entete).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,()=>sel.i);if(sel.g==='communes')for(const [id,,c] of C2){const v=(rep[id]||'').trim().replace(/[\[\]\n]/g,' ');if(v&&t.includes(c))t=t.replace(c,()=>c.replace(/\[[^\]]*\]/,()=>v))}return t};
+const sauve=(nom,t)=>{const a=E('a',{href:URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'})),download:nom});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)},fic=()=>net(sel.n).replace(/ /g,'-');
+$('#copie0').onclick=async e=>{const b=e.currentTarget;try{const t=await texte();if(await colle(t))flash(b,'Copié');else{sauve(`assistant-${fic()}.txt`,t);flash(b,'Enregistré dans un fichier')}}catch{flash(b,'Rechargez la page')}};
+$('#lien').onclick=async e=>flash(e.currentTarget,await colle(location.origin+location.pathname+'#'+sel.c)?'Lien copié':SITE.slice(8,30));
+
+/* ---- installation, une action à la fois ---- */
+const img=(f,a,w,h)=>`<img class="capt" loading="lazy" src="images/etapes/${f}.png" alt="${a}" width="${w}" height="${h}">`,V='<a class="btn" href="https://chat.mistral.ai" target="_blank" rel="noopener">Ouvrir Mistral Vibe</a>';
+const S=[
+['Ouvrir un compte','J’ai un compte',()=>H(`<p>Mistral Vibe est une IA française. L’offre gratuite suffit pour commencer.</p><ol><li><span>Ouvrez le site <b>chat.mistral.ai</b>. Il s’ouvre dans un autre onglet, gardez celui-ci.</span></li><li><span>Cliquez sur <b>Sign up</b> (s’inscrire).</span></li><li><span>Utilisez l’adresse électronique de la mairie.</span></li></ol><p>${V}</p>`)],
+['Protéger vos échanges','Les deux sont désactivés',()=>H(`<p>Sans ce réglage, ce que vous écrivez peut servir à améliorer l’IA de Mistral.</p><ol><li><span>Dans Vibe, cliquez sur votre nom, en bas à gauche, puis sur <b>Paramètres</b> et <b>Confidentialité</b>.</span></li><li><span>Désactivez <b>Autoriser l’utilisation de vos interactions avec Vibe pour entraîner les modèles d’IA de Mistral</b>.</span></li><li><span>Plus bas, désactivez aussi les <b>Apprentissages</b>.</span></li></ol>${img('1-confidentialite','La page Confidentialité de Vibe, avec les deux interrupteurs désactivés',1492,658)}`)],
+['Créer un projet','Le projet est créé',()=>H(`<ol><li><span>Dans Vibe, à côté de <b>Projets</b>, cliquez sur <b>Nouveau Projet</b>.</span></li><li><span>Nommez-le <b>Assistant mairie</b>.</span></li><li><span>Cliquez sur <b>Créer</b>.</span></li></ol>${img('2-nouveau-projet','La fenêtre Créer un nouveau projet, avec le nom Assistant mairie',1026,758)}`)],
+['Coller le mode d’emploi','C’est collé et enregistré',()=>{const z=E('textarea',{readOnly:true,hidden:true,rows:7});z.setAttribute('aria-label','Mode d’emploi à copier');const g=E('div',{className:'gros'}),m=E('p',{textContent:`Le mode d’emploi de ${sel.n} est prêt. Sa fiche est dedans.`}),b=E('button',{className:'fort',type:'button',textContent:'Copier le mode d’emploi'}),f=E('button',{className:'lien',type:'button',textContent:'Ou le garder dans un fichier'});m.setAttribute('role','status');
+  b.onclick=async()=>{let t;try{t=await texte()}catch{m.textContent='Le mode d’emploi n’a pas pu être lu. Rechargez la page.';return}const ok=await colle(t);z.hidden=ok;z.value=t;if(ok){g.classList.add('fini');m.textContent='Copié. Allez dans Vibe et suivez les étapes ci-dessous.';b.textContent='Copier de nouveau'}else{m.textContent='Votre navigateur bloque la copie. Cliquez dans le texte ci-dessous, puis Ctrl + A et Ctrl + C.';z.select()}};
+  f.onclick=async()=>{try{sauve(`assistant-${fic()}.txt`,await texte());m.textContent='Fichier enregistré dans vos téléchargements.'}catch{m.textContent='Rechargez la page.'}};g.append(m,b,f);
+  return E('div',{},g,z,H(`<ol><li><span>Dans le projet, cliquez sur les trois points <b>⋮</b>, puis sur <b>Paramètres du projet</b>.</span></li></ol>${img('3-parametres-du-projet','Le menu du projet dans Vibe, avec Paramètres du projet',1630,584)}<ol style="counter-reset:n 1"><li><span>Cliquez dans <b>Instructions supplémentaires</b> et collez (<b>Ctrl + V</b>).</span></li><li><span>Cliquez sur <b>Enregistrer</b>.</span></li></ol>${img('4-instructions','La fenêtre Instructions de Vibe : le champ Instructions supplémentaires et le bouton Enregistrer',1346,923)}`))}],
+['Vérifier la fin du texte','Oui, je le vois',()=>{const r=E('div',{role:'status'}),b=E('button',{type:'button',textContent:'Non, le texte est coupé'});b.onclick=async()=>{const f=`fiche-${fic()}.txt`;let t;try{t=(await gab(sel.g)).replace(/\[FICHE NON REMPLIE[^\]]*\]/,()=>`Fiche de ${sel.n} : elle est dans le fichier « ${f} » joint au projet. La lire avant de répondre.`).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,'Les coordonnées locales sont à la fin de la fiche.')}catch{r.textContent='Rechargez la page.';return}sauve(f,entete()+'\n\n**À qui s’adresser**\n'+sel.i);const ok=await colle(t);r.replaceChildren(H(`<div class="avis" style="margin-top:22px"><p><b>Le texte était trop long. On le sépare en deux.</b></p><ol><li><span>${ok?'Un texte plus court vient d’être copié.':'Copiez le texte ci-dessous.'} Dans Vibe, effacez l'ancien, collez celui-ci et enregistrez.</span></li><li><span>La fiche est dans vos téléchargements : <b>${f}</b>. Ajoutez-la dans l’onglet <b>Fichiers</b> du projet, à côté de Conversations.</span></li></ol></div>`));if(!ok)r.append(E('textarea',{readOnly:true,rows:7,value:t}))};
+  return E('div',{},H('<p>Dans <b>Instructions supplémentaires</b>, descendez tout en bas du texte collé.</p><p style="font-size:22px"><b>Voyez-vous la partie « RAPPEL FINAL » à la fin ?</b></p>'),b,r)}],
+['Première conversation','C’est fait',()=>E('div',{},H('<p>Ouvrez une conversation <b>depuis le projet</b>, puis collez ceci :</p>'),ligne('Votre premier message',`Vérifions ensemble la fiche de ${sel.g==='communes'?'ma commune':'mon intercommunalité'}.`),H(`<ol style="margin-top:20px"><li><span>Il demande de confirmer qu’il n’y a aucune donnée personnelle. Répondez « oui ». Il le fera à chaque nouvelle conversation, c’est voulu.</span></li><li><span>Il montre la fiche. Dites-lui ce qui est faux et répondez à ses questions. « Je ne sais pas » est une bonne réponse.</span></li><li><span>Il vous donne un court texte. Copiez-le.</span></li><li><span>Retournez dans <b>⋮</b>, <b>Paramètres du projet</b>. Remplacez la partie <b>COMPLÉMENTS À REMPLIR</b> par ce texte, puis enregistrez.</span></li></ol><p>L’assistant ne peut pas l’enregistrer à votre place, mais c’est une seule fois.</p>`))],
+['Relier les textes de loi','Légifrance est relié',()=>E('div',{},H(`<p class="avis"><b>Votre assistant marche déjà</b> pour les courriers, les affiches et les articles. Pour une question de droit, il lui faut les textes sous les yeux.</p><ol><li><span>Créez un compte gratuit sur <a href="https://www.openlegi.fr/accounts/signup/" target="_blank" rel="noopener">openlegi.fr</a>. Ce service privé fait le lien avec Légifrance.</span></li><li><span>Dans Vibe : <b>Connecteurs</b>, puis <b>+ Ajouter un connecteur</b>, puis <b>Connecteur MCP personnalisé</b>.</span></li><li><span>Copiez ces valeurs, cliquez sur <b>Connecter</b> et identifiez-vous.</span></li></ol>`),ligne('Nom du Connecteur','legifrance'),ligne('URL du serveur','https://mcp.openlegi.fr/legifrance/mcp'),ligne('Client ID, si demandé','hZ7TfVcWnRDywnChOs8VuXHpvI94L3WiO9juPB4L'))],
+['Ajouter la carte et les chiffres','C’est ajouté',()=>E('div',{},H('<p>Même chemin, sans compte ni mot de passe. Si un champ <b>Token</b> apparaît, laissez-le vide.</p>'),...[['IGN : parcelles, plan d’urbanisme, monuments','ign','https://geollm.beta.ign.fr/geocontext/mcp'],['data.gouv.fr : les chiffres publics','datagouv','https://mcp.data.gouv.fr/mcp'],['Libre justice : les décisions de justice (facultatif)','justicelibre','https://justicelibre.org/mcp']].flatMap(([t,n,u])=>[E('h3',{textContent:t}),ligne('Nom du Connecteur',n),ligne('URL du serveur',u)]),H('<p style="margin-top:26px">Pour finir, dans une conversation du projet, cliquez sur <b>+</b>, puis <b>Outils</b>, et activez ces services.</p>'))],
+['Poser une vraie question','Terminer',()=>E('div',{},H('<p>Copiez une question et regardez sa réponse. <b>Ouvrez toujours le lien</b> qu’il donne pour vérifier.</p>'),ligne('Le conseil','Commune de 800 habitants : quel délai pour convoquer le conseil ? Consulte Légifrance et donne le lien.'),ligne('L’urbanisme','Autour de la mairie, quelle est la zone du plan d’urbanisme et y a-t-il un monument historique proche ?'),ligne('Les habitants','Fais un message pour prévenir d’une coupure d’eau mardi de 9 h à 12 h.'),H('<p style="margin-top:26px"><a class="btn" href="decouvrir.html#services">D’autres questions à copier</a></p><p><a href="images/mairies/affiche-trois-regles.pdf" download>Imprimer les trois règles à garder près de l’écran (PDF)</a></p>'))]];
+const NB=6;
+
+/* ---- affichage ---- */
+const VUES=()=>sel?.g==='communes'?[['fiche','Relire'],['questions','Compléter'],['installer','Installer']]:[['fiche','Relire'],['installer','Installer']];
+const seule=v=>{$('.barre').hidden=v==='outil';['accueil','outil','maj'].forEach(x=>$('#v-'+x).hidden=x!==v)};
+const focus=e=>{scrollTo({top:0,behavior:'instant'});e?.focus({preventScroll:true})};
+const fiche=()=>{const s=sel,com=s.g==='communes',L=s.f.split('\n'),v=d=>(L.find(l=>l.startsWith('- '+d+' :'))||'').slice(2).replace(/^[^:]*: /,''),maj=t=>t&&t[0].toUpperCase()+t.slice(1);
+ $('#tf').textContent=`Ce que l’assistant sait de ${com?s.n:'votre intercommunalité'}`;
+ const mairie=v(com?'Mairie':'Siège').split(' – '),K=com?[['Habitants',v('Population légale').replace(/ habitants.*/,'')],['Intercommunalité',v('Intercommunalité').replace(/ \(.*/,'')],['Plan d’urbanisme',maj(v("Document d'urbanisme").split('. ')[0].replace(/\.$/,''))],['Ouverture de la mairie',maj(v('Ouverture'))],['Risques',maj(v('Risques recensés'))],['Convocation du conseil',maj(v('Convocation du conseil').split(/, avec| \(|\./)[0])]]:[['Habitants',v('Population').replace(/ habitants.*/,'')],['Communes',(v('Population').match(/(\d+) communes/)||[])[1]],['Siège',mairie[0]],['Convocation du conseil','5 jours francs']];
+ $('#cles').replaceChildren(...K.filter(x=>x[1]).map(([a,b])=>E('div',{},E('dt',{textContent:a}),E('dd',{textContent:b.replace(/ (?=h\b|\d\d\b(?!\d))/g,'\u00a0')}))));
+ const a=L.findIndex(l=>/^\*\*(Qui fait quoi|Compétences)/.test(l)),W=[];for(let i=a+1;a>=0&&i<L.length&&L[i].startsWith('- ');i++){const t=L[i].slice(2);if(/^Intercommunalité :|^Déchets financés/.test(t))continue;
+  if(/^Elle confie/.test(t)){for(const p of t.replace(/^[^:]*: /,'').split(' ; ')){const m=p.match(/^(.*) \(([^()]*)\)$/);if(m)W.push([m[1],m[2],'pour l’intercommunalité'])}continue}
+  const j=t.indexOf(' : ');if(j<0)continue;let q0=t.slice(0,j),w=t.slice(j+3),n='';if(/^Rien de déclaré|^Non déclarées/.test(q0)){q0=com?'La commune, en principe':'Les communes ou un syndicat, en principe';n='À vérifier : rien n’est déclaré à l’État'}else if(q0==='Exercées')q0=s.n;else if(/^Aussi membre/.test(q0)){q0='Aussi membre de'}else q0=q0.replace(/ s'occupe de$/,'').replace(/^Adhère à (.*) pour$/,'$1');W.push([q0,w,n])}
+ $('#tq').hidden=!W.length;$('#qui').replaceChildren(...W.map(([a,b,n])=>E('tr',{},E('th',{scope:'row'},a,...(n?[E('small',{textContent:n})]:[])),E('td',{textContent:b}))));
+ const tout=(s.f+'\n**À qui s\'adresser**\n'+s.i).split('\n').filter(l=>l.trim());$('#tout').open=false;$('#tout summary').textContent=`Voir toute la fiche (${tout.filter(l=>!l.startsWith('**')).length} lignes)`;$('#texte').replaceChildren(...tout.map(l=>l.startsWith('**')?E('h3',{textContent:l.replace(/\*\*/g,'')}):E('p',{textContent:l.replace(/^- /,'')})))};
+const ciel=async s=>{const z=$('.ciel'),cr=$('#credit');cr.hidden=true;z.replaceChildren();if(s.g!=='communes')return;try{const g=await fetch(`https://geo.api.gouv.fr/communes/${s.c}?fields=mairie,centre`).then(r=>r.json()),[lo,la]=(g.mairie||g.centre).coordinates;if(sel!==s)return;const b=z.getBoundingClientRect(),fin=devicePixelRatio>1.4,Z=fin?18:17,t=fin?128:256,N=2**Z,X=(lo+180)/360*N,Y=(1-Math.log(Math.tan(la*Math.PI/180)+1/Math.cos(la*Math.PI/180))/Math.PI)/2*N,cx=b.width/2,cy=b.height*(b.height>b.width?.4:.42);
+ for(let i=Math.floor(X-cx/t);i<=X+(b.width-cx)/t;i++)for(let j=Math.floor(Y-cy/t);j<=Y+(b.height-cy)/t;j++){const m=E('img',{alt:'',width:t+1,height:t+1,style:`left:${Math.floor(cx+(i-X)*t)}px;top:${Math.floor(cy+(j-Y)*t)}px;width:${t+1}px;height:${t+1}px`});m.onload=()=>{m.className='la';cr.hidden=false};m.src=`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX=${Z}&TILECOL=${i}&TILEROW=${j}`;z.append(m)}}catch{}};
+const charge=async code=>{if(sel?.c===code)return true;await idx;const x=I?.l.find(o=>o.c===code&&!o.a);if(!x)return false;const f=`${x.g}/${x.d}`;try{const j=await(D[f]||=lire(`donnees/${f}.json`,1)),a=j.fiches[x.c],g=P=>P.map(p=>typeof p==='number'?j.blocs[p]:p).join('\n').trim(),c=I.complements.includes(x.d)?await lire(`donnees/complements/${x.d}.md`).catch(()=>''):'';sel={...x,f:g(a.f),i:g(a.i)+(c?'\n'+c.trim():''),j:j.date.split('-').reverse().join('/')}}catch{delete D[f];throw 0}
+ const m=mem.lis(),meme=m.c===code;rep=meme?m.rep||{}:{};fait=new Set(meme?m.fait||[]:[]);place=meme?m.place||'':'';remetRep();return true};
+const route=async()=>{let h=decodeURIComponent(location.hash.slice(1));const [code,vue='fiche',n]=h.split('/');
+ if(/^(exemples|reponse|services|comprendre|comparer|territoire|regles)$/.test(h)){location.replace('decouvrir.html#'+h);return}
+ if(h==='mettre-a-jour'){seule('maj');document.title='Mettre à jour votre assistant';return focus($('#v-maj h1'))}
+ if(/^(\d{5}|2[AB]\d{3}|\d{9})$/.test(code)){let ok;try{ok=await charge(code)}catch{info.textContent='La fiche n’a pas pu être chargée. Vérifiez la connexion, puis réessayez.'}
+  if(ok){const neuf=$('#v-outil').hidden||$('#nom').textContent!==sel.n,L=VUES(),i=Math.max(0,L.findIndex(v=>v[0]===vue)),v=L[i][0];seule('outil');document.title=`${sel.n} : préparez l’assistant de la mairie`;
+   if(neuf){$('#nom').textContent=sel.n;const p=(sel.f.match(/Population(?: légale)? : ([\d\s\u202f\u00a0]+) habitants/)||[])[1];$('#ou').textContent=`${dep(sel)}${p?`, ${p.trim()} habitants`:''}`;fiche();ciel(sel)}
+   $('#prog').replaceChildren(...L.map(([id,t],j)=>{const a=E('a',{href:`#${code}/${id}`,textContent:`${j+1}. ${t}`});if(j===i)a.setAttribute('aria-current','step');return E('li',{className:j<i?'fait':''},a)}));
+   ['fiche','questions','installer'].forEach(x=>$('#e-'+x).hidden=x!==v);place=location.hash;
+   if(v==='installer')installe(Math.min(Math.max(+n||1,1),S.length));else{$('#suite').textContent=v==='fiche'?'C’est bon, continuer':'Continuer';$('#suite').onclick=()=>location.hash=`${code}/${L[i+1][0]}`;$('#retour').textContent='Retour';$('#retour').onclick=()=>location.hash=i?`${code}/${L[i-1][0]}`:''}
+   garde();return focus(v==='installer'&&n?$('#pas h2'):$(`#e-${v} h1`))}}
+ seule('accueil');document.title="Préparez l’assistant de votre mairie";dispatchEvent(new Event('pose'));const m=mem.lis(),r=$('#reprendre');r.hidden=!(m.c&&m.place);if(m.c){r.href=m.place||'#'+m.c;r.textContent=`Reprendre avec ${m.n}`}
+ if(h==='aide')$('#aide').scrollIntoView();else if(!matchMedia('(pointer:coarse)').matches)q.focus({preventScroll:true})};
+const installe=n=>{const c=sel.c,[t,ok,f]=S[n-1],va=i=>`#${c}/installer/${i}`;
+ $('#listeS').replaceChildren(...S.flatMap(([t],i)=>{const a=E('a',{href:va(i+1)},E('i',{textContent:fait.has(i+1)?'✓':i+1}),E('span',{textContent:t}));if(i+1===n)a.setAttribute('aria-current','step');const l=E('li',{className:fait.has(i+1)?'ok':''},a);return i===NB?[E('li',{className:'sep',textContent:'Pour aller plus loin'}),l]:[l]}));
+ $('#e-installer').classList.toggle('court',n>1);$('#chapoI').hidden=n>1;const h=E('h2',{textContent:t});h.tabIndex=-1;h.style.outline=0;$('#pas').replaceChildren(E('p',{id:'etapeN',textContent:n<=NB?`Action ${n} sur ${NB}`:'Pour aller plus loin'}),h,f());
+ const s=$('#suite'),r=$('#retour');s.textContent=ok;s.onclick=()=>{fait.add(n);garde();if(n===S.length){location.hash='';return}location.hash=va(n+1)};r.textContent='Retour';r.onclick=()=>location.hash=n>1?va(n-1):`${c}/${VUES().at(-2)[0]}`};
+addEventListener('hashchange',()=>{if(location.hash!=='#aide')route()});idx.then(route);
+document.querySelectorAll('a[href="#aide"]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#aide').scrollIntoView()});
+
+/* ---- mise à jour ---- */
+const rateMaj=()=>{$('#majetat').textContent="La mise à jour n’a pas pu être préparée. Vérifiez la connexion, puis rechargez la page."};
 $('#maj').onclick=async()=>{const e=$('#majetat'),v=$('#ancien').value,z=$('#majsecours');z.hidden=true;await idx;
- if(!/COMPL[ÉE]MENTS|MA COMMUNE|MON INTERCOMMUNALIT/.test(v)){e.textContent="Ce texte ne ressemble pas au mode d'emploi. Vérifiez que vous avez tout sélectionné dans Instructions supplémentaires.";return}
+ if(!/COMPL[ÉE]MENTS|MA COMMUNE|MON INTERCOMMUNALIT/.test(v)){e.textContent="Ce texte ne ressemble pas au mode d’emploi. Vérifiez que vous avez tout sélectionné dans Instructions supplémentaires.";return}
  if(!I)return rateMaj();
  const inter=/MON INTERCOMMUNALIT/.test(v),code=((inter?v.match(/SIREN : (\d{9})/):v.match(/Code INSEE : (\w{5})/))||[])[1],x=I.l.find(o=>o.c===code&&!o.a&&(o.g==='intercommunalites')===inter);
- if(x&&sel?.c!==x.c)await prend(x);
- if(!sel||(x&&sel.c!==x.c)){e.textContent=code&&!x?"Cette commune n'est plus dans la liste : elle a peut-être fusionné. Choisissez-la en haut de la page, puis cliquez de nouveau.":"La fiche est vide dans ce texte. Choisissez votre commune en haut de la page, puis cliquez de nouveau.";return}
+ if(!x){e.replaceChildren(code?"Cette commune n’est plus dans la liste : elle a peut-être fusionné. ":'La fiche est vide dans ce texte. ',E('a',{href:'#',textContent:'Choisissez votre commune'}),', puis suivez les étapes.');return}
+ try{await charge(x.c)}catch{return rateMaj()}
  const coupe=t=>t.match(/(^|\n)#* *COMPL[ÉE]MENTS À REMPLIR[^\n]*\n([\s\S]*?)(?=\n#* *MISE EN ROUTE)/),m=coupe(v),av=(v.match(/Fiche établie le (\d\d\/\d\d\/\d{4})/)||[])[1];let t;
  try{t=await gab(sel.g)}catch{return rateMaj()}
  t=t.replace(/\[FICHE NON REMPLIE[^\]]*\]/,entete).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,()=>sel.i);const n=coupe(t);if(m&&n)t=t.replace(n[2],()=>m[2].trim()+'\n');
- const ok=await copie($('#maj'),t);z.hidden=ok;z.value=t;if(!ok)z.select();
- e.replaceChildren(E('b',{textContent:ok?`C'est prêt et copié pour ${sel.n}. `:`C'est prêt pour ${sel.n} : copiez le texte ci-dessous. `}),`${av?`Ancienne fiche : ${av}. `:''}Nouvelle fiche : ${sel.j}. ${m?'Vos réponses sont gardées.':"Vos réponses n'ont pas été trouvées : l'assistant vous reposera ses questions."} Dans Vibe, sélectionnez tout, collez à la place, puis cliquez sur Enregistrer.`)};
-const rateMaj=()=>{$('#majetat').textContent="La mise à jour n'a pas pu être préparée. Vérifiez la connexion, puis rechargez la page."};
-const sauve=(nom,t)=>{const a=E('a',{href:URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'})),download:nom});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
-$('#fichier').onclick=async()=>{try{const [t]=await texte();sauve(`assistant-${sel?net(sel.n).replace(/ /g,'-'):'mairie'}.txt`,t);$('#etat').textContent='Fichier enregistré dans vos téléchargements. '+suite()}catch{rate()}};
-$('#seule').onclick=async e=>{const b=e.currentTarget;if(!sel){location.hash='';location.hash='commune';return}const f=`fiche-${net(sel.n).replace(/ /g,'-')}.txt`;try{const t=(await gab(sel.g)).replace(/\[FICHE NON REMPLIE[^\]]*\]/,()=>`Fiche de ${sel.n} : elle est dans le fichier « ${f} » joint au projet. La lire avant de répondre.`).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,'Les coordonnées locales sont à la fin de la fiche.');sauve(f,entete()+'\n\n**À qui s\'adresser**\n'+sel.i);await copie(b,t)}catch{rate()}};
-if(dansClaude)$('#fichier').hidden=$('#long').hidden=true;
-
-const ligne=(z,l,v)=>$(z).append(E('div',{className:'cp'},E('span',{textContent:l}),E('code',{textContent:v}),bouton(v,'Copier')));
-ligne('#k1','Nom du Connecteur','legifrance');ligne('#k1','URL du serveur','https://mcp.openlegi.fr/legifrance/mcp');ligne('#k1','Client ID, si demandé','hZ7TfVcWnRDywnChOs8VuXHpvI94L3WiO9juPB4L');
-for(const [t,n,u] of [['IGN','ign','https://geollm.beta.ign.fr/geocontext/mcp'],['data.gouv.fr','datagouv','https://mcp.data.gouv.fr/mcp'],['Libre justice (facultatif)','justicelibre','https://justicelibre.org/mcp']]){$('#k2').append(E('h4',{textContent:t}));ligne('#k2','Nom du Connecteur',n);ligne('#k2','URL du serveur',u)}
-ligne('#k3','Pour commencer','Vérifions ensemble la fiche de ma commune.');ligne('#k3','Deuxième essai','Commune de 800 habitants : quel délai pour convoquer le conseil ? Consulte Légifrance et donne le lien.');ligne('#k3','Troisième essai',"Autour de la mairie, quelle est la zone du plan d'urbanisme et y a-t-il un monument historique proche ?");
-
-[['Notre assistant',"Des instructions à installer dans Mistral Vibe","La fiche de chaque commune est déjà remplie. Accès aux textes de loi à brancher soi-même","Instructions gratuites. Vibe : offre gratuite limitée, puis payante"],
-['Berger-Levrault',"Un logiciel de gestion de mairie avec de l'IA dedans (WeMagnus, WeDelib)","Tout se fait dans le logiciel, jusqu'à l'envoi au contrôle de légalité","Non publié"],
-['CmonIA',"Un assistant public de Bourgogne-Franche-Comté, que le GIP RECIA doit proposer en Centre-Val de Loire","Rien à installer, cadre public. Pas encore relié à Légifrance","Centre-Val de Loire : non trouvé"],
-['Delibia',"Un assistant et un moteur de recherche pour les collectivités","Des millions de décisions d'autres collectivités, selon l'éditeur","Une licence offerte à la secrétaire, conditions à confirmer. Sinon, sur devis"],
-['Région Grand Est',"Un projet d'assistant avec la Banque des Territoires, pour les moins de 1 500 habitants","Un soutien national et des formations prévues. Pas encore disponible","Gratuité annoncée"],
-['Weka',"Une base documentaire juridique avec un assistant, pour les moins de 2 000 habitants","Des contenus rédigés par des experts","À partir de 450 € par an"]]
-.forEach(([n,...c])=>{const r=E('tr',{},E('th',{scope:'row',textContent:n}));c.forEach((t,i)=>{const d=E('td',{textContent:t});d.dataset.l=["Ce que c'est",'À savoir','Prix trouvé'][i];r.append(d)});$('#offres').append(r)});
+ const ok=await colle(t);z.hidden=ok;z.value=t;if(!ok)z.select();
+ e.replaceChildren(E('b',{textContent:ok?`C’est prêt et copié pour ${sel.n}. `:`C’est prêt pour ${sel.n} : copiez le texte ci-dessous. `}),`${av?`Ancienne fiche : ${av}. `:''}Nouvelle fiche : ${sel.j}. ${m?'Vos réponses sont gardées.':"Vos réponses n’ont pas été trouvées : l’assistant vous reposera ses questions."} Dans Vibe, sélectionnez tout, collez à la place, puis cliquez sur Enregistrer.`)};
 }</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>e.value,was={},t={};document.querySelectorAll('input,select').forEach(e=>was[e.id]=v(e));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a&&v(e)!==b){e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
 </body></html>

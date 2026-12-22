@@ -94,11 +94,13 @@ N'utilisez pas les pouces 👍 👎 sous les réponses : ils transmettent l'éch
 
 **La commune ne se choisit pas dans Vibe** : ni dans le profil, ni dans les paramètres. Elle se choisit sur [la page de l'assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), **avant** de copier.
 
-1. En haut de la page, tapez le nom ou le code postal de votre commune, ou le nom de votre intercommunalité. Choisissez-la dans la liste.
+1. Tapez le nom ou le code postal de votre commune, ou le nom de votre intercommunalité. Choisissez-la dans la liste.
 2. Sa fiche s'affiche. Parcourez-la, surtout « Qui fait quoi ».
-3. Descendez à l'étape 2 de la page et cliquez sur **Copier le mode d'emploi**. La fiche est dedans.
+3. Cliquez sur **Copier le mode d'emploi**, sous le nom de la commune. La fiche est dedans.
 
-![La recherche d'une commune et sa fiche déjà remplie](images/etapes/0-nom-de-la-commune.png)
+Vous pouvez aussi cliquer sur **C'est bon, continuer** : la page vous guide jusqu'au bout, une action à la fois, et garde votre progression sur cet ordinateur.
+
+![La fiche d'une commune, déjà remplie : habitants, intercommunalité, plan d'urbanisme, ouverture, risques, convocation du conseil. À gauche, le bouton Copier le mode d'emploi](images/etapes/0-nom-de-la-commune.png)
 
 <details>
 <summary><strong>La page ne s'ouvre pas ?</strong></summary>
@@ -139,11 +141,11 @@ N'utilisez pas les pouces 👍 👎 sous les réponses : ils transmettent l'éch
 
 Mistral ne précise pas de longueur maximale dans sa documentation. Si le texte ne passe pas, essayez dans cet ordre.
 
-**D'abord, séparez la fiche.** À l'étape 2 de la page, cliquez sur **séparez la fiche**. Le texte copié est plus court : collez-le. La fiche est dans vos téléchargements : ajoutez-la au projet avec **⋮** > **Télécharger des fichiers**.
+**D'abord, séparez la fiche.** Sur la page, à l'action 5 « Vérifier la fin du texte », cliquez sur **Non, le texte est coupé**. Le texte copié est plus court : collez-le. La fiche est dans vos téléchargements : ajoutez-la au projet avec **⋮** > **Télécharger des fichiers**.
 
 **Si c'est encore trop long :**
 
-1. Sur la page, cliquez sur **Le garder dans un fichier**, puis ajoutez ce fichier au projet.
+1. Sur la page, à l'action 4 « Coller le mode d'emploi », cliquez sur **Ou le garder dans un fichier**, puis ajoutez ce fichier au projet.
 2. Collez ceci dans **Instructions supplémentaires** :
 
 ```text

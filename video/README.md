@@ -26,7 +26,7 @@ Ce parcours montre l'ordre des gestes. Pour les adresses à copier et les pannes
 1. **Le compte.** Sur `chat.mistral.ai`, cliquez sur *Sign up* et utilisez l'adresse de la mairie.
 2. **L'entraînement de l'IA.** Dans Vibe, cliquez sur votre nom, en bas à gauche, puis *Paramètres* et *Confidentialité*. Désactivez *Autoriser l'utilisation de vos interactions avec Vibe pour entraîner les modèles d'IA de Mistral*.
 3. **Les Apprentissages.** Sur la même page, désactivez-les.
-4. **Le mode d'emploi.** Ouvrez [la page de l'assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), pas Vibe. En haut, tapez le nom de votre commune et choisissez-la dans la liste. Sa fiche est déjà remplie. À l'étape 2 de la page, cliquez sur *Copier le mode d'emploi*.
+4. **Le mode d'emploi.** Ouvrez [la page de l'assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), pas Vibe. Tapez le nom de votre commune et choisissez-la dans la liste. Sa fiche est déjà remplie. Cliquez sur *Copier le mode d'emploi*, sous le nom de la commune.
 5. **Le projet.** Dans Vibe, à côté de *Projets*, cliquez sur *Nouveau Projet*. Nommez-le « Assistant mairie » et cliquez sur *Créer*.
 6. **Coller.** Dans le projet, cliquez sur les trois points, puis *Paramètres du projet*. Collez dans *Instructions supplémentaires* et enregistrez. Le texte doit se terminer par « RAPPEL FINAL ».
 7. **Légifrance.** Créez un compte gratuit sur `openlegi.fr`. Dans Vibe : *Connecteurs*, *Ajouter un connecteur*, *Connecteur MCP personnalisé*. Collez le nom et l'adresse, cliquez sur *Connecter*, puis autorisez l'accès.

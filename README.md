@@ -49,7 +49,9 @@ Cliquez sur une image pour télécharger le document et copier la demande qui pe
 
 ![Thorailles, 201 habitants, vue du ciel. Ce que l'assistant sait déjà : le plan d'urbanisme intercommunal, le délai de convocation, l'église, monument historique, le cimetière, l'eau.](images/mairies/3-il-connait-la-commune.webp)
 
-Sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tapez le nom de votre commune ou de votre intercommunalité, ou cliquez sur la carte. La fiche s'affiche et se place toute seule dans le texte à copier.
+Sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tapez le nom de votre commune ou de votre intercommunalité, ou choisissez-la sur la carte. La fiche s'affiche et se place toute seule dans le texte à copier. La page vous guide ensuite, une action à la fois.
+
+**Vous aidez une mairie ?** Ouvrez sa commune et cliquez sur « Copier le lien à partager ». Le lien ouvre directement la bonne fiche : [exemple avec Thorailles](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#45322).
 
 **À relire une fois.** Ces données sont publiques, et refaites chaque mois. Des erreurs sont possibles, surtout sur « qui fait quoi ». [D'où viennent-elles ?](outils/SOURCES.md)
 
