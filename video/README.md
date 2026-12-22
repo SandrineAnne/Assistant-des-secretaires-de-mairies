@@ -1,0 +1,38 @@
+# Installer l'assistant, pas à pas : la matinée de Claire
+
+![La mairie et le titre « Installer l'assistant de mairie, pas à pas »](affiche.jpg)
+
+**La vidéo de 3 minutes sera ajoutée ici prochainement.** En attendant, voici le même parcours en images, puis en texte.
+
+Claire est secrétaire de mairie. Un matin, le maire lui demande jusqu'à quand elle peut envoyer la convocation du conseil. Elle installe l'assistant, puis lui pose la question. À chaque étape terminée, une fenêtre de la mairie s'allume.
+
+La commune et la secrétaire sont fictives. **Les écrans du compte, de confidentialité, du projet et des instructions sont de vraies captures de Vibe**, prises le 22 décembre 2026, avec un compte et un projet renommés. La page de l'assistant est aussi la vraie page. Les autres sont redessinés et simplifiés.
+
+## Le parcours en images
+
+| | |
+|:---:|:---:|
+| ![Page Confidentialité de Vibe, entraînement désactivé](images/1-confidentialite.jpg)<br>**1.** Refuser l'entraînement de l'IA | ![Case Commune remplie sur la page de l'assistant](images/2-nom-de-la-commune.jpg)<br>**2.** Écrire le nom de la commune, puis copier |
+| ![Mode d'emploi collé dans les instructions du projet](images/3-coller.jpg)<br>**3.** Coller le mode d'emploi dans Vibe | ![Autorisation donnée à Vibe pour consulter Légifrance](images/4-legifrance.jpg)<br>**4.** Relier Légifrance |
+| ![Fiche de la commune et question sur l'eau](images/5-fiche.jpg)<br>**5.** Répondre à quelques questions, une seule fois | ![Réponse de l'assistant sur la convocation, avec le lien vers l'article](images/6-reponse.jpg)<br>**6.** Poser la première question |
+
+Ce parcours montre l'ordre des gestes. Pour les adresses à copier et les pannes, gardez [le guide d'installation](../INSTALLATION_MISTRAL_VIBE.md) ouvert à côté.
+
+## Le parcours en texte
+
+À imprimer, ou à lire si vous ne pouvez pas voir les images.
+
+1. **Le compte.** Sur `chat.mistral.ai`, cliquez sur *Sign up* et utilisez l'adresse de la mairie.
+2. **L'entraînement de l'IA.** Dans Vibe, cliquez sur votre nom, en bas à gauche, puis *Paramètres* et *Confidentialité*. Désactivez *Autoriser l'utilisation de vos interactions avec Vibe pour entraîner les modèles d'IA de Mistral*.
+3. **Les Apprentissages.** Sur la même page, désactivez-les.
+4. **Le mode d'emploi.** Ouvrez [la page de l'assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), pas Vibe. À l'étape 2, écrivez le nom de votre commune dans la case *Commune* et cliquez sur *Copier le mode d'emploi de l'assistant*.
+5. **Le projet.** Dans Vibe, à côté de *Projets*, cliquez sur *Nouveau Projet*. Nommez-le « Assistant mairie » et cliquez sur *Créer*.
+6. **Coller.** Dans le projet, cliquez sur les trois points, puis *Paramètres du projet*. Collez dans *Instructions supplémentaires* et enregistrez. Le texte doit se terminer par « RAPPEL FINAL ».
+7. **Légifrance.** Créez un compte gratuit sur `openlegi.fr`. Dans Vibe : *Connecteurs*, *Ajouter un connecteur*, *Connecteur MCP personnalisé*. Collez le nom et l'adresse, cliquez sur *Connecter*, puis autorisez l'accès.
+8. **L'IGN et data.gouv.fr.** Faites la même chose. Aucun compte n'est demandé.
+9. **Les outils.** Dans le projet, cliquez sur *+*, puis *Outils*, et activez les trois services.
+10. **La fiche.** Écrivez : « Prépare la fiche de ma commune. » Confirmez qu'il n'y a aucune donnée personnelle. L'assistant cherche l'essentiel, puis pose quelques questions. Vous pouvez répondre « Je ne sais pas ».
+11. **Une seule fois.** Copiez la fiche en haut des *Instructions* et enregistrez. L'assistant ne peut pas le faire à votre place.
+12. **La question du maire.** Conseil le jeudi 14 janvier 2027 : convocation au plus tard le dimanche 10, en pratique le vendredi 8 (article L. 2121-11 du code général des collectivités territoriales, communes de moins de 3 500 habitants). Claire ouvre le lien pour vérifier, et le maire relit avant de signer.
+
+Parcours réalisé le 22 décembre 2026. À revoir en même temps que le guide d'installation.
