@@ -1,37 +1,31 @@
 # L'assistant IA des secrétaires de mairie
 
-![Une mairie de village : installer l'assistant de mairie, pas à pas](video/affiche.jpg)
+[![34 869 communes : il connaît déjà la vôtre. Une carte de France où chaque point est une commune.](images/visuels/1-carte-des-communes.png)](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
 
 **Une métropole a des juristes, des urbanistes et un service communication. Dans un village, une seule personne fait tout.** Cet assistant l'aide à trouver la règle, à écrire le courrier ou l'arrêté, et à gagner du temps.
 
-**Il connaît déjà votre commune.** Pour toutes les communes et intercommunalités de France, une fiche est prête : population, budget, urbanisme, risques, écoles, interlocuteurs.
+### [➜ Trouver ma commune](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
 
 > ### C'est votre première visite sur GitHub ?
 > Ce site est fait pour les informaticiens. Vous n'avez rien à y comprendre, et vous ne pouvez rien casser.
 >
 > **[Ouvrez plutôt la page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)** : tout y est, sans jargon.
 
-**Sur cette page :** [à quoi ça sert](#à-quoi-ça-sert-) · [comment ça marche](#comment-ça-marche-) · [votre commune](#il-connaît-déjà-votre-commune) · [l'installer](#linstaller-en-5-étapes) · [l'essayer](#vos-premières-demandes) · [les règles](#les-trois-règles-à-retenir) · [vos questions](#vos-questions)
+**Sur cette page :** [à quoi ça sert](#à-quoi-ça-sert-) · [ce qu'il sait déjà](#il-connaît-déjà-votre-commune) · [commencer](#trois-gestes-pour-commencer) · [l'installer](#linstaller-en-5-étapes) · [l'essayer](#vos-premières-demandes) · [les règles](#les-trois-règles-à-retenir) · [équiper un territoire](#vous-accompagnez-plusieurs-communes-) · [vos questions](#vos-questions)
 
 ---
 
 ## À quoi ça sert ?
 
-Un matin, le maire demande : « Le conseil est le jeudi 14 janvier. Jusqu'à quand pouvez-vous envoyer la convocation ? »
+Vous posez votre question comme à une collègue. Il répond d'abord, puis donne la règle et un lien pour vérifier.
 
-| Sans l'assistant | Avec l'assistant |
-|---|---|
-| Vous cherchez l'article, puis vous comptez les jours « francs ». Un doute, et vous téléphonez. | Vous écrivez la question, comme à une collègue. |
+![La même question, sans la fiche puis avec la fiche. Sans : « Combien d'habitants compte votre commune ? » Avec : « Dimanche 10, dernier délai. Visez vendredi 8. »](images/visuels/2-avec-et-sans-la-fiche.png)
 
-Voici le genre de réponse attendue :
+Et il explique les mots compliqués :
 
-> **Au plus tard le dimanche 10 janvier. En pratique, envoyez-la le vendredi 8.**
->
-> Il faut trois jours entiers entre l'envoi et la réunion : lundi, mardi et mercredi.
->
-> Texte vérifié : [article L. 2121-11 du code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389867)
+![« Trois jours francs » : pour un conseil le jeudi 14 janvier, il faut trois jours entiers, lundi, mardi et mercredi. Dernier envoi possible le dimanche 10. Envoyez le vendredi 8.](images/visuels/3-trois-jours-francs.png)
 
-La réponse d'abord, la règle ensuite, et un lien pour vérifier. *(Exemple pour une commune de moins de 3 500 habitants.)*
+Le texte officiel : [article L. 2121-11 du code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389867).
 
 ### Il prépare aussi vos documents
 
@@ -43,39 +37,23 @@ Cliquez sur une image pour télécharger le document et copier la demande qui pe
 
 ---
 
-## Comment ça marche ?
+## Il connaît déjà votre commune
 
-Imaginez une remplaçante qui arrive lundi matin. Elle écrit très bien, mais elle ne connaît ni votre métier, ni votre commune. Il lui faut trois choses.
+![Ce qu'il sait déjà, et ce que ça change : 300 habitants, donc 3 jours francs ; l'eau gérée par un syndicat, donc il dit qui appeler ; un plan d'urbanisme intercommunal ; un risque d'inondation ; les comptes de 2025 ; les bons services avec leur numéro.](images/visuels/4-ce-qu-il-sait-deja.png)
 
-| Pour la remplaçante | Pour l'assistant | Où le trouver |
-|---|---|---|
-| **Une tête bien faite** | Mistral Vibe, une IA française. Elle comprend et rédige | Un compte gratuit pour commencer |
-| **Une fiche de poste** | Le mode d'emploi : votre métier, vos règles, votre commune, ce qu'elle ne doit jamais faire | **Dans ce dépôt**, à copier et coller |
-| **Une bibliothèque** | Les textes de loi, les cartes et les chiffres publics | Trois sites à relier : Légifrance, l'IGN et data.gouv.fr |
+Sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tapez le nom de votre commune ou de votre intercommunalité, ou cliquez sur la carte. La fiche s'affiche et se place toute seule dans le texte à copier.
 
-Et le premier jour, elle relit la fiche de la commune avec vous. L'assistant fait pareil, **une seule fois**.
+**À relire une fois.** Ces données sont publiques et datées du 22 décembre 2026. Des erreurs sont possibles, surtout sur « qui fait quoi ». [D'où viennent-elles ?](outils/SOURCES.md)
 
-![Les trois briques d'un assistant : le moteur, le mode d'emploi, la bibliothèque](images/trois-briques.png)
+Aucun nom d'élu, d'agent ou d'habitant n'y figure.
 
 ---
 
-## Il connaît déjà votre commune
+## Trois gestes pour commencer
 
-Sur la **[page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)**, tapez le nom de votre commune ou de votre intercommunalité. La fiche s'affiche, déjà remplie, et se place toute seule dans le texte à copier.
+![Trois gestes : choisissez votre commune sur la page, copiez le mode d'emploi, collez-le dans votre projet Mistral Vibe. Pour les questions de droit, reliez ensuite Légifrance, une seule fois.](images/visuels/5-choisir-copier-coller.png)
 
-![La recherche d'une commune et sa fiche déjà remplie](images/etapes/0-nom-de-la-commune.png)
-
-| Ce que la fiche contient | Ce que ça change pour vous |
-|---|---|
-| Population, et les règles liées à votre taille | Le bon délai de convocation, sans avoir à le préciser |
-| Qui s'occupe de l'eau, des déchets, de la voirie, de l'école | Il sait si la réponse dépend de vous ou de l'intercommunalité |
-| Comptes 2025, comparés aux communes de même taille | Il part de vos vrais chiffres |
-| Plan d'urbanisme, monuments, risques | Il pense aux contraintes avant de répondre |
-| Préfecture, comptable public, centre de gestion, gendarmerie, France services | Il vous dit qui appeler, avec le numéro |
-
-**À relire une fois.** Ces données sont publiques et datées du 22 décembre 2026. Elles viennent de l'État, mais des erreurs sont possibles, surtout sur « qui fait quoi ». [D'où viennent-elles ?](outils/SOURCES.md)
-
-Aucun nom d'élu, d'agent ou d'habitant n'y figure.
+**Pourquoi ça marche ?** Une IA seule écrit bien, mais elle ne connaît ni votre métier ni votre commune. Vous lui donnez deux choses : un mode d'emploi, celui de ce dépôt, et une bibliothèque, avec Légifrance, l'IGN et data.gouv.fr.
 
 ---
 
@@ -94,6 +72,8 @@ Aucun nom d'élu, d'agent ou d'habitant n'y figure.
 **Pas besoin de tout faire le même jour.** Commencez par les étapes 1 et 2.
 
 **Où écrire le nom de la commune ?** Pas dans Vibe : sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tout en haut.
+
+[![Une mairie de village : installer l'assistant de mairie, pas à pas](video/affiche.jpg)](video/README.md)
 
 **Vous préférez regarder ?** [Le parcours en images et en texte](video/README.md) suit la matinée de Claire, secrétaire de mairie.
 
@@ -139,21 +119,25 @@ Y a-t-il un monument historique à proximité ?
 
 ## Les trois règles à retenir
 
-### 1. Aucune donnée personnelle
+![Trois réflexes, à chaque fois : aucun nom d'habitant ou d'agent ; ouvrez le lien vers la loi ; le maire relit et signe.](images/visuels/7-trois-reflexes.png)
+
+**[Imprimer l'affichette (PDF)](images/visuels/trois-reflexes-a-imprimer.pdf)** et la garder près de l'écran.
+
+**Un exemple pour la première règle :**
 
 | Non | Oui |
 |---|---|
 | « Écris à Mme [son vrai nom], [son adresse], pour ses impayés de cantine » | « Écris à [NOM], [ADRESSE], pour des impayés de cantine » |
 
-Vous complétez le nom sur votre ordinateur, une fois le courrier copié. Au début de chaque conversation, l'assistant vous demande de confirmer : c'est voulu.
+Au début de chaque conversation, l'assistant vous demande de confirmer qu'il n'y a aucune donnée personnelle : c'est voulu.
 
-### 2. Ouvrez le lien
+---
 
-L'assistant peut se tromper, même avec beaucoup d'assurance. Avant d'appliquer une règle, ouvrez le lien vers Légifrance. **Pas de lien ? À vérifier.**
+## Vous accompagnez plusieurs communes ?
 
-### 3. Le maire relit et signe
+![Une demande, et tout un territoire est équipé : les communes du Loiret, vos services et vos contacts ajoutés, et 313 modes d'emploi, un par commune.](images/visuels/6-tout-un-territoire.png)
 
-Tout ce que l'assistant écrit est un projet.
+**[Équiper toutes les communes d'un territoire](POUR_UN_TERRITOIRE.md)** : le guide pour les départements, les intercommunalités, les centres de gestion, les associations de maires et les OPSN.
 
 ---
 
@@ -258,6 +242,8 @@ La version 3 est récente : elle doit encore être éprouvée sur le terrain.
 Le contenu est sous [Licence Ouverte 2.0](LICENSE.md) (Etalab). Vous pouvez le copier, l'adapter et le diffuser, à condition de citer la source et la date :
 
 > Source : Conseil départemental du Loiret, Assistant IA des secrétaires de mairie, version du 22 décembre 2026.
+
+Les visuels du dossier [`images/visuels`](images/visuels) sont réutilisables aux mêmes conditions, dans une présentation, un bulletin ou un courriel.
 
 La licence ne couvre ni les marques, ni les captures d'écran de Mistral Vibe.
 

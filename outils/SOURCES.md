@@ -40,4 +40,5 @@ Aucun nom d'élu, d'agent ou d'habitant n'est repris, même quand il figure dans
 1. Télécharger les fichiers ci-dessus. [`telecharger_sources.sh`](telecharger_sources.sh) récupère ceux qui ont une adresse stable ; les autres se prennent sur la page du producteur.
 2. Lancer `preparer_banatic.py` dans le dossier des fichiers.
 3. Lancer `construire_fiches.py DOSSIER_SOURCE donnees DATE`. Il faut le module `duckdb`.
-4. Relire une dizaine de communes de tailles et de départements différents avant de publier.
+4. Lancer `positions_carte.py` : il refait `donnees/points.json`, la carte de la page. L'ordre doit rester celui de `index.json`.
+5. Relire une dizaine de communes de tailles et de départements différents avant de publier.

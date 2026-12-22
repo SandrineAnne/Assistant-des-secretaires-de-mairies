@@ -2,6 +2,8 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assistant des secrétaires de mairie</title>
+<meta name="description" content="L'assistant IA qui connaît déjà votre commune. Mode d'emploi gratuit pour les secrétaires de mairie et les maires.">
+<meta property="og:title" content="L'assistant IA qui connaît déjà votre commune"><meta property="og:description" content="Mode d'emploi gratuit pour les secrétaires de mairie et les maires."><meta property="og:image" content="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/images/visuels/partage-reseaux.png"><meta property="og:type" content="website">
 <meta name="claude:search" content="Page simple pour installer l'assistant IA des secrétaires de mairie. On cherche sa commune ou son intercommunalité parmi toutes celles de France, on relit sa fiche déjà remplie avec les données publiques, puis on copie les instructions complètes à coller dans Mistral Vibe. Étapes illustrées, questions à copier, quatre documents d'exemple, comparaison avec les autres offres. Fond blanc, bleu foncé et turquoise. Autres noms : guide d'installation, assistant mairie, instructions personnalisées par commune.">
 <style>
 :root{color-scheme:light;--bleu:#283583;--turq:#44bdd0;--rose:#ed6e6c;--jaune:#fab40a;--ink:#1d2340;--doux:#525a78;--trait:#d4dae6}
@@ -44,13 +46,16 @@ dialog{width:min(1100px,94vw);max-width:none;max-height:92vh;border:1px solid va
 .fic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,52px);margin-top:30px;align-items:start}.fic[hidden]{display:none}.fic h3{font-size:28px;margin-bottom:.2em}
 .cles{margin:18px 0 0;padding:0;list-style:none}.cles li{border-top:1px solid var(--trait);padding:11px 0}.cles b{display:block;color:var(--bleu);font-size:15px}
 #texte{border:1px solid var(--trait);border-radius:6px;padding:4px 20px 14px;max-height:560px;overflow:auto;font-size:15.5px}#texte h4{margin:20px 0 6px}#texte p{margin:0;padding:6px 0;border-bottom:1px solid var(--trait);max-width:none;overflow-wrap:anywhere}
+.haut{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 40px;align-items:center}#carte{margin:0}#carte[hidden]{display:none}#carte canvas{width:100%;aspect-ratio:1;display:block;cursor:pointer}#carte figcaption{font-size:15px;color:var(--doux);min-height:1.5em}
+@media(min-width:1041px){.haut:has(#carte:not([hidden])){grid-template-columns:minmax(0,1fr) 500px}}@media(min-width:641px) and (max-width:1040px){#carte{display:none}}
 #moi{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-left:5px solid var(--turq);padding:6px 0 6px 16px;margin:0 0 18px;font-size:19px}#moi p{margin:0}
 @media(max-width:760px){.fic{grid-template-columns:minmax(0,1fr)}#texte{max-height:420px}}
 </style>
-<section id="commune"><div class="w"><h2>Choisissez votre commune&nbsp;: la fiche est déjà remplie</h2>
+<section id="commune"><div class="w"><div class="haut"><div><h2>Choisissez votre commune&nbsp;: la fiche est déjà remplie</h2>
 <p>Toutes les communes et intercommunalités de France sont là. Les données viennent des fichiers publics de l'État. Vous n'avez rien à chercher.</p>
 <div class="cherche"><label for="q">Nom ou code postal de la commune, ou nom de l'intercommunalité</label><input id="q" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="choix" aria-autocomplete="list"><ul id="choix" role="listbox" aria-label="Résultats" hidden></ul></div>
-<p class="petit" id="info" role="status">Votre recherche reste dans votre navigateur.</p>
+<p class="petit" id="info" role="status">Votre recherche reste dans votre navigateur.</p></div>
+<figure id="carte" hidden><canvas aria-hidden="true"></canvas><figcaption>Chaque point est une commune. Outre-mer à d'autres échelles.</figcaption></figure></div>
 <div class="fic" id="fic" hidden><div><h3 id="fnom"></h3><p class="petit" id="fsous"></p><ul class="cles" id="cles"></ul>
 <div class="act"><a class="btn fort" href="#installer">Installer mon assistant</a></div></div>
 <div><p><b>Ce que l'assistant saura.</b> Relisez surtout « qui fait quoi » : c'est là que les données de l'État se trompent le plus.</p><div id="texte" tabindex="0" role="region" aria-label="Fiche complète"></div></div></div>
@@ -59,6 +64,8 @@ dialog{width:min(1100px,94vw);max-width:none;max-height:92vh;border:1px solid va
 <style>
 .dial{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,52px);margin-top:26px;align-items:start}.dial .q{border:2px solid var(--bleu);border-radius:14px 14px 14px 2px;padding:18px 20px;font-size:19px;color:var(--bleu)}
 .dial .r{border-top:5px solid var(--turq);padding-top:18px}.dial .r p:first-child{font-size:21px;line-height:1.35}.dial ol{padding-left:1.3em;margin:0 0 1em}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:760px;margin:26px 0 0;padding:0;list-style:none}.sem li{border:2px solid var(--trait);border-radius:6px;text-align:center;padding:8px 0;font-size:14px;color:var(--doux)}.sem b{display:block;font-size:clamp(24px,5vw,40px);line-height:1.1;color:var(--bleu)}.sem .e{border:3px solid #0f7f92;background:#e2f5f8}.sem .d{border:3px solid var(--rose)}.sem .f{border:3px solid var(--bleu)}.sem .c{background:var(--bleu);border-color:var(--bleu);color:#fff}.sem .c b{color:#fff}.sem .v b{color:#8b94ad}
+.semk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:760px;margin:8px 0 0;font-size:15px;font-weight:bold;color:var(--bleu);line-height:1.25}.semk span{text-align:center}.semk .t{grid-column:4/7;border-top:4px solid var(--bleu);padding-top:6px}@media(max-width:640px){.sem small{display:none}.semk{font-size:13px}.sem,.semk{gap:4px}}
 .serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 48px;margin-top:22px}.serv>div{border-top:1px solid var(--trait);padding:15px 0;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 14px;align-items:center}.serv b{color:var(--bleu)}.serv p{margin:0}.serv button{min-height:44px;padding:8px 14px}
 @media(max-width:640px){.dial{grid-template-columns:minmax(0,1fr)}.serv>div{grid-template-columns:minmax(0,1fr) auto}.serv b{grid-column:1/-1}}
 </style>
@@ -69,6 +76,7 @@ dialog{width:min(1100px,94vw);max-width:none;max-height:92vh;border:1px solid va
 <ol><li>Le maire arrête la liste des sujets.</li><li>Vous envoyez la convocation par courriel, ou par courrier à ceux qui l'ont demandé.</li><li>Vous l'affichez ou la publiez, et vous la notez au registre.</li></ol>
 <p>Donnez-moi les sujets et l'heure : je prépare la convocation.</p>
 <p class="petit">Textes vérifiés : code général des collectivités territoriales, articles <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041410274">L. 2121-10</a> et <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389867">L.&nbsp;2121-11</a></p></div></div>
+<ul class="sem" aria-hidden="true"><li class="e"><small>ven.</small><b>8</b></li><li class="v"><small>sam.</small><b>9</b></li><li class="d"><small>dim.</small><b>10</b></li><li class="f"><small>lun.</small><b>11</b></li><li class="f"><small>mar.</small><b>12</b></li><li class="f"><small>mer.</small><b>13</b></li><li class="c"><small>jeu.</small><b>14</b></li></ul><div class="semk" aria-hidden="true"><span>Envoyez</span><span></span><span>Dernier jour</span><span class="t">Trois jours entiers</span><span>Conseil</span></div>
 <p class="petit" style="margin-top:20px">C'est le modèle de réponse donné à l'assistant. Les siennes peuvent varier.</p></div></section>
 
 <section id="services"><div class="w"><h2>Une grande ville a un service par sujet. Vous avez une question à poser</h2>
@@ -159,11 +167,12 @@ td,tbody th{padding:14px 16px 14px 0;border-bottom:1px solid var(--trait);vertic
 
 <section id="territoire"><div class="w"><h2>Vous accompagnez plusieurs communes ?</h2>
 <p>Département, intercommunalité, association de maires, centre de gestion ou structure d'aide au numérique (OPSN) : un outil prépare en une fois les instructions de toutes les communes de votre territoire. Vous y ajoutez vos services et vos contacts.</p>
+<img class="doc" loading="lazy" src="images/visuels/6-tout-un-territoire.png" alt="Les communes du Loiret, à gauche ; à droite, 313 modes d'emploi, un par commune jusqu'à 10 000 habitants." width="1800" height="1266" style="height:auto;width:100%;max-width:780px;margin:10px 0 24px">
 <p>Il existe en deux formes : une compétence (<i>skill</i>) à donner à une IA qui sait les utiliser, et un petit programme gratuit, sans installation.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/POUR_UN_TERRITOIRE.md">Le mode d'emploi pour un territoire</a></span></p></div></section>
 
 <section id="regles"><div class="w"><h2>Trois règles à garder près de l'écran</h2>
 <div class="tri"><div class="nous"><b>Aucune donnée personnelle</b><p>Ni nom, ni adresse, ni situation d'un habitant ou d'un agent. Écrivez [PERSONNE A] et complétez le document sur votre poste.</p></div>
-<div><b>Ouvrez le lien</b><p>L'assistant peut se tromper. Avant de citer une règle, ouvrez le lien vers Légifrance. Pas de lien ? À vérifier.</p></div><div><b>Le maire relit et signe</b><p>Tout document produit par l'assistant reste un projet.</p></div></div></div></section>
+<div><b>Ouvrez le lien</b><p>L'assistant peut se tromper. Avant de citer une règle, ouvrez le lien vers Légifrance. Pas de lien ? À vérifier.</p></div><div><b>Le maire relit et signe</b><p>Tout document produit par l'assistant reste un projet.</p></div></div><p class="doc" style="margin-top:26px"><a class="btn" href="images/visuels/trois-reflexes-a-imprimer.pdf" download>Imprimer l'affichette (PDF)</a></p></div></section>
 
 <dialog id="grand"><button type="button">Fermer</button><div class="scroll"><img alt=""></div></dialog>
 <footer id="aide"><div class="w" style="border-top:5px solid var(--turq)"><h2>Besoin d'un coup de main ?</h2>
@@ -212,7 +221,16 @@ const cherche=async()=>{await idx;if(!I)return;const v=net(q.value).replace(/^st
 q.oninput=cherche;q.onblur=()=>setTimeout(ferme,150);q.onkeydown=e=>{if(e.key==='Escape')return ferme();if(e.key==='Enter'){e.preventDefault();if(R.length)prend(R[Math.max(k,0)]);return}if(!['ArrowDown','ArrowUp'].includes(e.key)||ch.hidden)return;e.preventDefault();ch.children[k]?.setAttribute('aria-selected','false');k=(k+(e.key==='ArrowDown'?1:-1)+R.length)%R.length;const l=ch.children[k];l.setAttribute('aria-selected','true');l.scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',l.id)};
 const prend=async x=>{ferme();R=[];q.value=x.n;info.textContent='Chargement de la fiche…';try{const f=`${x.g}/${x.d}`,j=await (D[f]||=lire(`donnees/${f}.json`,1)),a=j.fiches[x.c],g=P=>P.map(p=>typeof p==='number'?j.blocs[p]:p).join('\n').trim();
  const c=I.complements.includes(x.d)?await lire(`donnees/complements/${x.d}.md`).catch(()=>''):'';sel={...x,f:g(a.f),i:g(a.i)+(c?'\n'+c.trim():''),j:j.date.split('-').reverse().join('/')};montre()}catch{delete D[`${x.g}/${x.d}`];info.textContent="La fiche n'a pas pu être chargée. Vérifiez la connexion, puis réessayez."}};
-const montre=()=>{const s=sel,com=s.g==='communes',L=s.f.split('\n'),v=d=>(L.find(l=>l.startsWith('- '+d))||'').slice(2).replace(/^[^:]*: /,''),nb=L.filter(l=>l.startsWith('- ')).length+s.i.split('\n').length;
+const cv=$('#carte canvas'),cx=cv.getContext('2d'),leg=$('#carte figcaption'),leg0=leg.textContent;let Pt=null,tic=0;
+const dessine=(k=1)=>{if(!Pt)return;const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2),e=w*d/1040,m=20*e;if(!w)return;if(cv.width!==Math.round(w*d))cv.width=cv.height=Math.round(w*d);cx.clearRect(0,0,cv.width,cv.height);
+ const S=sel&&(sel.g==='communes'?[sel.c]:I.membres?.[sel.c]||[]),pose=(i,r)=>{cx.beginPath();cx.arc(m+Pt[2*i]*e,m+Pt[2*i+1]*e,r,0,7);cx.fill()};
+ cx.fillStyle=S?'#aab2d0':'#283583';const t=Math.max(1.1*d,3*e);for(let i=0;i<Pt.length/2;i++)cx.fillRect(m+Pt[2*i]*e-t/2,m+Pt[2*i+1]*e-t/2,t,t);
+ if(S){const seul=S.length===1;for(const c of S){const i=rang[c];if(i===undefined)continue;if(seul){cx.fillStyle='#ed6e6c33';pose(i,(10+26*k)*d);cx.fillStyle='#fff';pose(i,10*d)}cx.fillStyle='#ed6e6c';pose(i,seul?7*d:Math.max(2.4*d,5*e))}}};
+const anime=()=>{cancelAnimationFrame(tic);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return dessine(.5);const a=performance.now(),f=n=>{const x=Math.min((n-a)/900,1);dessine(Math.sin(x*Math.PI*1.5)**2*(1-x)+.5*x);if(x<1)tic=requestAnimationFrame(f)};tic=requestAnimationFrame(f)};
+let rang={};idx.then(()=>{if(!I||I.note)return;return lire('donnees/points.json',1).then(a=>{if(a.length!==2*I.communes.length)return;Pt=a;I.communes.forEach((c,i)=>rang[c[1]]=i);$('#carte').hidden=false;dessine();new ResizeObserver(()=>dessine(.5)).observe(cv)})}).catch(()=>{});
+const pres=e=>{if(!Pt)return -1;const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1040-20,y=(e.clientY-b.top)/b.height*1040-20;let m=200,k=-1;for(let i=0;i<Pt.length/2;i++){const q=(Pt[2*i]-x)**2+(Pt[2*i+1]-y)**2;if(q<m){m=q;k=i}}return k};
+cv.onpointermove=e=>{const k=pres(e);leg.textContent=k<0?leg0:`${I.communes[k][0]} (${I.departements[I.communes[k][3]]})`};cv.onpointerleave=()=>leg.textContent=leg0;cv.onclick=e=>{const k=pres(e);if(k>=0)prend(I.l[k])};
+const montre=()=>{anime();const s=sel,com=s.g==='communes',L=s.f.split('\n'),v=d=>(L.find(l=>l.startsWith('- '+d))||'').slice(2).replace(/^[^:]*: /,''),nb=L.filter(l=>l.startsWith('- ')).length+s.i.split('\n').length;
  $('#fnom').textContent=s.n;$('#fsous').textContent=`${I.departements[s.d]} · fiche du ${s.j} · ${nb} lignes d'information`;info.textContent=`Fiche de ${s.n} affichée ci-dessous.`;
  const K=com?[['Population',v('Population légale')],['Intercommunalité',v('Intercommunalité').replace(/\(.*/,'')],["Document d'urbanisme",v("Document d'urbanisme").split('.')[0]],['Risques',v('Risques recensés')],['Comptable public',(s.i.match(/Comptable public : ([^,;]+)/)||[])[1]]]:[['Population',v('Population')],['Compétences',v('Exercées')],['Comptable public',(s.i.match(/Comptable public : ([^,;]+)/)||[])[1]]];
  $('#cles').replaceChildren(...K.filter(x=>x[1]).map(([a,b])=>E('li',{},E('b',{textContent:a}),b[0].toUpperCase()+b.slice(1))));

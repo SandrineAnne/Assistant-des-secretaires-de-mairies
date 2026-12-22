@@ -2,6 +2,8 @@
 
 Pour un département, une intercommunalité, un centre de gestion, une association de maires ou une structure d'aide au numérique (OPSN).
 
+![Une demande, et tout un territoire est équipé : 313 communes du Loiret, 313 modes d'emploi](images/visuels/6-tout-un-territoire.png)
+
 **Ce que vous obtenez :** un fichier par commune, prêt à coller dans l'assistant. La fiche de la commune est déjà remplie, et vos services apparaissent parmi les interlocuteurs.
 
 ## Choisissez votre façon de faire
