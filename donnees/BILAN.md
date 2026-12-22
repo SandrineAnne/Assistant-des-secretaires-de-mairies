@@ -3,14 +3,14 @@
 Écrit automatiquement à chaque mise à jour des données. [Comment ça marche ?](../METTRE_A_JOUR.md)
 
 - **34 869 communes** et **1 264 intercommunalités**
-- 5 408 fiches ont changé
+- 0 fiches ont changé
 - Années des données : population 2023, comptes 2025, impôts 2025, dotations 2026
 
 | Information | Avant | Maintenant |
 |---|---:|---:|
 | coordonnées de la mairie | 100,0 % | 100,0 % |
 | compétences de l’intercommunalité | 100,0 % | 100,0 % |
-| document d'urbanisme | 71,5 % | 71,6 % |
+| document d'urbanisme | 71,6 % | 71,6 % |
 | risques | 90,6 % | 90,6 % |
 | monuments historiques | 46,3 % | 46,3 % |
 | comptes | 100,0 % | 100,0 % |
