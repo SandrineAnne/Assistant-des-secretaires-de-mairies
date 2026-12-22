@@ -20,14 +20,13 @@ dialog{width:min(1100px,94vw);max-width:none;max-height:92vh;border:1px solid va
 
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.top .w{padding:0}.logo{width:170px;margin-bottom:34px}.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.top .w{padding:0}.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .pile{position:relative;aspect-ratio:1/1.02}.pile img{position:absolute;width:52%;border:1px solid var(--trait);box-shadow:0 8px 22px #28358326;background:#fff}
 .pile img:nth-child(1){left:0;top:4%;transform:rotate(-5deg)}.pile img:nth-child(2){right:0;top:0;transform:rotate(4deg)}
 .pile img:nth-child(3){right:3%;bottom:0;transform:rotate(-2deg)}.pile img:nth-child(4){left:11%;bottom:-1%;transform:rotate(3deg)}
-@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.pile{max-width:400px}.logo{margin-bottom:22px}}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.pile{max-width:400px}}
 </style>
 <header class="w top"><div>
-<img class="logo" src="images/logo-loiret.png" alt="Département du Loiret" width="170" height="69">
 <h1>L'expertise d'une grande ville, dans toutes les mairies</h1>
 <p class="lead">Posez votre question avec vos mots. L'assistant cherche la règle, vous dit quoi faire et prépare le document.</p>
 <p>Conçu pour les secrétaires de mairie et les maires du Loiret, même quand il n'y a qu'une personne au secrétariat. Vous pouvez commencer gratuitement.</p>
@@ -146,7 +145,7 @@ td,tbody th{padding:14px 16px 14px 0;border-bottom:1px solid var(--trait);vertic
 <footer id="aide"><div class="w" style="border-top:5px solid var(--turq)"><h2>Besoin d'un coup de main ?</h2>
 <p>Le Département aide gratuitement les communes, hors Orléans Métropole, avec Cap Loiret. Le maire fait la demande au développeur territorial de votre secteur.</p>
 <p>Pour une question juridique : Association des maires du Loiret (AML 45), 02&nbsp;38&nbsp;54&nbsp;45&nbsp;46, am.loiret@aml45.asso.fr</p>
-<p class="petit">Textes de loi vérifiés le 22 décembre 2026. Contenu réutilisable sous Licence Ouverte 2.0, hors logos, en citant « Conseil départemental du Loiret » et la date de version.</p></div></footer>
+<p class="petit">Textes de loi vérifiés le 22 décembre 2026. Contenu réutilisable sous Licence Ouverte 2.0, en citant « Conseil départemental du Loiret » et la date de version.</p></div></footer>
 
 <script>{
 const $=s=>document.querySelector(s),E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};

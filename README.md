@@ -238,6 +238,6 @@ Le contenu est sous [Licence Ouverte 2.0](LICENSE.md) (Etalab). Vous pouvez le c
 
 > Source : Conseil départemental du Loiret, Assistant IA des secrétaires de mairie, version du 22 décembre 2026.
 
-La licence ne couvre ni les logos, ni les marques, ni les captures d'écran de Mistral Vibe.
+La licence ne couvre ni les marques, ni les captures d'écran de Mistral Vibe.
 
 **Pour un autre département**, changez dans le mode d'emploi la première phrase du rôle, la partie 8 (interlocuteurs), les mentions de Cap Loiret et la liste des arrondissements. Faites relire avant de diffuser sous votre nom.
