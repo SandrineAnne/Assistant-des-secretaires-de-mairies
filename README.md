@@ -85,7 +85,7 @@ Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 
 [![De vraies mairies du Loiret : installer l'assistant de mairie, pas à pas](video/affiche.jpg)](video/README.md)
 
-**Vous préférez regarder ?** [Le parcours en images et en texte](video/README.md) suit la matinée de Claire, secrétaire de mairie.
+**Vous préférez regarder ?** Sur [la page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), cliquez sur « Voir la vidéo (3 min) ». Elle suit la matinée de Claire, secrétaire de mairie. Le même parcours existe [en images et en texte](video/README.md).
 
 **Vous préférez être accompagnée ?** Demandez à votre intercommunalité ou à la structure qui aide déjà votre mairie. Dans le Loiret, hors Orléans Métropole, le maire peut demander l'aide gratuite de Cap Loiret au développeur territorial de votre secteur.
 

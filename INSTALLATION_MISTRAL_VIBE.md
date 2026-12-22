@@ -12,7 +12,7 @@ Ce guide s'adresse à une personne non informaticienne. À la fin, vous aurez :
 
 **Pas besoin de tout faire le même jour.** Avec les étapes 1 et 2, l'assistant vous aide déjà pour les courriers, les affiches et les articles. Faites l'étape 3 avant de lui poser une question de droit. L'étape 4 est rapide et sans compte.
 
-**Vous préférez voir avant de faire ?** [Le parcours en images](video/README.md) montre l'ordre des gestes. Ce guide donne le détail.
+**Vous préférez voir avant de faire ?** La vidéo de 3 minutes, sur [la page de l'assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), et [le parcours en images](video/README.md) montrent l'ordre des gestes. Ce guide donne le détail.
 
 **Vous préférez être accompagnée ?** Demandez à votre intercommunalité ou à la structure qui aide déjà votre mairie. Dans le Loiret, hors Orléans Métropole, le maire peut demander l'aide gratuite de Cap Loiret au développeur territorial de votre secteur.
 
