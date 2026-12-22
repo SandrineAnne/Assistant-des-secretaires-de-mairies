@@ -1,0 +1,18 @@
+name: Signaler une erreur
+description: Dans une fiche, une règle ou un guide
+title: "Erreur : "
+body:
+  - type: markdown
+    attributes:
+      value: "**Ce message sera public.** N'écrivez aucun nom, aucune adresse et aucune situation d'habitant ou d'agent."
+  - type: input
+    id: ou
+    attributes: { label: "Quelle commune ou quel document ?", placeholder: "Exemple : fiche de Val-Exemple (Loiret)" }
+    validations: { required: true }
+  - type: textarea
+    id: quoi
+    attributes: { label: "Qu'est-ce qui est faux ?", description: "Copiez la phrase, puis dites ce qui serait juste." }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "Un lien pour vérifier (facultatif)", placeholder: "Légifrance, site de la mairie, statuts…" }

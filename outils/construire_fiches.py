@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Construit les fiches préremplies de toutes les communes et intercommunalités de France.
 
-Entrée  : les fichiers publics rangés dans SRC (voir SOURCES.md et telecharger_sources.sh)
+Entrée  : les fichiers publics rangés dans SRC (voir SOURCES.md et telecharger_sources.py)
 Sortie  : donnees/communes/<dep>.json, donnees/intercommunalites/<dep>.json, donnees/index.json
 Aucune donnée nominative : les noms des élus et des agents présents dans les sources ne sont pas repris.
 """
 import unicodedata, csv, json, sys, io, re, os, math, zipfile, collections, datetime
 import duckdb
+# même ordre à chaque passage : seules les vraies nouveautés apparaissent dans l'historique
+if os.environ.get('PYTHONHASHSEED') != '0': os.execve(sys.executable, [sys.executable] + sys.argv, {**os.environ, 'PYTHONHASHSEED': '0'})
 SRC = sys.argv[1]; OUT = sys.argv[2]; JOUR = sys.argv[3] if len(sys.argv) > 3 else datetime.date.today().isoformat()
 csv.field_size_limit(1 << 30)
 S = lambda *p: os.path.join(SRC, *p)
@@ -53,7 +55,7 @@ def qui(groupes, idx):
     return r
 def lib(s): return G[s]['nom']
 def competences(code):
-    gs = sorted(set(BC[code]), key=lambda s: (G[s]['nature'] not in FP, G[s]['nature'] != 'EPT')); ep = next((s for s in gs if G[s]['nature'] in FP), None)
+    gs = sorted(set(BC[code]), key=lambda s: (G[s]['nature'] not in FP, G[s]['nature'] != 'EPT', G[s]['nom'], s)); ep = next((s for s in gs if G[s]['nature'] in FP), None)
     L = collections.OrderedDict(); seules = []; REL = collections.OrderedDict()
     for t, idx in THEMES:
         q = qui(gs, idx); u = t[0].lower() + t[1:]
@@ -157,29 +159,35 @@ def fserv(code):
     return ' ; '.join(f"{f[2]}{' (dans la commune)' if f[3] == code else f' (à {max(1, round(d))} km)'}, {f[4]}{', ' + f[5] if f[5] else ''}" for d, f in v)
 # --------------------------------------------------------------- Insee
 I = collections.defaultdict(dict)
-for o, g, t, m, p, v in q.execute(f"select o,g,t,m,p,v from '{SRC}/../cache/insee.parquet' where v is not null").fetchall(): I[(o, g)][(t, m, p)] = v
+for o, g, t, m, p, v in q.execute(f"select o,g,t,m,p,v from '{SRC}/insee.parquet' where v is not null").fetchall(): I[(o, g)][(t, m, p)] = v
+ANS = J('annees.json')
+def an(t, m, k=1):
+    """k-ième année la plus récente disponible pour cette donnée."""
+    y = sorted({p for i, (kk, d) in enumerate(I.items()) if i % 37 == 0 for (a, b, p) in d if a == t and b == m}); return y[-k] if len(y) >= k else (y[0] if y else '')
+YP, YL, YR, YE, YN, YV = an('POP_T1', 'POP'), an('LOG_T1', 'DWELLINGS'), an('REV_T1', 'MED_SL'), an('ACT_T4', 'POP_AGE_Y_GE15_EMPSTA_ENQ_1'), an('RFD_G1', 'LVB'), an('REU', 'VOTERS_NATIONALITY_250_REU_ELECTION_TYPE_MUN'); YA = max([y for y in {p for d in list(I.values())[:3000] for (a, b, p) in d if a == 'POP_T1'} if int(y) <= int(YP) - 5] or ['']); YB = max(p for d in list(I.values())[:3000] for (a, b, p) in d if a.startswith('EQUIP')); YC, YF, YD = ANS['comptes'], ANS['impots'], ANS['dotations']
+print('années :', dict(population=YP, avant=YA, logements=YL, revenus=YR, emploi=YE, naissances=YN, commerces=YB, comptes=YC, impots=YF, dotations=YD))
 EQ = [('B105', 'supermarché', 'supermarchés'), ('B201', 'supérette', 'supérettes'), ('B202', 'épicerie', 'épiceries'), ('B207', 'boulangerie', 'boulangeries'), ('B316', 'station-service', 'stations-service'), ('A501', 'coiffeur', 'coiffeurs'), ('D265', 'médecin généraliste', 'médecins généralistes'), ('D281', 'infirmier', 'infirmiers'), ('D277', 'dentiste', 'dentistes'), ('D279', 'kinésithérapeute', 'kinésithérapeutes'), ('D307', 'pharmacie', 'pharmacies'), ('F307', 'bibliothèque', 'bibliothèques')]
 def habitants(o, g):
-    d = I.get((o, g), {}); P = lambda m, y='2023': d.get(('POP_T1', m, y)); p = P('POP'); L = []
+    d = I.get((o, g), {}); P = lambda m, y=YP: d.get(('POP_T1', m, y)); p = P('POP'); L = []
     if not p: return L
-    a = P('POP', '2017'); evo = f", soit {'+' if p >= a else '−'}{n(abs(p-a)/a*100, 1)} % depuis 2017" if a else ''
+    a = P('POP', YA); evo = f", soit {'+' if p >= a else '−'}{n(abs(p-a)/a*100, 1)} % depuis {YA}" if a else ''
     j, v65, v80 = P('POP_AGE_Y_LT15'), (P('POP_AGE_Y65T79') or 0) + (P('POP_AGE_Y_GE80') or 0), P('POP_AGE_Y_GE80')
-    L.append(f"Population {n(p)} habitants en 2023{evo}. Moins de 15 ans : {pct(j, p)}. 65 ans et plus : {pct(v65, p)}, dont {n(v80)} personnes de 80 ans et plus." if j is not None and v80 is not None else f"Population {n(p)} habitants en 2023{evo}.")
-    lg = d.get(('LOG_T1', 'DWELLINGS', '2023')); rp = d.get(('LOG_T1', 'DWELLINGS_OCS_DW_MAIN', '2023')); rs = d.get(('LOG_T1', 'DWELLINGS_OCS_DW_SEC_DW_OCC', '2023')); va = d.get(('LOG_T1', 'DWELLINGS_OCS_DW_VAC', '2023')); pr = d.get(('LOG_T10', 'DWELLINGS_OCS_DW_MAIN_TSH_100', '2023')); hl = d.get(('LOG_T10', 'DWELLINGS_OCS_DW_MAIN_TSH_221', '2023'))
+    L.append(f"Population {n(p)} habitants en {YP}{evo}. Moins de 15 ans : {pct(j, p)}. 65 ans et plus : {pct(v65, p)}, dont {n(v80)} personnes de 80 ans et plus." if j is not None and v80 is not None else f"Population {n(p)} habitants en {YP}{evo}.")
+    lg = d.get(('LOG_T1', 'DWELLINGS', YL)); rp = d.get(('LOG_T1', 'DWELLINGS_OCS_DW_MAIN', YL)); rs = d.get(('LOG_T1', 'DWELLINGS_OCS_DW_SEC_DW_OCC', YL)); va = d.get(('LOG_T1', 'DWELLINGS_OCS_DW_VAC', YL)); pr = d.get(('LOG_T10', 'DWELLINGS_OCS_DW_MAIN_TSH_100', YL)); hl = d.get(('LOG_T10', 'DWELLINGS_OCS_DW_MAIN_TSH_221', YL))
     if lg: L.append(f"Logements : {n(lg)}, dont {pct(rs or 0, lg)} de résidences secondaires et {pct(va or 0, lg)} de logements vacants." + (f" Propriétaires : {pct(pr, rp)} des résidences principales. Logements sociaux occupés : {n(hl)}." if pr is not None and rp and hl is not None else ''))
-    r = d.get(('REV_T1', 'MED_SL', '2023')); pv = d.get(('REV_T1', 'PR_MD60', '2023')); ac = d.get(('ACT_T4', 'POP_AGE_Y_GE15_EMPSTA_ENQ_1', '2023')); ici = d.get(('ACT_T4', 'POP_WORK_AREA_10', '2023')); em = d.get(('EMP_T5', 'NBEMP_AGE_Y_GE15', '2023'))
+    r = d.get(('REV_T1', 'MED_SL', YR)); pv = d.get(('REV_T1', 'PR_MD60', YR)); ac = d.get(('ACT_T4', 'POP_AGE_Y_GE15_EMPSTA_ENQ_1', YE)); ici = d.get(('ACT_T4', 'POP_WORK_AREA_10', YE)); em = d.get(('EMP_T5', 'NBEMP_AGE_Y_GE15', YE))
     x = []
     if r: x.append(f"Niveau de vie médian : {n(r)} € par an" + (f", taux de pauvreté {n(pv, 1)} %" if pv else ''))
     if ac: x.append(f"{n(ac)} habitants ont un emploi" + (f", dont {pct(ici, ac)} dans la commune" if ici is not None and o == 'COM' else ''))
     if em: x.append(f"{n(em)} emplois sur place")
     if x: L.append('. '.join(x) + '.')
-    na, de = d.get(('RFD_G1', 'LVB', '2025')), d.get(('RFD_G1', 'DTH', '2025'))
-    if na is not None and de is not None: L.append(f"En 2025 : {n(na)} naissance{'s' if na > 1 else ''}, {n(de)} décès.")
+    na, de = d.get(('RFD_G1', 'LVB', YN)), d.get(('RFD_G1', 'DTH', YN))
+    if na is not None and de is not None: L.append(f"En {YN} : {n(na)} naissance{'s' if na > 1 else ''}, {n(de)} décès.")
     return L
 def equip(o, g):
     d = I.get((o, g), {}); r = []
     for k, s, pl in EQ:
-        v = sum(x for (t, m, p), x in d.items() if m == 'FACILITIES_FACILITY_TYPE_' + k and p == '2025')
+        v = sum(x for (t, m, p), x in d.items() if m == 'FACILITIES_FACILITY_TYPE_' + k and p == YB)
         if v: r.append(f"{n(v)} {pl if v > 1 else s}")
     return r
 # --------------------------------------------------------------- écoles
@@ -204,9 +212,9 @@ def ecoles(code):
     return ' ; '.join(f"{a}{' (' + ', '.join(t) + ')' if t else ''}" for a, t in R)
 # --------------------------------------------------------------- finances
 F = collections.defaultdict(dict)
-for i, a, v, h in q.execute(f"select insee,agregat,m_2025,m_hab_2025 from '{S('ofgl_com.parquet')}' where type='Budget principal' and m_2025 is not null").fetchall(): F[i][a] = (v, h)
+for i, a, v, h in q.execute(f"select insee,agregat,m,mh from '{S('ofgl_com.parquet')}' where type='Budget principal' and m is not null").fetchall(): F[i][a] = (v, h)
 FG = collections.defaultdict(dict)
-for i, a, v, h in q.execute(f"select siren,agregat,m_2025,m_hab_2025 from '{S('ofgl_gfp.parquet')}' where type='Budget principal' and m_2025 is not null").fetchall(): FG[i][a] = (v, h)
+for i, a, v, h in q.execute(f"select siren,agregat,m,mh from '{S('ofgl_gfp.parquet')}' where type='Budget principal' and m is not null").fetchall(): FG[i][a] = (v, h)
 STR = [(200, 'moins de 200 habitants'), (500, '200 à 499 habitants'), (2000, '500 à 1 999 habitants'), (3500, '2 000 à 3 499 habitants'), (5000, '3 500 à 4 999 habitants'), (10000, '5 000 à 9 999 habitants'), (20000, '10 000 à 19 999 habitants'), (50000, '20 000 à 49 999 habitants'), (100000, '50 000 à 99 999 habitants'), (1e9, '100 000 habitants et plus')]
 stra = lambda p: next(l for m, l in STR if p < m)
 MOY = collections.defaultdict(lambda: [0, 0])
@@ -222,7 +230,7 @@ def finances(d, p, com=True):
     L = [f"Recettes de fonctionnement {eur(rf[0])}, dépenses {eur(df[0])}" + (f", dont personnel {eur(pe[0])}" if pe[0] else '') + '.']
     if eb[0] is not None and rf[0]: L.append(f"Épargne brute (ce qui reste pour investir et rembourser) : {eur(eb[0])}, soit {n(eb[1])} € par habitant{m('Epargne brute')} et {pct(eb[0], rf[0], 1)} des recettes.")
     if de[0] is not None: L.append(f"Dette : {eur(de[0])}, soit {n(de[1])} € par habitant{m('Encours de dette')}." + (f" Remboursable en {n(de[0]/eb[0], 1)} ans d'épargne." if eb[0] and eb[0] > 0 and de[0] > 0 else '') if de[0] else 'Dette : aucune.')
-    if eq_[0] is not None: L.append(f"Équipement en 2025 : {eur(eq_[0])}, soit {n(eq_[1])} € par habitant{m(chr(68)+chr(233)+'penses d'+chr(39)+chr(233)+'quipement')}.")
+    if eq_[0] is not None: L.append(f"Équipement en {YC} : {eur(eq_[0])}, soit {n(eq_[1])} € par habitant{m(chr(68)+chr(233)+'penses d'+chr(39)+chr(233)+'quipement')}.")
     return L
 DOT = collections.defaultdict(dict)
 for i, k, v in q.execute(f"select code_insee,variable,valeur from '{S('dot.parquet')}'").fetchall(): DOT[i][k] = v
@@ -296,8 +304,8 @@ def fiche_commune(code):
     pt = PTOT.get(code); idt = [f"Commune : {c['nom']} – Code INSEE : {code} – SIREN : {c.get('siren', '')} – Code postal : {', '.join(c.get('codesPostaux', [])[:3])}", f"Département : {d['nom']} ({d['code']}) – Région : {regs[d['region']]}" + (f" – Arrondissement : {arrs[c['arrondissement']]}" if c.get('arrondissement') in arrs else ''),
         f"Population légale : {n(p)} habitants (municipale){f', {n(pt)} (totale)' if pt else ''}" + (f" – Superficie : {n(g['surface']/100, 1)} km²" if g.get('surface') else '')]
     if ASSO.get(code): idt.append(f"Commune avec {len(ASSO[code])} commune{'s' if len(ASSO[code]) > 1 else ''} déléguée{'s' if len(ASSO[code]) > 1 else ''} ou associée{'s' if len(ASSO[code]) > 1 else ''} : {', '.join(ASSO[code][:12])}")
-    el = I.get(('COM', code), {}).get(('REU', 'VOTERS_NATIONALITY_250_REU_ELECTION_TYPE_MUN', '2026'))
-    if el: idt.append(f"Électeurs inscrits aux municipales de 2026 : {n(el)}")
+    el = I.get(('COM', code), {}).get(('REU', 'VOTERS_NATIONALITY_250_REU_ELECTION_TYPE_MUN', YV))
+    if el: idt.append(f"Électeurs inscrits aux municipales de {YV} : {n(el)}")
     if a: idt.append("Mairie : " + ' – '.join(x for x in (adresse(a), fld(a, 'telephone'), courriel(a.get('adresse_courriel'), COM[code]['nom']), fld(a, 'site_internet')) if x)); h = horaires(a); idt += [f"Ouverture : {h}"] if h else []
     X.append('\n'.join('- ' + x for x in idt) + '\n')
     inter = []
@@ -319,13 +327,13 @@ def fiche_commune(code):
     X.append(bloc("Habitants", habitants('COM', code)))
     e = ecoles(code); eq_ = equip('COM', code); X.append(bloc("Écoles et services", [f"Établissements scolaires : {e}" if e else "Établissements scolaires : aucun ouvert dans la commune", ("Commerces et santé : " + ', '.join(eq_)) if eq_ else "Commerces et santé : aucun recensé parmi les plus courants"]))
     fi = finances(F.get(code, {}), p)
-    if fi: fi[0] = f"Comptes 2025, budget principal. {fi[0]}"; fi.append(f"Moyennes : communes de {stra(p)}.")
+    if fi: fi[0] = f"Comptes {YC}, budget principal. {fi[0]}"; fi.append(f"Moyennes : communes de {stra(p)}.")
     dt = DOT.get(code, {}); k = lambda x: dt.get(x)
     if k('Montant Dotation DGF') is not None:
         ds = [z for z, v in (('péréquation', 'Commune éligible à la DSR Péréquation'), ('bourg-centre', 'Commune éligible à la DSR Bourg-centre'), ('cible', 'Commune éligible à la DSR Cible')) if k(v)]
-        fi.append(f"DGF 2026 : {eur(k('Montant Dotation DGF'))}" + (f". Dotation de solidarité rurale : fractions {', '.join(ds)}" if ds else '') + (f". Voirie communale prise en compte : {n(k('Longueur de voirie en mètres')/1000, 1)} km" if k('Longueur de voirie en mètres') else ''))
+        fi.append(f"DGF {YD} : {eur(k('Montant Dotation DGF'))}" + (f". Dotation de solidarité rurale : fractions {', '.join(ds)}" if ds else '') + (f". Voirie communale prise en compte : {n(k('Longueur de voirie en mètres')/1000, 1)} km" if k('Longueur de voirie en mètres') else ''))
     t = FI.get(code, {}); tb, tn, tm = t.get(('TFPB', 'Commune')), t.get(('TFPNB', 'Commune')), t.get(('TEOM', 'Divers / zone taux plein'))
-    if tb is not None: fi.append(f"Taux votés par la commune en 2025 : foncier bâti {n(tb, 2)} %" + (f", foncier non bâti {n(tn, 2)} %" if tn is not None else '') + (f". Ordures ménagères (TEOM) : {n(tm, 2)} %" if tm else ''))
+    if tb is not None: fi.append(f"Taux votés par la commune en {YF} : foncier bâti {n(tb, 2)} %" + (f", foncier non bâti {n(tn, 2)} %" if tn is not None else '') + (f". Ordures ménagères (TEOM) : {n(tm, 2)} %" if tm else ''))
     X.append(bloc("Budget et impôts", fi))
     pg = [x for x, ok in (("France ruralités revitalisation (FRR, avantages fiscaux et aides)", k('Commune classée ou bénéficiaire FRR')), ('Petites villes de demain', code in PVD), ("Villages d'avenir", code in VA), ('Zone de montagne', CL.get(code, ('', ''))[0] == 'Oui'), ('Commune touristique (critère DGF)', CL.get(code, ('', ''))[1] == 'Oui')) if ok]
     if pg: X.append(bloc("Programmes et classements", [', '.join(pg)]))
@@ -350,7 +358,7 @@ def fiche_epci(s):
     X.append(bloc("Urbanisme dans les communes membres", [', '.join(f"{k_} : {v} commune{'s' if v > 1 else ''}" for k_, v in dc.most_common()) + (f", règlement national d'urbanisme : {rn} commune{'s' if rn > 1 else ''}" if rn else '')] if dc or rn else []))
     X.append(bloc("Habitants", habitants('EPCI', s))); e = equip('EPCI', s); X.append(bloc("Commerces et santé sur le territoire", [', '.join(e)] if e else []))
     fi = finances(FG.get(s, {}), p, False)
-    if fi: fi[0] = f"Comptes 2025, budget principal seul (les budgets annexes ne sont pas compris). {fi[0]}"
+    if fi: fi[0] = f"Comptes {ANS.get('comptes_intercos', YC)}, budget principal seul (les budgets annexes ne sont pas compris). {fi[0]}"
     X.append(bloc("Budget", fi)); fr = sum(1 for m in L if DOT.get(m, {}).get('Commune classée ou bénéficiaire FRR')); pv = [COM[m]['nom'] for m in L if m in PVD]
     X.append(bloc("Programmes et classements", [f"France ruralités revitalisation (FRR) : {fr} commune{'s' if fr > 1 else ''}" if fr else '', ("Petites villes de demain : " + ', '.join(pv)) if pv else '']))
     return X, interlocuteurs(sc), [], c['departement'], sc
@@ -373,7 +381,7 @@ if __name__ == '__main__':
             if not MEM[s]: continue
             X, IL, FL, d, sc = fiche_epci(s); E[d].append(((s, g['nom']), X, IL, FL)); ie.append([g['nom'], s, d])
     for d, it in E.items(): ecrit(f"{OUT}/intercommunalites/{d}.json", it)
-    json.dump({'date': JOUR, 'departements': {k: v['nom'] for k, v in deps.items() if OK(k)}, 'communes': idx, 'intercommunalites': sorted(ie), 'anciennes': sorted([n_, k] for k, L in ASSO.items() for n_ in L if k in COM and COM[k].get('population') and n_ != COM[k]['nom']), 'membres': {e[1]: sorted(m for m in MEM[e[1]] if COM[m].get('population')) for e in ie}, 'complements': sorted(f[:-3] for f in os.listdir(OUT + '/complements') if f.endswith('.md')) if os.path.isdir(OUT + '/complements') else []}, open(f"{OUT}/index.json", 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'date': JOUR, 'annees': {'population': YP, 'comptes': YC, 'impots': YF, 'dotations': YD}, 'departements': {k: v['nom'] for k, v in deps.items() if OK(k)}, 'communes': idx, 'intercommunalites': sorted(ie), 'anciennes': sorted([n_, k] for k, L in ASSO.items() for n_ in L if k in COM and COM[k].get('population') and n_ != COM[k]['nom']), 'membres': {e[1]: sorted(m for m in MEM[e[1]] if COM[m].get('population')) for e in ie}, 'complements': sorted(f[:-3] for f in os.listdir(OUT + '/complements') if f.endswith('.md')) if os.path.isdir(OUT + '/complements') else []}, open(f"{OUT}/index.json", 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(idx), 'communes,', len(ie), 'intercommunalités')
     print(len(set(RET)), 'adresses électroniques retirées')
-    open('/tmp/ret.txt', 'w').write('\n'.join(f'{a} | {b}' for a, b in sorted(set(RET))))
+    

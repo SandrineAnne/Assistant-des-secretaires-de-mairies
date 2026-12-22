@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assistant des secrétaires de mairie</title>
 <meta name="description" content="L'assistant IA qui connaît déjà votre commune. Mode d'emploi gratuit pour les secrétaires de mairie et les maires.">
-<meta property="og:title" content="L'assistant IA qui connaît déjà votre commune"><meta property="og:description" content="Mode d'emploi gratuit pour les secrétaires de mairie et les maires."><meta property="og:image" content="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/images/visuels/partage-reseaux.png"><meta property="og:type" content="website">
+<meta property="og:title" content="L'assistant IA qui connaît déjà votre commune"><meta property="og:description" content="Mode d'emploi gratuit pour les secrétaires de mairie et les maires."><meta property="og:image" content="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/images/campagne/partage-reseaux.png"><meta property="og:type" content="website">
 <meta name="claude:search" content="Page simple pour installer l'assistant IA des secrétaires de mairie. On cherche sa commune ou son intercommunalité parmi toutes celles de France, on relit sa fiche déjà remplie avec les données publiques, puis on copie les instructions complètes à coller dans Mistral Vibe. Étapes illustrées, questions à copier, quatre documents d'exemple, comparaison avec les autres offres. Fond blanc, bleu foncé et turquoise. Autres noms : guide d'installation, assistant mairie, instructions personnalisées par commune.">
 <style>
 :root{color-scheme:light;--bleu:#283583;--turq:#44bdd0;--rose:#ed6e6c;--jaune:#fab40a;--ink:#1d2340;--doux:#525a78;--trait:#d4dae6}
@@ -33,7 +33,7 @@ dialog{width:min(1100px,94vw);max-width:none;max-height:92vh;border:1px solid va
 <p class="lead">Posez votre question avec vos mots. L'assistant cherche la règle, vous dit quoi faire et prépare le document.</p>
 <p>Il connaît déjà votre commune. Conçu pour les secrétaires de mairie et les maires, même quand il n'y a qu'une personne au secrétariat. Vous pouvez commencer gratuitement.</p>
 <div class="act"><a class="btn fort" href="#commune">Trouver ma commune</a><a class="btn" href="#exemples">Voir des documents</a></div>
-</div><div class="pile" aria-hidden="true"><img src="exemples/vignettes/01.png" alt=""><img src="exemples/vignettes/03.png" alt=""><img src="exemples/vignettes/04.png" alt=""><img src="exemples/vignettes/02.png" alt=""></div></header>
+</div><picture><source media="(prefers-reduced-motion:reduce)" srcset="images/campagne/1-entree-du-village.webp"><img src="images/campagne/1-entree-du-village-anime.webp" width="1000" height="717" style="height:auto;border-radius:14px" alt="Un panneau d'entrée de village : « Votre commune, jumelée avec un juriste, un urbaniste, un comptable, un communicant »."></picture></header>
 
 <style>
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}.tri>div{border-top:5px solid var(--turq);padding-top:16px}.tri>div.nous{border-color:var(--rose)}
@@ -145,6 +145,14 @@ h4{margin:22px 0 2px;color:var(--bleu);font-size:17px}.cp{display:grid;grid-temp
 <p class="doc">Un blocage ? Le <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/INSTALLATION_MISTRAL_VIBE.md">guide détaillé</a> traite aussi les pannes et les licences achetées à plusieurs.</p></div></div>
 </div></section>
 
+<section id="mettre-a-jour"><div class="w"><h2>Déjà installé ? Mettez-le à jour en deux minutes</h2>
+<p>Les fiches sont refaites chaque mois. Celle que vous avez collée dans Vibe ne change pas toute seule. Deux fois par an suffisent.</p>
+<ol style="max-width:68ch;padding-left:1.3em"><li>Dans votre projet Vibe : <b>⋮</b>, puis <b>Paramètres du projet</b>. Cliquez dans <b>Instructions supplémentaires</b>, sélectionnez tout (<b>Ctrl + A</b>) et copiez (<b>Ctrl + C</b>).</li><li>Collez ici (<b>Ctrl + V</b>).</li></ol>
+<label for="ancien" style="font-size:17px">Vos instructions actuelles</label><textarea id="ancien" spellcheck="false" style="width:100%;max-width:760px;height:130px;margin:6px 0 4px;padding:12px;font:15px/1.4 Arial,sans-serif;border:2px solid var(--bleu);border-radius:6px"></textarea>
+<div class="act" style="margin-top:10px"><button class="fort" id="maj">Préparer la version à jour</button></div>
+<p id="majetat" role="status" style="margin-top:14px"></p><textarea id="majsecours" aria-label="Version à jour à copier" readonly hidden style="width:100%;height:170px;padding:10px"></textarea>
+<p class="petit">Vos réponses aux questions de l'assistant sont gardées. Rien n'est envoyé : tout se passe dans votre navigateur. Si vous aviez modifié d'autres parties du texte, gardez-en une copie avant.</p></div></section>
+
 <section id="comprendre"><div class="w"><h2>Comment ça marche</h2>
 <p>Une IA seule ne connaît pas votre métier. Nous lui donnons un mode d'emploi, et vous la reliez aux textes de loi.</p>
 <div class="tri" id="briques">
@@ -162,23 +170,23 @@ td,tbody th{padding:14px 16px 14px 0;border-bottom:1px solid var(--trait);vertic
 <p>Avec les autres, tout est fourni par l'éditeur. Avec la nôtre, il faut une installation, mais le mode d'emploi est à vous : vous pouvez le lire, le changer et l'emporter. Selon vos besoins, une autre offre peut mieux vous convenir.</p>
 <table class="stack"><thead><tr><th>Offre</th><th>Ce que c'est</th><th>À savoir</th><th>Prix trouvé</th></tr></thead><tbody id="offres"></tbody></table>
 <p class="petit">Informations au 22 décembre 2026, tirées des sites des éditeurs et de la presse. Liste non exhaustive, par ordre alphabétique après la nôtre. Nous n'avons pas testé ces offres et cette page ne recommande aucun achat.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/COMPARER_LES_OFFRES.md">Comparaison complète et sources</a></span></p>
-<div class="deux"><div><h3>Les limites de notre assistant</h3><ul><li>Il faut l'installer soi-même.</li><li>Il dépend de Mistral, d'OpenLegi, de l'IGN et de data.gouv.fr.</li><li>Les mises à jour sont à recopier.</li><li>La version 2 est récente et doit encore être éprouvée sur le terrain.</li><li>Il peut se tromper, comme les autres.</li></ul></div>
+<div class="deux"><div><h3>Les limites de notre assistant</h3><ul><li>Il faut l'installer soi-même.</li><li>Il dépend de Mistral, d'OpenLegi, de l'IGN et de data.gouv.fr.</li><li>Les mises à jour sont à recopier, deux fois par an.</li><li>La version 2 est récente et doit encore être éprouvée sur le terrain.</li><li>Il peut se tromper, comme les autres.</li></ul></div>
 <div><h3>À demander avant de payer une offre</h3><ul><li>Le prix par an, toutes taxes comprises</li><li>La durée d'engagement et la façon d'arrêter</li><li>Un lien vers la source de chaque règle</li><li>Un essai sur une vraie question de votre mairie, sans donnée personnelle</li></ul></div></div></div></section>
 
 <section id="territoire"><div class="w"><h2>Vous accompagnez plusieurs communes ?</h2>
 <p>Département, intercommunalité, association de maires, centre de gestion ou structure d'aide au numérique (OPSN) : un outil prépare en une fois les instructions de toutes les communes de votre territoire. Vous y ajoutez vos services et vos contacts.</p>
-<img class="doc" loading="lazy" src="images/visuels/6-tout-un-territoire.png" alt="Les communes du Loiret, à gauche ; à droite, 313 modes d'emploi, un par commune jusqu'à 10 000 habitants." width="1800" height="1266" style="height:auto;width:100%;max-width:780px;margin:10px 0 24px">
+<img class="doc" loading="lazy" src="images/campagne/9-trois-cent-treize-communes.webp" alt="Une demande, 313 communes équipées : le nom de chaque commune du Loiret jusqu'à 10 000 habitants, sur son panneau." width="1800" height="2130" style="height:auto;width:100%;max-width:560px;border-radius:14px;margin:10px 0 24px">
 <p>Il existe en deux formes : une compétence (<i>skill</i>) à donner à une IA qui sait les utiliser, et un petit programme gratuit, sans installation.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/POUR_UN_TERRITOIRE.md">Le mode d'emploi pour un territoire</a></span></p></div></section>
 
 <section id="regles"><div class="w"><h2>Trois règles à garder près de l'écran</h2>
 <div class="tri"><div class="nous"><b>Aucune donnée personnelle</b><p>Ni nom, ni adresse, ni situation d'un habitant ou d'un agent. Écrivez [PERSONNE A] et complétez le document sur votre poste.</p></div>
-<div><b>Ouvrez le lien</b><p>L'assistant peut se tromper. Avant de citer une règle, ouvrez le lien vers Légifrance. Pas de lien ? À vérifier.</p></div><div><b>Le maire relit et signe</b><p>Tout document produit par l'assistant reste un projet.</p></div></div><p class="doc" style="margin-top:26px"><a class="btn" href="images/visuels/trois-reflexes-a-imprimer.pdf" download>Imprimer l'affichette (PDF)</a></p></div></section>
+<div><b>Ouvrez le lien</b><p>L'assistant peut se tromper. Avant de citer une règle, ouvrez le lien vers Légifrance. Pas de lien ? À vérifier.</p></div><div><b>Le maire relit et signe</b><p>Tout document produit par l'assistant reste un projet.</p></div></div><p class="doc" style="margin-top:26px"><a class="btn" href="images/campagne/affiche-code-de-la-route.pdf" download>Imprimer l'affichette (PDF)</a></p></div></section>
 
 <dialog id="grand"><button type="button">Fermer</button><div class="scroll"><img alt=""></div></dialog>
 <footer id="aide"><div class="w" style="border-top:5px solid var(--turq)"><h2>Besoin d'un coup de main ?</h2>
 <p><b>Dans le Loiret</b>, le Département aide gratuitement les communes, hors Orléans Métropole, avec Cap Loiret. Le maire fait la demande au développeur territorial de votre secteur. Pour une question juridique : Association des maires du Loiret (AML 45), 02&nbsp;38&nbsp;54&nbsp;45&nbsp;46, am.loiret@aml45.asso.fr</p>
 <p><b>Ailleurs</b>, adressez-vous à votre intercommunalité, à l'association des maires de votre département ou à la structure qui aide déjà votre mairie pour l'informatique.</p>
-<p class="petit">Textes de loi vérifiés et données relevées le 22 décembre 2026. Sources des fiches : Insee, Observatoire des finances et de la gestion publique locales, BANATIC, Géorisques, Géoportail de l'urbanisme, Annuaire de l'administration, ministères.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/outils/SOURCES.md">Liste complète</a>.</span> Contenu réutilisable sous Licence Ouverte 2.0, en citant « Conseil départemental du Loiret » et la date de version.</p></div></footer>
+<p class="petit">Textes de loi vérifiés le 22 décembre 2026.<span id="datefiches"></span> Sources des fiches : Insee, Observatoire des finances et de la gestion publique locales, BANATIC, Géorisques, Géoportail de l'urbanisme, Annuaire de l'administration, ministères.<span class="doc"> <a href="https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/blob/main/outils/SOURCES.md">Liste complète</a>.</span> Contenu réutilisable sous Licence Ouverte 2.0, en citant « Conseil départemental du Loiret » et la date de version.</p></div></footer>
 
 <script>{
 const $=s=>document.querySelector(s),E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
@@ -212,7 +220,7 @@ const GAB={communes:'Instructions_commune_V3.md',intercommunalites:'Instructions
 const gab=g=>T[g]||=lire(GAB[g]).then(t=>{if(!t.includes('RAPPEL FINAL'))throw 0;return t}).catch(e=>{delete T[g];throw e});gab('communes').catch(()=>{});
 const net=t=>t.replace(/œ/gi,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 let I=null,sel=null,R=[],k=-1;const q=$('#q'),ch=$('#choix'),info=$('#info');
-const idx=lire('donnees/index.json',1).then(d=>{const n=c=>net(c)+' ',par=Object.fromEntries(d.communes.map(c=>[c[1],c]));I=d;d.l=[...d.communes.map(c=>({g:'communes',n:c[0],c:c[1],p:c[2],d:c[3],s:n(c[0])})),...d.anciennes.map(a=>{const c=par[a[1]];return{g:'communes',n:c[0],a:a[0],c:c[1],p:c[2],d:c[3],s:n(a[0])}}),...d.intercommunalites.map(c=>({g:'intercommunalites',n:c[0],c:c[1],p:'',d:c[2],s:n(c[0])}))];if(d.note)info.replaceChildren(d.note+' ',E('a',{href:'https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/',target:'_blank',textContent:'Ouvrir la page complète'}));}).catch(()=>{info.textContent="La liste des communes n'a pas pu être chargée. Vous pouvez copier le mode d'emploi : l'assistant vous demandera le nom de votre commune."});
+const idx=lire('donnees/index.json',1).then(d=>{const n=c=>net(c)+' ',par=Object.fromEntries(d.communes.map(c=>[c[1],c]));I=d;d.l=[...d.communes.map(c=>({g:'communes',n:c[0],c:c[1],p:c[2],d:c[3],s:n(c[0])})),...d.anciennes.map(a=>{const c=par[a[1]];return{g:'communes',n:c[0],a:a[0],c:c[1],p:c[2],d:c[3],s:n(a[0])}}),...d.intercommunalites.map(c=>({g:'intercommunalites',n:c[0],c:c[1],p:'',d:c[2],s:n(c[0])}))];$('#datefiches').textContent=` Fiches mises à jour le ${d.date.split('-').reverse().join('/')}.`;if(d.note)info.replaceChildren(d.note+' ',E('a',{href:'https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/',target:'_blank',textContent:'Ouvrir la page complète'}));}).catch(()=>{info.textContent="La liste des communes n'a pas pu être chargée. Vous pouvez copier le mode d'emploi : l'assistant vous demandera le nom de votre commune."});
 const ferme=()=>{ch.hidden=true;k=-1;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')};
 const cherche=async()=>{await idx;if(!I)return;const v=net(q.value).replace(/^st(e?) /,'saint$1 ').replace(/ st(e?) /g,' saint$1 ');if(v.length<2)return ferme();
  const m=v.split(' '),cp=/^\d{4,5}$|^2[ab]\d+$/.test(v);R=I.l.map(x=>({x,r:cp?(x.a?9:x.p.split(' ').includes(v)||x.c.toLowerCase()===v?0:(' '+x.p).includes(' '+v)?1:9):x.s===v+' '?0:x.s.startsWith(v)?1:(' '+x.s).includes(' '+v)?2:m.every(w=>(' '+x.s).includes(' '+w))?3:9})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||(a.x.g>b.x.g)-(a.x.g<b.x.g)||!!a.x.a-!!b.x.a||a.x.n.length-b.x.n.length||a.x.n.localeCompare(b.x.n,'fr')).slice(0,40).map(o=>o.x);
@@ -243,6 +251,18 @@ const suite=()=>sel?`La fiche de ${sel.n} est dedans.`:"Aucune commune choisie :
 const rate=()=>{$('#etat').textContent="Le mode d'emploi n'a pas pu être lu. Rechargez la page."};
 $('#copier').onclick=async e=>{const b=e.currentTarget;let r;try{r=await texte()}catch{return rate()}const z=$('#secours'),ok=await copie(b,r[0]);z.hidden=ok;z.value=r[0];if(!ok)z.select();
  $('#etat').textContent=(ok?"Mode d'emploi copié. Collez-le dans Vibe. ":'Copie automatique refusée : sélectionnez tout le texte ci-dessous et copiez-le. ')+suite()+(r[1]?` ${r[1]} complément${r[1]>1?'s ajoutés':' ajouté'}.`:'')};
+$('#maj').onclick=async()=>{const e=$('#majetat'),v=$('#ancien').value,z=$('#majsecours');z.hidden=true;await idx;
+ if(!/COMPL[ÉE]MENTS|MA COMMUNE|MON INTERCOMMUNALIT/.test(v)){e.textContent="Ce texte ne ressemble pas au mode d'emploi. Vérifiez que vous avez tout sélectionné dans Instructions supplémentaires.";return}
+ if(!I)return rateMaj();
+ const inter=/MON INTERCOMMUNALIT/.test(v),code=((inter?v.match(/SIREN : (\d{9})/):v.match(/Code INSEE : (\w{5})/))||[])[1],x=I.l.find(o=>o.c===code&&!o.a&&(o.g==='intercommunalites')===inter);
+ if(x&&sel?.c!==x.c)await prend(x);
+ if(!sel||(x&&sel.c!==x.c)){e.textContent=code&&!x?"Cette commune n'est plus dans la liste : elle a peut-être fusionné. Choisissez-la en haut de la page, puis cliquez de nouveau.":"La fiche est vide dans ce texte. Choisissez votre commune en haut de la page, puis cliquez de nouveau.";return}
+ const coupe=t=>t.match(/(^|\n)#* *COMPL[ÉE]MENTS À REMPLIR[^\n]*\n([\s\S]*?)(?=\n#* *MISE EN ROUTE)/),m=coupe(v),av=(v.match(/Fiche établie le (\d\d\/\d\d\/\d{4})/)||[])[1];let t;
+ try{t=await gab(sel.g)}catch{return rateMaj()}
+ t=t.replace(/\[FICHE NON REMPLIE[^\]]*\]/,entete).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,()=>sel.i);const n=coupe(t);if(m&&n)t=t.replace(n[2],()=>m[2].trim()+'\n');
+ const ok=await copie($('#maj'),t);z.hidden=ok;z.value=t;if(!ok)z.select();
+ e.replaceChildren(E('b',{textContent:ok?`C'est prêt et copié pour ${sel.n}. `:`C'est prêt pour ${sel.n} : copiez le texte ci-dessous. `}),`${av?`Ancienne fiche : ${av}. `:''}Nouvelle fiche : ${sel.j}. ${m?'Vos réponses sont gardées.':"Vos réponses n'ont pas été trouvées : l'assistant vous reposera ses questions."} Dans Vibe, sélectionnez tout, collez à la place, puis cliquez sur Enregistrer.`)};
+const rateMaj=()=>{$('#majetat').textContent="La mise à jour n'a pas pu être préparée. Vérifiez la connexion, puis rechargez la page."};
 const sauve=(nom,t)=>{const a=E('a',{href:URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'})),download:nom});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
 $('#fichier').onclick=async()=>{try{const [t]=await texte();sauve(`assistant-${sel?net(sel.n).replace(/ /g,'-'):'mairie'}.txt`,t);$('#etat').textContent='Fichier enregistré dans vos téléchargements. '+suite()}catch{rate()}};
 $('#seule').onclick=async e=>{const b=e.currentTarget;if(!sel){location.hash='';location.hash='commune';return}const f=`fiche-${net(sel.n).replace(/ /g,'-')}.txt`;try{const t=(await gab(sel.g)).replace(/\[FICHE NON REMPLIE[^\]]*\]/,()=>`Fiche de ${sel.n} : elle est dans le fichier « ${f} » joint au projet. La lire avant de répondre.`).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,'Les coordonnées locales sont à la fin de la fiche.');sauve(f,entete()+'\n\n**À qui s\'adresser**\n'+sel.i);await copie(b,t)}catch{rate()}};

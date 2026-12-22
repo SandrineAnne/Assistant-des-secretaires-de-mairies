@@ -1,6 +1,6 @@
 # Installer l'assistant des secrétaires de mairie dans Mistral Vibe
 
-![Trois gestes pour commencer : choisissez, copiez, collez](images/visuels/5-choisir-copier-coller.png)
+![Trois gestes pour commencer : choisissez, copiez, collez](images/campagne/7-trois-gestes.webp)
 
 Ce guide s'adresse à une personne non informaticienne. À la fin, vous aurez :
 
@@ -289,6 +289,8 @@ N'enregistrez jamais de dossier nominatif dans ce compte.
 5. Dans le projet : **⋮** > **Paramètres du projet** > **Instructions**. Remplacez la partie **COMPLÉMENTS À REMPLIR** par ce texte, puis **Enregistrer**.
 
 L'assistant **ne peut pas l'enregistrer à votre place**. Ensuite, il ne repose plus ces questions. Gardez une copie en mairie pour votre remplaçante.
+
+**Et ensuite ?** Deux fois par an, [mettez votre assistant à jour](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour) : vous collez vos instructions actuelles, la page rend la version à jour, avec vos réponses.
 
 ### 5.3 Six essais
 

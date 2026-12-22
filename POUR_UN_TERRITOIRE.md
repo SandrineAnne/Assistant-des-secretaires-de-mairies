@@ -2,7 +2,7 @@
 
 Pour un département, une intercommunalité, un centre de gestion, une association de maires ou une structure d'aide au numérique (OPSN).
 
-![Une demande, et tout un territoire est équipé : 313 communes du Loiret, 313 modes d'emploi](images/visuels/6-tout-un-territoire.png)
+![Une demande, et tout un territoire est équipé : 313 communes du Loiret, 313 modes d'emploi](images/campagne/9-trois-cent-treize-communes.webp)
 
 **Ce que vous obtenez :** un fichier par commune, prêt à coller dans l'assistant. La fiche de la commune est déjà remplie, et vos services apparaissent parmi les interlocuteurs.
 
@@ -67,6 +67,10 @@ code_insee;permis;actes;panneaupocket;dpd
 ## Proposer les contacts de votre département à tous
 
 Les contacts du Loiret sont dans [`donnees/complements/45.md`](donnees/complements/45.md). Vous pouvez proposer le même fichier pour votre département dans l'onglet [Issues](../../issues) : la page l'ajoutera pour toutes vos communes.
+
+## Rester à jour
+
+Les fiches sont [refaites chaque mois](METTRE_A_JOUR.md). Relancez l'outil une ou deux fois par an, puis invitez les communes à [mettre à jour leur assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour) : leurs réponses sont gardées. Attention, cette page ajoute les contacts de votre département, pas ceux que vous avez mis dans votre fichier `mes-services.md`. Pour qu'ils y soient, proposez-les ci-dessus.
 
 ## D'où viennent les données ?
 

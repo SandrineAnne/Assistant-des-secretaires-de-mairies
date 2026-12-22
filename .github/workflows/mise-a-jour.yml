@@ -1,0 +1,64 @@
+# Met à jour les fiches des communes une fois par mois. Mode d'emploi : METTRE_A_JOUR.md
+name: Mise à jour des fiches
+on:
+  schedule:
+    # Du 3 au 6 de chaque mois : si le premier essai échoue, il recommence le lendemain.
+    - cron: '23 2 3-6 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['outils/declencheur.txt']
+permissions: {}
+concurrency:
+  group: mise-a-jour
+jobs:
+  fiches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write   # enregistrer les nouvelles fiches
+      issues: write     # prévenir en cas de problème
+      pages: write      # rafraîchir la page publique
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Déjà fait ce mois-ci ?
+        id: mois
+        env:
+          EVENEMENT: ${{ github.event_name }}
+        run: |
+          fait=$(python3 -c "import json;print(json.load(open('donnees/index.json'))['date'][:7])")
+          if [ "$EVENEMENT" = schedule ] && [ "$fait" = "$(date +%Y-%m)" ]; then echo "faire=non" >> "$GITHUB_OUTPUT"; else echo "faire=oui" >> "$GITHUB_OUTPUT"; fi
+      - name: Télécharger, construire, contrôler
+        if: steps.mois.outputs.faire == 'oui'
+        run: |
+          set -o pipefail
+          pip install --quiet duckdb==2.0.1
+          bash outils/mettre_a_jour.sh "$RUNNER_TEMP/sources" 2>&1 | tee "$RUNNER_TEMP/journal.txt"
+      - name: Enregistrer les nouvelles fiches
+        if: steps.mois.outputs.faire == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'Robot des fiches'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add donnees
+          if git diff --cached --quiet; then echo 'Rien de nouveau.'; exit 0; fi
+          git commit -qm "Mise à jour des fiches du $(date +%d/%m/%Y)"
+          git pull -q --rebase && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || echo 'Page non rafraîchie : elle le sera au prochain dépôt.'
+          cat donnees/BILAN.md >> "$GITHUB_STEP_SUMMARY"
+          n=$(gh issue list --label mise-a-jour --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue close "$n" --comment 'Réglé : la mise à jour est passée.'; fi
+      - name: Prévenir en cas de problème
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { echo "La mise à jour des fiches n'a pas abouti. **Les anciennes fiches restent en ligne : rien n'est cassé.**"; echo; echo 'Le robot réessaie seul chaque nuit, du 3 au 6 du mois. Si le problème continue, voir « Que faire si le robot prévient ? » dans METTRE_A_JOUR.md.'; echo; echo "[Voir le détail]($LIEN)"; echo; echo '```'; sed -n '/SOURCES EN ÉCHEC\|MISE À JOUR REFUSÉE/,$p' "$RUNNER_TEMP/journal.txt" 2>/dev/null | head -30 | cut -c1-400; echo '```'; } > "$RUNNER_TEMP/message.md"
+          gh label create mise-a-jour --color ed6e6c --description 'Messages du robot' 2>/dev/null || true
+          n=$(gh issue list --label mise-a-jour --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file "$RUNNER_TEMP/message.md"; else gh issue create --title "Les fiches n'ont pas pu être mises à jour" --label mise-a-jour --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$RUNNER_TEMP/message.md"; fi

@@ -1,0 +1,24 @@
+name: Proposer les contacts de mon département
+description: Ils seront ajoutés à la fiche de toutes ses communes
+title: "Contacts du département : "
+body:
+  - type: markdown
+    attributes:
+      value: "Donnez des **adresses de service**, jamais le nom, le téléphone ou le courriel d'une personne. Seuls les services publics et associatifs sont ajoutés."
+  - type: input
+    id: dep
+    attributes: { label: "Votre département", placeholder: "Exemple : Loiret (45)" }
+    validations: { required: true }
+  - type: textarea
+    id: contacts
+    attributes:
+      label: Les contacts
+      description: Une ligne par service, avec ce qu'il fait et comment le joindre.
+      placeholder: |
+        Association des maires (conseil juridique) : 01 23 45 67 89, contact@exemple.fr
+        Notre OPSN (informatique, signature électronique) : aide@exemple.fr
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "La page officielle où vérifier" }
+    validations: { required: true }

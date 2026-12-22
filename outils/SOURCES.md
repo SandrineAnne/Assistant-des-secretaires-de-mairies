@@ -1,6 +1,6 @@
 # D'où viennent les fiches des communes ?
 
-Fiches construites le **22 décembre 2026** : 34 869 communes et 1 264 intercommunalités à fiscalité propre ou établissements publics territoriaux. Six communes de la Meuse, sans habitants, n'ont pas de fiche.
+Les fiches couvrent toutes les communes et intercommunalités de France. Elles sont refaites chaque mois : la date, les années et les nombres exacts sont dans [le bilan](../donnees/BILAN.md). Le tableau décrit la première version, du 22 décembre 2026. Six communes de la Meuse, sans habitants, n'ont pas de fiche.
 
 | Information | Source | Année des données |
 |---|---|---|
@@ -26,7 +26,7 @@ Données réutilisées selon la licence de chaque producteur, la Licence Ouverte
 - **Qui fait quoi** est déclaré par les intercommunalités. Certaines compétences manquent ou ne valent que pour quelques voies ou bâtiments. Les statuts font foi. L'étude des permis passe souvent par une simple convention, absente de la base.
 - **Le budget** ne comprend que le budget principal. L'eau, l'assainissement ou un lotissement peuvent être ailleurs.
 - **Les moyennes** comparent des communes de même taille. Elles servent à poser une question, pas à juger.
-- **Une ligne absente** signifie « pas trouvé », jamais « n'existe pas ». Le comptable public manque pour 629 communes, le document d'urbanisme pour environ 3 700 et les risques pour environ 3 200.
+- **Une ligne absente** signifie « pas trouvé », jamais « n'existe pas ». [Le bilan](../donnees/BILAN.md) donne la part des fiches où chaque information est présente.
 - **Les horaires et les téléphones** changent. Vérifiez sur le site officiel.
 
 ## Données personnelles
@@ -35,10 +35,4 @@ Aucun nom d'élu, d'agent ou d'habitant n'est repris, même quand il figure dans
 
 ## Refaire les fiches
 
-À faire une fois par an, par une personne à l'aise avec Python.
-
-1. Télécharger les fichiers ci-dessus. [`telecharger_sources.sh`](telecharger_sources.sh) récupère ceux qui ont une adresse stable ; les autres se prennent sur la page du producteur.
-2. Lancer `preparer_banatic.py` dans le dossier des fichiers.
-3. Lancer `construire_fiches.py DOSSIER_SOURCE donnees DATE`. Il faut le module `duckdb`.
-4. Lancer `positions_carte.py` : il refait `donnees/points.json`, la carte de la page. L'ordre doit rester celui de `index.json`.
-5. Relire une dizaine de communes de tailles et de départements différents avant de publier.
+Un robot le fait chaque mois : [comment ça marche](../METTRE_A_JOUR.md). Chaque adresse de téléchargement est dans [`telecharger_sources.py`](telecharger_sources.py).

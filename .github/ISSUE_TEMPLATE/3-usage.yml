@@ -1,0 +1,11 @@
+name: Partager un usage ou une idée
+description: Une demande qui marche bien, un besoin, une idée
+title: "Idée : "
+body:
+  - type: textarea
+    id: idee
+    attributes: { label: "Racontez", description: "Ce que vous vouliez faire, ce que vous avez écrit à l'assistant, ce qui a aidé ou manqué. Aucune donnée personnelle." }
+    validations: { required: true }
+  - type: dropdown
+    id: qui
+    attributes: { label: "Vous êtes", options: [Secrétaire de mairie, Élu, Intercommunalité, Département, "OPSN, centre de gestion ou association de maires", Autre] }

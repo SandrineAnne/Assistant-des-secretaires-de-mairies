@@ -58,4 +58,5 @@ Dire clairement que l'assistant peut se tromper, qu'aucune donnée personnelle n
 - Pour changer une règle pour tout le territoire, modifier `Instructions_commune_V3.md` dans une copie du dépôt, relancer `outils/gabarits.py`, puis le script. Garder les deux repères entre crochets (`FICHE NON REMPLIE`, `INTERLOCUTEURS NON REMPLIS`) et toute la partie sur les données personnelles.
 - Tout ajout juridique se vérifie sur Légifrance, avec la date.
 - Citer la source : « Conseil départemental du Loiret, Assistant IA des secrétaires de mairie », et la date de version.
-- Mise à jour conseillée une fois par an, après la publication des comptes et des dotations. Les communes gardent leur partie COMPLÉMENTS À REMPLIR.
+- Les données du dépôt sont refaites chaque mois. Relancer le script une ou deux fois par an. Les communes gardent leur partie COMPLÉMENTS À REMPLIR.
+- La page publique met à jour une commune seule, mais avec les contacts du département enregistrés dans le dépôt, pas ceux du fichier `--complement`. Pour les y ajouter, proposer les contacts dans les Issues du dépôt.

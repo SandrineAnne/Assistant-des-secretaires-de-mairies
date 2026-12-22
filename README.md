@@ -1,6 +1,8 @@
 # L'assistant IA des secrétaires de mairie
 
-[![34 869 communes : il connaît déjà la vôtre. Une carte de France où chaque point est une commune.](images/visuels/1-carte-des-communes.png)](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
+[![Un panneau d'entrée de village : « Votre commune, jumelée avec un juriste, un urbaniste, un comptable, un communicant ». L'expertise d'une grande ville, à l'entrée du village.](images/campagne/1-entree-du-village-anime.webp)](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
+
+![La porte de la mairie : douze plaques, juridique, urbanisme, finances, état civil, élections, cantine… et une seule sonnette.](images/campagne/2-une-seule-sonnette.webp)
 
 **Une métropole a des juristes, des urbanistes et un service communication. Dans un village, une seule personne fait tout.** Cet assistant l'aide à trouver la règle, à écrire le courrier ou l'arrêté, et à gagner du temps.
 
@@ -19,15 +21,17 @@
 
 Vous posez votre question comme à une collègue. Il répond d'abord, puis donne la règle et un lien pour vérifier.
 
-![La même question, sans la fiche puis avec la fiche. Sans : « Combien d'habitants compte votre commune ? » Avec : « Dimanche 10, dernier délai. Visez vendredi 8. »](images/visuels/2-avec-et-sans-la-fiche.png)
+![Sans la fiche, une route qui tourne : « Combien d'habitants ? », « Vous êtes sûre ? », « Je cherche… ». Avec la fiche, tout droit : « Dimanche 10, dernier délai. Visez vendredi 8 ».](images/campagne/3-avec-et-sans-la-fiche.webp)
 
 Et il explique les mots compliqués :
 
-![« Trois jours francs » : pour un conseil le jeudi 14 janvier, il faut trois jours entiers, lundi, mardi et mercredi. Dernier envoi possible le dimanche 10. Envoyez le vendredi 8.](images/visuels/3-trois-jours-francs.png)
+![Trois jours francs, comptez les bornes : vendredi 8, envoyez ; dimanche 10, dernier jour ; lundi 11, mardi 12 et mercredi 13, trois jours entiers ; jeudi 14, conseil.](images/campagne/4-trois-jours-francs.webp)
 
 Le texte officiel : [article L. 2121-11 du code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389867).
 
 ### Il prépare aussi vos documents
+
+[![Une vitrine d'affichage municipal avec quatre documents écrits par l'assistant.](images/campagne/5-affichage-municipal.webp)](exemples/README.md)
 
 | Élections | Urbanisme | Vie locale | Cimetière |
 |:---:|:---:|:---:|:---:|
@@ -39,11 +43,13 @@ Cliquez sur une image pour télécharger le document et copier la demande qui pe
 
 ## Il connaît déjà votre commune
 
-![Ce qu'il sait déjà, et ce que ça change : 300 habitants, donc 3 jours francs ; l'eau gérée par un syndicat, donc il dit qui appeler ; un plan d'urbanisme intercommunal ; un risque d'inondation ; les comptes de 2025 ; les bons services avec leur numéro.](images/visuels/4-ce-qu-il-sait-deja.png)
+![Une route bordée de panneaux de villages, à perte de vue : 34 869 communes, il connaît déjà la vôtre.](images/campagne/11-toutes-les-communes.webp)
+
+![Le village vu par l'assistant : l'eau gérée par un syndicat, les comptes de 2025, le bon PLU, 300 habitants donc trois jours de délai, les bons services avec leur numéro, un risque d'inondation.](images/campagne/6-il-connait-le-village.webp)
 
 Sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tapez le nom de votre commune ou de votre intercommunalité, ou cliquez sur la carte. La fiche s'affiche et se place toute seule dans le texte à copier.
 
-**À relire une fois.** Ces données sont publiques et datées du 22 décembre 2026. Des erreurs sont possibles, surtout sur « qui fait quoi ». [D'où viennent-elles ?](outils/SOURCES.md)
+**À relire une fois.** Ces données sont publiques, et refaites chaque mois. Des erreurs sont possibles, surtout sur « qui fait quoi ». [D'où viennent-elles ?](outils/SOURCES.md)
 
 Aucun nom d'élu, d'agent ou d'habitant n'y figure.
 
@@ -51,7 +57,9 @@ Aucun nom d'élu, d'agent ou d'habitant n'y figure.
 
 ## Trois gestes pour commencer
 
-![Trois gestes : choisissez votre commune sur la page, copiez le mode d'emploi, collez-le dans votre projet Mistral Vibe. Pour les questions de droit, reliez ensuite Légifrance, une seule fois.](images/visuels/5-choisir-copier-coller.png)
+![Trois gestes : choisissez votre commune sur la page, copiez, collez dans votre projet Mistral Vibe.](images/campagne/7-trois-gestes.webp)
+
+Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 
 **Pourquoi ça marche ?** Une IA seule écrit bien, mais elle ne connaît ni votre métier ni votre commune. Vous lui donnez deux choses : un mode d'emploi, celui de ce dépôt, et une bibliothèque, avec Légifrance, l'IGN et data.gouv.fr.
 
@@ -119,9 +127,9 @@ Y a-t-il un monument historique à proximité ?
 
 ## Les trois règles à retenir
 
-![Trois réflexes, à chaque fois : aucun nom d'habitant ou d'agent ; ouvrez le lien vers la loi ; le maire relit et signe.](images/visuels/7-trois-reflexes.png)
+![Le code de la route de l'assistant : aucun nom d'habitant ni d'agent ; ouvrez le lien et lisez la loi ; on relit avant que le maire signe.](images/campagne/8-code-de-la-route.webp)
 
-**[Imprimer l'affichette (PDF)](images/visuels/trois-reflexes-a-imprimer.pdf)** et la garder près de l'écran.
+**[Imprimer l'affichette (PDF)](images/campagne/affiche-code-de-la-route.pdf)** et la garder près de l'écran.
 
 **Un exemple pour la première règle :**
 
@@ -135,7 +143,7 @@ Au début de chaque conversation, l'assistant vous demande de confirmer qu'il n'
 
 ## Vous accompagnez plusieurs communes ?
 
-![Une demande, et tout un territoire est équipé : les communes du Loiret, vos services et vos contacts ajoutés, et 313 modes d'emploi, un par commune.](images/visuels/6-tout-un-territoire.png)
+![Une demande, 313 communes équipées : le nom de chaque commune du Loiret jusqu'à 10 000 habitants, sur son panneau.](images/campagne/9-trois-cent-treize-communes.webp)
 
 **[Équiper toutes les communes d'un territoire](POUR_UN_TERRITOIRE.md)** : le guide pour les départements, les intercommunalités, les centres de gestion, les associations de maires et les OPSN.
 
@@ -201,6 +209,7 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 | **Maire ou adjoint** | [Comparer les offres](COMPARER_LES_OFFRES.md) avant de payer |
 | **Intercommunalité** | [La page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/) : votre fiche existe aussi. Puis [acheter à plusieurs, à partir de 10 licences](ACHAT_LICENCES.md) |
 | **Département, OPSN, association de maires, centre de gestion** | [Équiper toutes les communes d'un territoire](POUR_UN_TERRITOIRE.md) |
+| **Envie de participer** | [Contribuer](CONTRIBUER.md), sans savoir programmer |
 | **Informaticien** | Le mode d'emploi donné à l'IA, pour [une commune](Instructions_commune_V3.md) ou [une intercommunalité](Instructions_intercommunalite_V3.md), et [les données](outils/SOURCES.md) |
 
 <details>
@@ -223,7 +232,7 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 | Fichier | Vérifié le | À relire |
 |---|---|---|
 | Mode d'emploi de l'IA (textes de loi, contacts) | 22&nbsp;décembre&nbsp;2026 | Juin 2027 |
-| Fiches des communes et intercommunalités | 22&nbsp;décembre&nbsp;2026 | Chaque année, après la publication des comptes |
+| Fiches des communes et intercommunalités | [Voir le bilan](donnees/BILAN.md) | Chaque mois, par le robot |
 | Guide d'installation et parcours en images | 22&nbsp;décembre&nbsp;2026 | Janvier 2027, car Mistral annonce un changement des connecteurs |
 | Guide d'achat | 22&nbsp;décembre&nbsp;2026 | Juin 2027 |
 | Comparaison des offres | 22&nbsp;décembre&nbsp;2026 | Mars 2027 |
@@ -231,9 +240,17 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 
 La version 3 est récente : elle doit encore être éprouvée sur le terrain.
 
-**Vous l'avez déjà installé ?** Les mises à jour n'arrivent pas seules. Recopiez le mode d'emploi en gardant votre partie « COMPLÉMENTS À REMPLIR ».
+![Un rond-point : chaque mois, le robot télécharge les données de l'État, les contrôle et met en ligne les nouvelles fiches. Vous, deux fois par an, vous collez et recopiez.](images/campagne/10-le-robot-fait-le-tour.webp)
 
-**Vous voyez une erreur ?** Signalez-la dans l'onglet [Issues](../../issues), sans aucune donnée personnelle.
+**Vous l'avez déjà installé ?** La fiche collée dans Vibe ne change pas toute seule. [Mettez-la à jour en deux minutes](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour) : vos réponses sont gardées.
+
+**Comment ça marche ?** [Le robot, ses contrôles et ses limites](METTRE_A_JOUR.md) · [Le dernier bilan](donnees/BILAN.md)
+
+---
+
+## Un commun, pour toutes et tous
+
+Cet assistant appartient à celles et ceux qui s'en servent. Signaler une erreur, ajouter les contacts de votre département, partager une bonne demande : **[tout le monde peut participer](CONTRIBUER.md)**, sans savoir programmer.
 
 ---
 
@@ -243,7 +260,7 @@ Le contenu est sous [Licence Ouverte 2.0](LICENSE.md) (Etalab). Vous pouvez le c
 
 > Source : Conseil départemental du Loiret, Assistant IA des secrétaires de mairie, version du 22 décembre 2026.
 
-Les visuels du dossier [`images/visuels`](images/visuels) sont réutilisables aux mêmes conditions, dans une présentation, un bulletin ou un courriel.
+Les visuels des dossiers [`images/campagne`](images/campagne) (la route et le village) et [`images/visuels`](images/visuels) (version sobre) sont réutilisables aux mêmes conditions, dans une présentation, un bulletin ou un courriel.
 
 La licence ne couvre ni les marques, ni les captures d'écran de Mistral Vibe.
 
