@@ -6,13 +6,13 @@ Ce guide s'adresse à une personne non informaticienne. À la fin, vous aurez :
 - **Légifrance** connecté (codes, lois, Journal officiel) ;
 - **l'IGN** connecté (cadastre, urbanisme, protections) et **data.gouv.fr** (chiffres publics) ;
 - **Libre justice** connecté, si vous le souhaitez (décisions de justice) ;
-- la **fiche de votre commune**, préparée par l'assistant.
+- la **fiche de votre commune**, déjà remplie et relue avec vous.
 
 **Pas besoin de tout faire le même jour.** Avec les étapes 1 et 2, l'assistant vous aide déjà pour les courriers, les affiches et les articles. Faites l'étape 3 avant de lui poser une question de droit. L'étape 4 est rapide et sans compte.
 
 **Vous préférez voir avant de faire ?** [Le parcours en images](video/README.md) montre l'ordre des gestes. Ce guide donne le détail.
 
-**Vous préférez être accompagnée ?** Le maire peut demander l'aide gratuite de Cap Loiret au développeur territorial de votre secteur (hors Orléans Métropole).
+**Vous préférez être accompagnée ?** Demandez à votre intercommunalité ou à la structure qui aide déjà votre mairie. Dans le Loiret, hors Orléans Métropole, le maire peut demander l'aide gratuite de Cap Loiret au développeur territorial de votre secteur.
 
 | Étape | Compte à créer | Coût |
 |---|---|---|
@@ -88,21 +88,24 @@ N'utilisez pas les pouces 👍 👎 sous les réponses : ils transmettent l'éch
 
 ## Étape 2. Installer les instructions
 
-### 2.1 Écrire le nom de votre commune et copier le texte
+### 2.1 Choisir votre commune et copier le texte
 
-**Le nom de la commune ne se met pas dans Vibe** : ni dans le profil, ni dans les paramètres. Il s'écrit dans le mode d'emploi, **avant** de le coller. Deux façons de faire :
+**La commune ne se choisit pas dans Vibe** : ni dans le profil, ni dans les paramètres. Elle se choisit sur [la page de l'assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), **avant** de copier.
 
-**Le plus simple, avec [la page de l'assistant](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)**. À l'étape 2 de la page, écrivez le nom dans la case **Commune**, puis cliquez sur **Copier le mode d'emploi de l'assistant**. Le nom est ajouté tout seul. Passez au point 2.2.
+1. En haut de la page, tapez le nom ou le code postal de votre commune, ou le nom de votre intercommunalité. Choisissez-la dans la liste.
+2. Sa fiche s'affiche. Parcourez-la, surtout « Qui fait quoi ».
+3. Descendez à l'étape 2 de la page et cliquez sur **Copier le mode d'emploi**. La fiche est dedans.
 
-![La page de l'assistant : la case Commune et le bouton pour copier](images/etapes/0-nom-de-la-commune.png)
+![La recherche d'une commune et sa fiche déjà remplie](images/etapes/0-nom-de-la-commune.png)
 
-**Sans la page, avec le fichier du dépôt :**
+<details>
+<summary><strong>La page ne s'ouvre pas ?</strong></summary>
 
-1. Dans ce dépôt, ouvrez [`Instructions_assistant_secretaires_de_mairie_V2.md`](./Instructions_assistant_secretaires_de_mairie_V2.md).
-2. Cliquez sur l'icône **Copy raw file**, en haut à droite du texte. Tout est copié.
-3. Collez dans un document Word ou un bloc-notes.
-4. Tout en haut, sous **MA COMMUNE**, trouvez la ligne `- Commune : [NOM]`. Remplacez `[NOM]` par le nom de votre commune, par exemple `- Commune : Val-Exemple`. Laissez les autres cases vides : l'assistant les préparera avec vous à l'étape 5.2.
-5. Copiez l'ensemble du texte complété.
+1. Dans ce dépôt, ouvrez [`Instructions_commune_V3.md`](./Instructions_commune_V3.md) (ou [la version intercommunalité](./Instructions_intercommunalite_V3.md)).
+2. Cliquez sur l'icône **Copy raw file**, en haut à droite du texte, puis passez au point 2.2.
+3. La fiche sera vide. À l'étape 5, l'assistant vous demandera le nom de votre commune et cherchera l'essentiel.
+
+</details>
 
 ### 2.2 Créer le projet
 
@@ -113,7 +116,7 @@ N'utilisez pas les pouces 👍 👎 sous les réponses : ils transmettent l'éch
 
 ![La fenêtre Créer un nouveau projet, avec le nom Assistant mairie](images/etapes/2-nouveau-projet.png)
 
-> **Licence Team** : chaque secrétaire crée son propre projet, car la fiche « MA COMMUNE » est différente pour chacune.
+> **Licence Team** : chaque secrétaire crée son propre projet, car la fiche est différente pour chaque commune.
 
 ### 2.3 Coller les instructions
 
@@ -132,13 +135,17 @@ N'utilisez pas les pouces 👍 👎 sous les réponses : ils transmettent l'éch
 <details>
 <summary><strong>Le texte est refusé ou coupé ?</strong></summary>
 
-Mistral ne précise pas de longueur maximale dans sa documentation. Si le texte ne passe pas :
+Mistral ne précise pas de longueur maximale dans sa documentation. Si le texte ne passe pas, essayez dans cet ordre.
 
-1. Ajoutez votre fichier d'instructions complété au projet : **⋮** > **Télécharger des fichiers**.
+**D'abord, séparez la fiche.** À l'étape 2 de la page, cliquez sur **séparez la fiche**. Le texte copié est plus court : collez-le. La fiche est dans vos téléchargements : ajoutez-la au projet avec **⋮** > **Télécharger des fichiers**.
+
+**Si c'est encore trop long :**
+
+1. Sur la page, cliquez sur **Le garder dans un fichier**, puis ajoutez ce fichier au projet.
 2. Collez ceci dans **Instructions supplémentaires** :
 
 ```text
-Tu es l'assistant des secrétaires de mairie du Loiret. Avant chaque réponse, lis et applique intégralement le fichier d'instructions joint au projet.
+Tu es l'assistant des secrétaires de mairie de notre commune. Avant chaque réponse, lis et applique intégralement le fichier d'instructions joint au projet.
 
 Règle prioritaire : au début de chaque conversation, avant toute réponse, demande : « Confirmez-vous qu'il n'y a aucune donnée personnelle, sensible ou confidentielle dans votre demande et vos documents joints ? » Attends la réponse. Même après un « oui », si tu repères une donnée personnelle, arrête-toi, signale-la sans la recopier et propose une version anonymisée.
 
@@ -216,7 +223,7 @@ Cette adresse est **personnelle et secrète**, comme un mot de passe. Ne l'envoy
 
 ## Étape 4. Ajouter la carte, les chiffres et les décisions de justice
 
-Ces trois services sont gratuits et **sans compte**. Ajoutez au moins l'IGN : l'assistant s'en sert pour remplir la fiche de votre commune.
+Ces trois services sont gratuits et **sans compte**. Ajoutez au moins l'IGN : l'assistant s'en sert pour toutes les questions d'urbanisme.
 
 | Service | Ce qu'il apporte | Conseil |
 |---|---|---|
@@ -271,15 +278,15 @@ N'enregistrez jamais de dossier nominatif dans ce compte.
 2. Cliquez sur **+** (ou tapez `/`), puis sur **Outils**.
 3. Activez `legifrance`, `ign` et `datagouv`, puis `justicelibre` si vous l'avez ajouté.
 
-### 5.2 Faire préparer la fiche de votre commune (une seule fois)
+### 5.2 Relire la fiche de votre commune (une seule fois)
 
-1. Écrivez : `Prépare la fiche de ma commune.`
-2. L'assistant cherche seul la population, l'arrondissement, l'intercommunalité et le document d'urbanisme. Vérifiez.
-3. Il pose ensuite quelques questions. « Je ne sais pas » est une bonne réponse.
-4. Il vous donne la fiche complète. **Copiez-la.**
-5. Dans le projet : **⋮** > **Paramètres du projet** > **Instructions**. Remplacez la partie **MA COMMUNE** par ce texte, puis **Enregistrer**.
+1. Écrivez : `Vérifions ensemble la fiche de ma commune.`
+2. L'assistant montre l'essentiel. Dites-lui ce qui est faux.
+3. Il pose ensuite quelques questions, sur ce que l'État ne sait pas : qui étudie les permis, comment vous publiez vos décisions. « Je ne sais pas » est une bonne réponse.
+4. Il vous donne un court texte complété. **Copiez-le.**
+5. Dans le projet : **⋮** > **Paramètres du projet** > **Instructions**. Remplacez la partie **COMPLÉMENTS À REMPLIR** par ce texte, puis **Enregistrer**.
 
-L'assistant **ne peut pas l'enregistrer à votre place**. Une fois la fiche collée, il ne repose plus ces questions. Si quelque chose change, il vous donne la ligne corrigée à coller. Gardez une copie en mairie pour votre remplaçante.
+L'assistant **ne peut pas l'enregistrer à votre place**. Ensuite, il ne repose plus ces questions. Gardez une copie en mairie pour votre remplaçante.
 
 ### 5.3 Six essais
 

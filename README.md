@@ -1,15 +1,17 @@
-# L'assistant IA des secrétaires de mairie du Loiret
+# L'assistant IA des secrétaires de mairie
 
 ![Une mairie de village : installer l'assistant de mairie, pas à pas](video/affiche.jpg)
 
 **Une métropole a des juristes, des urbanistes et un service communication. Dans un village, une seule personne fait tout.** Cet assistant l'aide à trouver la règle, à écrire le courrier ou l'arrêté, et à gagner du temps.
+
+**Il connaît déjà votre commune.** Pour toutes les communes et intercommunalités de France, une fiche est prête : population, budget, urbanisme, risques, écoles, interlocuteurs.
 
 > ### C'est votre première visite sur GitHub ?
 > Ce site est fait pour les informaticiens. Vous n'avez rien à y comprendre, et vous ne pouvez rien casser.
 >
 > **[Ouvrez plutôt la page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)** : tout y est, sans jargon.
 
-**Sur cette page :** [à quoi ça sert](#à-quoi-ça-sert-) · [comment ça marche](#comment-ça-marche-) · [l'installer](#linstaller-en-5-étapes) · [l'essayer](#vos-premières-demandes) · [les règles](#les-trois-règles-à-retenir) · [vos questions](#vos-questions)
+**Sur cette page :** [à quoi ça sert](#à-quoi-ça-sert-) · [comment ça marche](#comment-ça-marche-) · [votre commune](#il-connaît-déjà-votre-commune) · [l'installer](#linstaller-en-5-étapes) · [l'essayer](#vos-premières-demandes) · [les règles](#les-trois-règles-à-retenir) · [vos questions](#vos-questions)
 
 ---
 
@@ -48,12 +50,32 @@ Imaginez une remplaçante qui arrive lundi matin. Elle écrit très bien, mais e
 | Pour la remplaçante | Pour l'assistant | Où le trouver |
 |---|---|---|
 | **Une tête bien faite** | Mistral Vibe, une IA française. Elle comprend et rédige | Un compte gratuit pour commencer |
-| **Une fiche de poste** | Le mode d'emploi : votre métier, vos règles, ce qu'elle ne doit jamais faire | **Dans ce dépôt**, à copier et coller |
+| **Une fiche de poste** | Le mode d'emploi : votre métier, vos règles, votre commune, ce qu'elle ne doit jamais faire | **Dans ce dépôt**, à copier et coller |
 | **Une bibliothèque** | Les textes de loi, les cartes et les chiffres publics | Trois sites à relier : Légifrance, l'IGN et data.gouv.fr |
 
-Et le premier jour, elle vous pose quelques questions sur la commune : qui gère l'eau, la voirie, les permis ? L'assistant fait pareil, **une seule fois**.
+Et le premier jour, elle relit la fiche de la commune avec vous. L'assistant fait pareil, **une seule fois**.
 
 ![Les trois briques d'un assistant : le moteur, le mode d'emploi, la bibliothèque](images/trois-briques.png)
+
+---
+
+## Il connaît déjà votre commune
+
+Sur la **[page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)**, tapez le nom de votre commune ou de votre intercommunalité. La fiche s'affiche, déjà remplie, et se place toute seule dans le texte à copier.
+
+![La recherche d'une commune et sa fiche déjà remplie](images/etapes/0-nom-de-la-commune.png)
+
+| Ce que la fiche contient | Ce que ça change pour vous |
+|---|---|
+| Population, et les règles liées à votre taille | Le bon délai de convocation, sans avoir à le préciser |
+| Qui s'occupe de l'eau, des déchets, de la voirie, de l'école | Il sait si la réponse dépend de vous ou de l'intercommunalité |
+| Comptes 2025, comparés aux communes de même taille | Il part de vos vrais chiffres |
+| Plan d'urbanisme, monuments, risques | Il pense aux contraintes avant de répondre |
+| Préfecture, comptable public, centre de gestion, gendarmerie, France services | Il vous dit qui appeler, avec le numéro |
+
+**À relire une fois.** Ces données sont publiques et datées du 22 décembre 2026. Elles viennent de l'État, mais des erreurs sont possibles, surtout sur « qui fait quoi ». [D'où viennent-elles ?](outils/SOURCES.md)
+
+Aucun nom d'élu, d'agent ou d'habitant n'y figure.
 
 ---
 
@@ -64,20 +86,18 @@ Et le premier jour, elle vous pose quelques questions sur la commune : qui gère
 | | Ce que vous faites | Ce que vous y gagnez |
 |:---:|---|---|
 | [![Étape 1](images/parcours/etape-1.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-1-ouvrir-votre-compte-mistral-vibe) | **[1. Ouvrir un compte gratuit](INSTALLATION_MISTRAL_VIBE.md#étape-1-ouvrir-votre-compte-mistral-vibe)**<br>Puis désactiver deux réglages, pour protéger vos échanges | Vous avez l'outil |
-| [![Étape 2](images/parcours/etape-2.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-2-installer-les-instructions) | **[2. Donner le mode d'emploi](INSTALLATION_MISTRAL_VIBE.md#étape-2-installer-les-instructions)**<br>Écrire le nom de votre commune, copier, coller | **Il vous aide déjà** pour les courriers, les affiches et les articles |
+| [![Étape 2](images/parcours/etape-2.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-2-installer-les-instructions) | **[2. Donner le mode d'emploi](INSTALLATION_MISTRAL_VIBE.md#étape-2-installer-les-instructions)**<br>Choisir votre commune, copier, coller | **Il vous aide déjà** pour les courriers, les affiches et les articles |
 | [![Étape 3](images/parcours/etape-3.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-3-connecter-légifrance) | **[3. Relier les textes de loi](INSTALLATION_MISTRAL_VIBE.md#étape-3-connecter-légifrance)**<br>L'étape la plus technique, à faire une seule fois | Vous pouvez poser des questions de droit |
 | [![Étape 4](images/parcours/etape-4.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-4-ajouter-la-carte-les-chiffres-et-les-décisions-de-justice) | **[4. Ajouter la carte et les chiffres](INSTALLATION_MISTRAL_VIBE.md#étape-4-ajouter-la-carte-les-chiffres-et-les-décisions-de-justice)**<br>Même geste, sans compte ni mot de passe | Il lit le cadastre, l'urbanisme et des chiffres publics |
-| [![Étape 5](images/parcours/etape-5.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-5-activer-les-connecteurs-et-tester) | **[5. Remplir la fiche de la commune](INSTALLATION_MISTRAL_VIBE.md#étape-5-activer-les-connecteurs-et-tester)**<br>Il cherche l'essentiel, puis vous pose le reste | Ses réponses tiennent compte de votre commune |
+| [![Étape 5](images/parcours/etape-5.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-5-activer-les-connecteurs-et-tester) | **[5. Relire la fiche de la commune](INSTALLATION_MISTRAL_VIBE.md#étape-5-activer-les-connecteurs-et-tester)**<br>Vous corrigez, puis il pose les dernières questions | Ses réponses tiennent compte de votre commune |
 
 **Pas besoin de tout faire le même jour.** Commencez par les étapes 1 et 2.
 
-**Où écrire le nom de la commune ?** Pas dans Vibe : sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), dans la case « Commune ». Le nom s'ajoute tout seul au texte à copier.
-
-![La case Commune et le bouton pour copier le mode d'emploi](images/etapes/0-nom-de-la-commune.png)
+**Où écrire le nom de la commune ?** Pas dans Vibe : sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tout en haut.
 
 **Vous préférez regarder ?** [Le parcours en images et en texte](video/README.md) suit la matinée de Claire, secrétaire de mairie.
 
-**Vous préférez être accompagnée ?** Dans le Loiret, hors Orléans Métropole, le maire peut demander l'aide gratuite de Cap Loiret au développeur territorial de votre secteur.
+**Vous préférez être accompagnée ?** Demandez à votre intercommunalité ou à la structure qui aide déjà votre mairie. Dans le Loiret, hors Orléans Métropole, le maire peut demander l'aide gratuite de Cap Loiret au développeur territorial de votre secteur.
 
 ---
 
@@ -172,7 +192,7 @@ Par défaut, Mistral peut s'en servir pour améliorer son IA. L'étape 1 montre 
 <details>
 <summary><b>Je pars en congé. Ma remplaçante pourra-t-elle s'en servir ?</b></summary>
 
-Oui, si elle suit les étapes 1 et 2 avec son propre compte. Gardez en mairie une copie de la fiche de votre commune : elle n'aura qu'à la coller, sans tout redemander.
+Oui, si elle suit les étapes 1 et 2 avec son propre compte. Gardez en mairie une copie de la partie « COMPLÉMENTS À REMPLIR » : elle n'aura qu'à la coller, sans tout redemander.
 </details>
 
 <details>
@@ -195,9 +215,9 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 |---|---|
 | **Secrétaire de mairie** | [La page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), puis [le guide d'installation](INSTALLATION_MISTRAL_VIBE.md) si vous êtes bloquée |
 | **Maire ou adjoint** | [Comparer les offres](COMPARER_LES_OFFRES.md) avant de payer |
-| **Intercommunalité** | [Acheter à plusieurs, à partir de 10 licences](ACHAT_LICENCES.md) |
-| **Autre département, association de maires** | [Réutiliser ce travail](#réutiliser-ce-travail) |
-| **Informaticien** | [Le mode d'emploi complet donné à l'IA](Instructions_assistant_secretaires_de_mairie_V2.md) |
+| **Intercommunalité** | [La page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/) : votre fiche existe aussi. Puis [acheter à plusieurs, à partir de 10 licences](ACHAT_LICENCES.md) |
+| **Département, OPSN, association de maires, centre de gestion** | [Équiper toutes les communes d'un territoire](POUR_UN_TERRITOIRE.md) |
+| **Informaticien** | Le mode d'emploi donné à l'IA, pour [une commune](Instructions_commune_V3.md) ou [une intercommunalité](Instructions_intercommunalite_V3.md), et [les données](outils/SOURCES.md) |
 
 <details>
 <summary><b>Six mots à connaître</b></summary>
@@ -219,14 +239,15 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 | Fichier | Vérifié le | À relire |
 |---|---|---|
 | Mode d'emploi de l'IA (textes de loi, contacts) | 22&nbsp;décembre&nbsp;2026 | Juin 2027 |
+| Fiches des communes et intercommunalités | 22&nbsp;décembre&nbsp;2026 | Chaque année, après la publication des comptes |
 | Guide d'installation et parcours en images | 22&nbsp;décembre&nbsp;2026 | Janvier 2027, car Mistral annonce un changement des connecteurs |
 | Guide d'achat | 22&nbsp;décembre&nbsp;2026 | Juin 2027 |
 | Comparaison des offres | 22&nbsp;décembre&nbsp;2026 | Mars 2027 |
 | Quatre exemples | 22&nbsp;décembre&nbsp;2026 | Au décret de convocation des électeurs, puis juin 2027 |
 
-La version 2 est récente : elle doit encore être éprouvée sur le terrain.
+La version 3 est récente : elle doit encore être éprouvée sur le terrain.
 
-**Vous l'avez déjà installé ?** Les mises à jour n'arrivent pas seules. Recopiez le mode d'emploi en gardant votre fiche « MA COMMUNE ».
+**Vous l'avez déjà installé ?** Les mises à jour n'arrivent pas seules. Recopiez le mode d'emploi en gardant votre partie « COMPLÉMENTS À REMPLIR ».
 
 **Vous voyez une erreur ?** Signalez-la dans l'onglet [Issues](../../issues), sans aucune donnée personnelle.
 
@@ -240,4 +261,6 @@ Le contenu est sous [Licence Ouverte 2.0](LICENSE.md) (Etalab). Vous pouvez le c
 
 La licence ne couvre ni les marques, ni les captures d'écran de Mistral Vibe.
 
-**Pour un autre département**, changez dans le mode d'emploi la première phrase du rôle, la partie 8 (interlocuteurs), les mentions de Cap Loiret et la liste des arrondissements. Faites relire avant de diffuser sous votre nom.
+**Pour équiper un territoire**, [un outil prépare un fichier par commune](POUR_UN_TERRITOIRE.md), avec vos services et vos contacts. Faites relire avant de diffuser sous votre nom.
+
+Les données des fiches appartiennent à leurs producteurs : citez aussi [les sources](outils/SOURCES.md).

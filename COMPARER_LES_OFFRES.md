@@ -32,7 +32,7 @@ Exemple avec la même demande : « Prépare la convocation du conseil, commune d
 |---|---|
 | Peut rédiger tout de suite, même si vous avez collé des noms | Demande d'abord de confirmer l'absence de données personnelles |
 | Peut citer un délai de mémoire, juste ou faux | A pour consigne de consulter Légifrance et de donner le lien |
-| Peut oublier ce qui dépend de la taille de la commune | Connaît votre commune grâce à la fiche « MA COMMUNE » |
+| Peut oublier ce qui dépend de la taille de la commune | Connaît votre commune grâce à une fiche publique déjà remplie |
 | S'arrête souvent au document demandé | Ajoute les dates à respecter et les formalités après la séance |
 | Peut proposer des solutions de grande ville : étude, logiciel, prestataire | Doit choisir la solution la plus légère et chercher l'aide gratuite d'abord |
 
@@ -44,7 +44,7 @@ Une consigne n'est pas une garantie : l'assistant peut se tromper. C'est pour ce
 
 | Offre | Ce que c'est | Pour qui | Textes officiels | Prix trouvé |
 |---|---|---|---|---|
-| **Notre assistant** (ce dépôt) | Des instructions à installer dans Mistral Vibe | Communes du Loiret jusqu'à 10 000 habitants | Légifrance, Libre justice et l'urbanisme de l'IGN, à connecter soi-même | Instructions gratuites. Vibe : offre gratuite limitée, puis payante |
+| **Notre assistant** (ce dépôt) | Des instructions à installer dans Mistral Vibe | Toutes les communes et intercommunalités, d'abord les plus petites | Légifrance, Libre justice et l'urbanisme de l'IGN, à connecter soi-même | Instructions gratuites. Vibe : offre gratuite limitée, puis payante |
 | **Berger-Levrault** (WeMagnus, WeDelib) | Un logiciel de gestion de mairie avec de l'IA dedans | Moins de 5 000 habitants | Contrôle des actes appuyé sur Légifrance, selon l'éditeur | Non publié |
 | **CmonIA** (ARNia) | Un assistant public, proposé par des opérateurs numériques publics | Collectivités adhérentes | Pas encore : Légifrance est prévue. Pas d'accès à Internet | Compris dans l'adhésion en Bourgogne-Franche-Comté. Centre-Val de Loire : non trouvé |
 | **Delibia** | Un assistant et un moteur de recherche de décisions publiques | Toutes collectivités | Oui, dont Légifrance, selon l'éditeur | 1 licence offerte à la secrétaire. Sinon, sur devis |
@@ -79,12 +79,12 @@ Une consigne n'est pas une garantie : l'assistant peut se tromper. C'est pour ce
 - **Ce que nous avons en plus** : nos instructions s'utilisent sans changer de logiciel et couvrent aussi les affiches, le cimetière ou les réponses aux habitants.
 - **À demander** : le prix, l'engagement, le lieu d'hébergement, et si l'IA est vendue seule.
 
-### CmonIA (ARNia, avec le GIP RECIA dans notre région)
+### CmonIA (ARNia, avec le GIP RECIA en Centre-Val de Loire)
 
 - **En clair** : un assistant conversationnel créé par l'agence publique du numérique de Bourgogne-Franche-Comté. Il résume, rédige et cherche dans les documents que vous déposez. Il utilise des modèles de Mistral.
-- **Près de chez nous** : le GIP RECIA, dont le Département du Loiret est membre, a signé un partenariat pour proposer CmonIA aux collectivités du Centre-Val de Loire.
+- **En Centre-Val de Loire** : le GIP RECIA, dont le Département du Loiret est membre, a signé un partenariat pour proposer CmonIA aux collectivités du Centre-Val de Loire.
 - **Ce qu'elle a que nous n'avons pas** : un cadre public déjà organisé, rien à installer, un historique stocké en Côte-d'Or et des données qui ne servent pas à l'entraînement.
-- **Ce que nous avons en plus** : la connexion à Légifrance, à l'urbanisme de l'IGN et à data.gouv.fr dès aujourd'hui, les règles vérifiées du métier et les contacts du Loiret.
+- **Ce que nous avons en plus** : la connexion à Légifrance, à l'urbanisme de l'IGN et à data.gouv.fr dès aujourd'hui, les règles vérifiées du métier et la fiche déjà remplie de chaque commune.
 - **Attention, cela va changer** : CmonIA prévoit de se relier à Légifrance.
 - **À demander au GIP RECIA** : la date d'ouverture, le prix, si l'adhésion suffit, et si nos instructions peuvent y être intégrées.
 
@@ -92,7 +92,7 @@ Une consigne n'est pas une garantie : l'assistant peut se tromper. C'est pour ce
 
 - **En clair** : une plateforme privée pour les collectivités. Elle réunit un assistant et un moteur de recherche dans les décisions publiques d'autres collectivités.
 - **Ce qu'elle a que nous n'avons pas** : plus de 4 millions de décisions publiques et plus de 3 millions de textes de droit et décisions de justice, selon l'éditeur.
-- **Ce que nous avons en plus** : des instructions que vous pouvez lire et modifier, adaptées au Loiret, et pas de contrat.
+- **Ce que nous avons en plus** : des instructions que vous pouvez lire et modifier, la fiche déjà remplie de votre commune, et pas de contrat.
 - **La licence offerte** : une par secrétaire de mairie. Une page du site la réserve aux communes de moins de 3 500 habitants, une autre l'annonce pour toutes. La durée n'est pas indiquée. Le compte est personnel.
 - **L'offre payante** : 12 mois, essai de 14 jours, résiliation par lettre recommandée trois mois avant l'échéance.
 - **À demander** : la durée de la gratuité, les plafonds, ce qui se passe en cas de remplacement, et comment récupérer ses documents en partant.
@@ -101,14 +101,14 @@ Une consigne n'est pas une garantie : l'assistant peut se tromper. C'est pour ce
 
 - **En clair** : une convention a été signée le 24 novembre 2026 pour créer un assistant avec Mistral. Il commencera par le conseil municipal et l'urbanisme. L'outil n'est pas encore disponible.
 - **Ce qu'elle a que nous n'avons pas** : le soutien d'un programme national, des formations prévues et un hébergement en France annoncé.
-- **Ce que nous avons en plus** : notre assistant s'installe dès maintenant, et dans le Loiret.
+- **Ce que nous avons en plus** : notre assistant s'installe dès maintenant, dans toutes les communes.
 - **À suivre** : l'expérience doit être partagée ensuite avec d'autres collectivités. Aucune date n'est annoncée.
 
 ### Weka : Intégral IA, secrétaire général de mairie
 
 - **En clair** : un éditeur juridique ouvre sa documentation à un assistant qui répond en citant ses fiches.
 - **Ce qu'elle a que nous n'avons pas** : des contenus rédigés et mis à jour par des experts, une veille, et en option des questions par téléphone à des juristes.
-- **Ce que nous avons en plus** : la gratuité des instructions, l'accès direct aux textes sur Légifrance et l'adaptation au Loiret.
+- **Ce que nous avons en plus** : la gratuité des instructions, l'accès direct aux textes sur Légifrance et la fiche déjà remplie de votre commune.
 - **À demander** : le prix exact pour votre commune (HT ou TTC), la durée d'engagement et l'hébergement des données.
 
 ---
@@ -122,7 +122,7 @@ Elles sont réelles, et il vaut mieux les connaître avant de commencer.
 - **Les mises à jour ne sont pas automatiques.** Si les instructions changent ici, vous devez les recopier.
 - **Il n'y a pas d'assistance téléphonique dédiée.**
 - **Un réglage est à faire vous-même** : refuser que vos échanges servent à entraîner l'IA.
-- **La version 2 est récente.** Une première version a servi avec des secrétaires de mairie du Loiret. Celle-ci doit encore être éprouvée sur le terrain.
+- **La version 3 est récente.** Une première version a servi avec des secrétaires de mairie du Loiret. Celle-ci doit encore être éprouvée sur le terrain.
 - **Il peut se tromper**, comme toutes les offres de cette page.
 
 ### Peut-on utiliser nos instructions dans une autre offre ?

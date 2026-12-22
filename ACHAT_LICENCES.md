@@ -1,6 +1,6 @@
 # Acheter ses licences Mistral Vibe : seul, ou groupés à partir de 10
 
-Ce guide aide une mairie ou une intercommunalité du Loiret à choisir la bonne formule, puis à acheter. Pour l'installation, voir [`INSTALLATION_MISTRAL_VIBE.md`](./INSTALLATION_MISTRAL_VIBE.md).
+Ce guide aide une mairie ou une intercommunalité à choisir la bonne formule, puis à acheter. Pour l'installation, voir [`INSTALLATION_MISTRAL_VIBE.md`](./INSTALLATION_MISTRAL_VIBE.md).
 
 > **Avant d'acheter, comparez.** D'autres offres existent, dont CmonIA, que le GIP RECIA doit proposer aux collectivités du Centre-Val de Loire. Demandez-lui la date et le prix avant de vous engager pour un an : voir [`COMPARER_LES_OFFRES.md`](./COMPARER_LES_OFFRES.md).
 
@@ -172,8 +172,8 @@ Cordialement,
 
 ## 7. Contacts
 
-- **AML 45** : 02 38 54 45 46, am.loiret@aml45.asso.fr
-- **Préfecture du Loiret**, conseil juridique aux collectivités : pref-collectivites-locales@loiret.gouv.fr
+- **Association des maires de votre département**. Dans le Loiret, AML 45 : 02 38 54 45 46, am.loiret@aml45.asso.fr
+- **Votre préfecture**, conseil juridique aux collectivités. Dans le Loiret : pref-collectivites-locales@loiret.gouv.fr
 - **Banque des Territoires**, guichet Territoires d'IA : territoiresdia@caissedesdepots.fr
 - **Votre comptable public** ou conseiller aux décideurs locaux
 
