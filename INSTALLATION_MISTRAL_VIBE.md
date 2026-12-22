@@ -1,6 +1,6 @@
 # Installer l'assistant des secrétaires de mairie dans Mistral Vibe
 
-![Trois gestes pour commencer : choisissez, copiez, collez](images/campagne/7-trois-gestes.webp)
+![Trois gestes pour commencer : choisissez, copiez, collez](images/mairies/6-trois-gestes.webp)
 
 Ce guide s'adresse à une personne non informaticienne. À la fin, vous aurez :
 

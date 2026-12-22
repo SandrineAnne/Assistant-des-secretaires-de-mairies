@@ -1,12 +1,12 @@
 # Installer l'assistant, pas à pas : la matinée de Claire
 
-![Un panneau d'entrée de village : « Val-Exemple, jumelée avec un juriste, un urbaniste, un comptable, un communicant »](affiche.jpg)
+![De vraies mairies du Loiret sur une même ligne, et le titre « Installer l'assistant de mairie, pas à pas »](affiche.jpg)
 
 **La vidéo de 3 minutes sera ajoutée ici prochainement.** En attendant, voici le même parcours en images, puis en texte.
 
-Claire est secrétaire de mairie. Un matin, le maire lui demande jusqu'à quand elle peut envoyer la convocation du conseil. Elle installe l'assistant, puis lui pose la question. Chaque étape est une borne sur la route du village : il y en a cinq.
+Claire est secrétaire de mairie. Un matin, le maire lui demande jusqu'à quand elle peut envoyer la convocation du conseil. Elle installe l'assistant, puis lui pose la question.
 
-La commune et la secrétaire sont fictives. « Jumelée avec un juriste » est une image : l'assistant ne remplace pas un juriste. **Les écrans du compte, de confidentialité, du projet et des instructions sont de vraies captures de Vibe**, prises le 22 décembre 2026, avec un compte et un projet renommés. La page de l'assistant est aussi la vraie page, dans la version du même jour. Les autres sont redessinés et simplifiés.
+La commune et la secrétaire sont fictives. Les mairies, elles, sont vraies : elles se trouvent dans le Loiret et n'ont pas de lien avec l'assistant ([auteurs des photos](../images/mairies/CREDITS.md)). **Les écrans du compte, de confidentialité, du projet et des instructions sont de vraies captures de Vibe**, prises le 22 décembre 2026, avec un compte et un projet renommés. La page de l'assistant est aussi la vraie page, dans la version du même jour. Les autres sont redessinés et simplifiés.
 
 ## Le parcours en images
 
@@ -15,7 +15,7 @@ La commune et la secrétaire sont fictives. « Jumelée avec un juriste » est u
 | ![Page Confidentialité de Vibe, entraînement désactivé](images/1-confidentialite.jpg)<br>**1.** Refuser l'entraînement de l'IA | ![Commune choisie sur la page de l'assistant](images/2-nom-de-la-commune.jpg)<br>**2.** Choisir sa commune, puis copier |
 | ![Mode d'emploi collé dans les instructions du projet](images/3-coller.jpg)<br>**3.** Coller le mode d'emploi dans Vibe | ![Légifrance ajouté dans les connecteurs de Vibe, avec la mention « Connecté »](images/4-legifrance.jpg)<br>**4.** Relier Légifrance |
 | ![Fiche de la commune déjà remplie et question sur les demandes de permis](images/5-fiche.jpg)<br>**5.** Relire la fiche, une seule fois | ![Réponse de l'assistant sur la convocation, avec le lien vers l'article](images/6-reponse.jpg)<br>**6.** Poser la première question |
-| ![Sept bornes, du vendredi 8 au jeudi 14 janvier : trois jours entiers séparent le dimanche 10 du conseil](images/7-trois-jours.jpg)<br>**7.** Comprendre les « trois jours francs » | ![Trois panneaux : aucun nom, ouvrez le lien, on relit avant de signer](images/8-code-de-la-route.jpg)<br>**8.** Retenir les trois règles |
+| ![Une semaine de calendrier, du vendredi 8 au jeudi 14 janvier : trois jours entiers séparent le dimanche 10 du conseil](images/7-trois-jours.jpg)<br>**7.** Comprendre les « trois jours francs » | ![Aucun nom d'habitant ni d'agent. Ouvrez le lien, lisez l'article. Le maire relit avant de signer.](images/8-trois-regles.jpg)<br>**8.** Retenir les trois règles |
 
 Ce parcours montre l'ordre des gestes. Pour les adresses à copier et les pannes, gardez [le guide d'installation](../INSTALLATION_MISTRAL_VIBE.md) ouvert à côté.
 

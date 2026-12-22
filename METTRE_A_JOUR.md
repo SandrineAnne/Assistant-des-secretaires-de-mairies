@@ -1,7 +1,5 @@
 # Les fiches restent à jour
 
-![Chaque mois, le robot refait les fiches, les contrôle, puis les met en ligne. Deux fois par an, vous mettez à jour votre assistant.](images/campagne/10-le-robot-fait-le-tour.webp)
-
 Un robot refait toutes les fiches une fois par mois, à partir des données publiques. Il est gratuit et ne demande aucun mot de passe.
 
 **Dernière mise à jour :** voir [le bilan](donnees/BILAN.md).

@@ -1,8 +1,8 @@
 # L'assistant IA des secrétaires de mairie
 
-[![Un panneau d'entrée de village : « Votre commune, jumelée avec un juriste, un urbaniste, un comptable, un communicant ». L'expertise d'une grande ville, à l'entrée du village.](images/campagne/1-entree-du-village-anime.webp)](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
+[![De vraies mairies du Loiret, de Feins-en-Gâtinais, 29 habitants, à Gien, 13 459 habitants. L'assistant IA des secrétaires de mairie connaît déjà votre commune.](images/mairies/1-vraies-mairies-anime.webp)](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
 
-![La porte de la mairie : douze plaques, juridique, urbanisme, finances, état civil, élections, cantine… et une seule sonnette.](images/campagne/2-une-seule-sonnette.webp)
+![Cinq vraies mairies à la même échelle, celle de leur porte : Feins-en-Gâtinais, 29 habitants ; Champoulet, 45 ; Châlette-sur-Loing, 12 677 ; Châtenoy, 458 ; Gien, 13 459.](images/mairies/2-la-rue-des-mairies.webp)
 
 **Une métropole a des juristes, des urbanistes et un service communication. Dans un village, une seule personne fait tout.** Cet assistant l'aide à trouver la règle, à écrire le courrier ou l'arrêté, et à gagner du temps.
 
@@ -21,17 +21,19 @@
 
 Vous posez votre question comme à une collègue. Il répond d'abord, puis donne la règle et un lien pour vérifier.
 
-![Sans la fiche, une route qui tourne : « Combien d'habitants ? », « Vous êtes sûre ? », « Je cherche… ». Avec la fiche, tout droit : « Dimanche 10, dernier délai. Visez vendredi 8 ».](images/campagne/3-avec-et-sans-la-fiche.webp)
+**Vous écrivez :** « Conseil le jeudi 14. J'envoie quand la convocation ? »
+
+| Une IA ordinaire | L'assistant, avec la fiche de votre commune |
+|---|---|
+| Donne la règle générale, ou vous demande d'abord combien vous avez d'habitants | « Au plus tard le dimanche 10. En pratique, envoyez-la le vendredi 8. » Puis le lien vers l'article |
 
 Et il explique les mots compliqués :
 
-![Trois jours francs, comptez les bornes : vendredi 8, envoyez ; dimanche 10, dernier jour ; lundi 11, mardi 12 et mercredi 13, trois jours entiers ; jeudi 14, conseil.](images/campagne/4-trois-jours-francs.webp)
+![Trois jours entiers avant le conseil : vendredi 8, envoyez-la ; dimanche 10, dernier jour ; lundi 11, mardi 12 et mercredi 13, trois jours entiers ; jeudi 14, conseil.](images/mairies/5-trois-jours-francs.webp)
 
 Le texte officiel : [article L. 2121-11 du code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006389867).
 
 ### Il prépare aussi vos documents
-
-[![Une vitrine d'affichage municipal avec quatre documents écrits par l'assistant.](images/campagne/5-affichage-municipal.webp)](exemples/README.md)
 
 | Élections | Urbanisme | Vie locale | Cimetière |
 |:---:|:---:|:---:|:---:|
@@ -43,9 +45,9 @@ Cliquez sur une image pour télécharger le document et copier la demande qui pe
 
 ## Il connaît déjà votre commune
 
-![Une route bordée de panneaux de villages, à perte de vue : 34 869 communes, il connaît déjà la vôtre.](images/campagne/11-toutes-les-communes.webp)
+![La France dessinée par ses communes, un point pour chacune : 34 869 communes, il connaît déjà la vôtre.](images/mairies/4-toutes-les-communes.webp)
 
-![Le village vu par l'assistant : l'eau gérée par un syndicat, les comptes de 2025, le bon PLU, 300 habitants donc trois jours de délai, les bons services avec leur numéro, un risque d'inondation.](images/campagne/6-il-connait-le-village.webp)
+![Thorailles, 201 habitants, vue du ciel. Ce que l'assistant sait déjà : le plan d'urbanisme intercommunal, le délai de convocation, l'église, monument historique, le cimetière, l'eau.](images/mairies/3-il-connait-la-commune.webp)
 
 Sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tapez le nom de votre commune ou de votre intercommunalité, ou cliquez sur la carte. La fiche s'affiche et se place toute seule dans le texte à copier.
 
@@ -57,7 +59,7 @@ Aucun nom d'élu, d'agent ou d'habitant n'y figure.
 
 ## Trois gestes pour commencer
 
-![Trois gestes : choisissez votre commune sur la page, copiez, collez dans votre projet Mistral Vibe.](images/campagne/7-trois-gestes.webp)
+![1. Choisissez votre commune, sur la page. 2. Copiez le mode d'emploi. 3. Collez-le dans votre projet Mistral Vibe.](images/mairies/6-trois-gestes.webp)
 
 Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 
@@ -66,8 +68,6 @@ Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 ---
 
 ## L'installer en 5 étapes
-
-Chaque étape est une borne sur la route du village : il y en a cinq.
 
 | | Ce que vous faites | Ce que vous y gagnez |
 |:---:|---|---|
@@ -81,7 +81,7 @@ Chaque étape est une borne sur la route du village : il y en a cinq.
 
 **Où écrire le nom de la commune ?** Pas dans Vibe : sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tout en haut.
 
-[![Un panneau d'entrée de village : installer l'assistant de mairie, pas à pas](video/affiche.jpg)](video/README.md)
+[![De vraies mairies du Loiret : installer l'assistant de mairie, pas à pas](video/affiche.jpg)](video/README.md)
 
 **Vous préférez regarder ?** [Le parcours en images et en texte](video/README.md) suit la matinée de Claire, secrétaire de mairie.
 
@@ -127,9 +127,9 @@ Y a-t-il un monument historique à proximité ?
 
 ## Les trois règles à retenir
 
-![Le code de la route de l'assistant : aucun nom d'habitant ni d'agent ; ouvrez le lien et lisez la loi ; on relit avant que le maire signe.](images/campagne/8-code-de-la-route.webp)
+![Aucun nom d'habitant ni d'agent. Ouvrez le lien, lisez l'article. Le maire relit avant de signer.](images/mairies/7-trois-regles.webp)
 
-**[Imprimer l'affichette (PDF)](images/campagne/affiche-code-de-la-route.pdf)** et la garder près de l'écran.
+**[Imprimer l'affichette (PDF)](images/mairies/affiche-trois-regles.pdf)** et la garder près de l'écran.
 
 **Un exemple pour la première règle :**
 
@@ -143,7 +143,7 @@ Au début de chaque conversation, l'assistant vous demande de confirmer qu'il n'
 
 ## Vous accompagnez plusieurs communes ?
 
-![Une demande, 313 communes équipées : le nom de chaque commune du Loiret jusqu'à 10 000 habitants, sur son panneau.](images/campagne/9-trois-cent-treize-communes.webp)
+![Une demande, 313 communes équipées : la liste des communes du Loiret jusqu'à 10 000 habitants.](images/mairies/8-un-territoire.webp)
 
 **[Équiper toutes les communes d'un territoire](POUR_UN_TERRITOIRE.md)** : le guide pour les départements, les intercommunalités, les centres de gestion, les associations de maires et les OPSN.
 
@@ -240,7 +240,7 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 
 La version 3 est récente : elle doit encore être éprouvée sur le terrain.
 
-![Un rond-point : chaque mois, le robot télécharge les données de l'État, les contrôle et met en ligne les nouvelles fiches. Vous, deux fois par an, vous collez et recopiez.](images/campagne/10-le-robot-fait-le-tour.webp)
+Chaque mois, un robot télécharge les données de l'État, les contrôle et met les nouvelles fiches en ligne.
 
 **Vous l'avez déjà installé ?** La fiche collée dans Vibe ne change pas toute seule. [Mettez-la à jour en deux minutes](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour) : vos réponses sont gardées.
 
@@ -260,7 +260,7 @@ Le contenu est sous [Licence Ouverte 2.0](LICENSE.md) (Etalab). Vous pouvez le c
 
 > Source : Conseil départemental du Loiret, Assistant IA des secrétaires de mairie, version du 22 décembre 2026.
 
-Les visuels des dossiers [`images/campagne`](images/campagne) (la route et le village) et [`images/visuels`](images/visuels) (version sobre) sont réutilisables aux mêmes conditions, dans une présentation, un bulletin ou un courriel.
+**Les images de [`images/mairies/`](images/mairies/) ont leur propre licence**, CC BY-SA 4.0, parce qu'elles sont faites à partir de photos de Wikimedia Commons. Vous pouvez les réutiliser en citant [les photographes](images/mairies/CREDITS.md) et en gardant la même licence. C'est aussi le cas des images du parcours et de la vidéo. Les mairies montrées n'ont pas de lien avec l'assistant.
 
 La licence ne couvre ni les marques, ni les captures d'écran de Mistral Vibe.
 
