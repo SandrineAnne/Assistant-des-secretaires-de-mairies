@@ -38,4 +38,6 @@ En attendant, écrivez la correction dans la ligne « Corrections à la fiche »
 
 - Le mode d'emploi se modifie dans `Instructions_commune_V3.md`. Lancez ensuite `python3 outils/gabarits.py`, qui refait la version pour les intercommunalités.
 - Gardez les deux repères `[FICHE NON REMPLIE…]` et `[INTERLOCUTEURS NON REMPLIS…]`, et le titre `# COMPLÉMENTS À REMPLIR` : la page s'en sert.
+- Un outil de `outils/` a changé ? Lancez `bash outils/skill.sh` : la compétence doit contenir la même version.
+- `territoire.json` reste vide dans ce dépôt : c'est lui qui transforme la page nationale en page d'un territoire.
 - Ne modifiez pas `donnees/communes` à la main : [le robot](METTRE_A_JOUR.md) refait ces fichiers chaque mois. Seul `donnees/complements` s'écrit à la main.

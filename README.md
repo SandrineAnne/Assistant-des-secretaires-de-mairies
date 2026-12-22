@@ -147,7 +147,9 @@ Au début de chaque conversation, l'assistant vous demande de confirmer qu'il n'
 
 ![Une demande, 313 communes équipées : la liste des communes du Loiret jusqu'à 10 000 habitants.](images/mairies/8-un-territoire.webp)
 
-**[Équiper toutes les communes d'un territoire](POUR_UN_TERRITOIRE.md)** : le guide pour les départements, les intercommunalités, les centres de gestion, les associations de maires et les OPSN.
+**[Reprendre l'assistant pour votre territoire](POUR_UN_TERRITOIRE.md)** : essayer avec trois mairies, équiper vos communes, ou créer votre propre page, à votre nom. Pour les OPSN, les départements, les intercommunalités, les centres de gestion et les associations de maires.
+
+![Exemple d'une page au nom d'une structure du Finistère, avec la carte de ses 277 communes](images/etapes/page-territoire.jpg)
 
 ---
 
@@ -210,7 +212,7 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 | **Secrétaire de mairie** | [La page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), puis [le guide d'installation](INSTALLATION_MISTRAL_VIBE.md) si vous êtes bloquée |
 | **Maire ou adjoint** | [Comparer les offres](COMPARER_LES_OFFRES.md) avant de payer |
 | **Intercommunalité** | [La page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/) : votre fiche existe aussi. Puis [acheter à plusieurs, à partir de 10 licences](ACHAT_LICENCES.md) |
-| **Département, OPSN, association de maires, centre de gestion** | [Équiper toutes les communes d'un territoire](POUR_UN_TERRITOIRE.md) |
+| **OPSN, département, association de maires, centre de gestion** | [Reprendre l'assistant pour votre territoire](POUR_UN_TERRITOIRE.md), après [un essai avec trois mairies](ESSAYER.md) |
 | **Envie de participer** | [Contribuer](CONTRIBUER.md), sans savoir programmer |
 | **Informaticien** | Le mode d'emploi donné à l'IA, pour [une commune](Instructions_commune_V3.md) ou [une intercommunalité](Instructions_intercommunalite_V3.md), et [les données](outils/SOURCES.md) |
 
@@ -266,6 +268,6 @@ Le contenu est sous [Licence Ouverte 2.0](LICENSE.md) (Etalab). Vous pouvez le c
 
 La licence ne couvre ni les marques, ni les captures d'écran de Mistral Vibe.
 
-**Pour équiper un territoire**, [un outil prépare un fichier par commune](POUR_UN_TERRITOIRE.md), avec vos services et vos contacts. Faites relire avant de diffuser sous votre nom.
+**Pour tout un territoire**, [un outil prépare un fichier par commune, ou votre propre page](POUR_UN_TERRITOIRE.md), avec vos services et vos contacts. Faites relire avant de diffuser sous votre nom.
 
 Les données des fiches appartiennent à leurs producteurs : citez aussi [les sources](outils/SOURCES.md).
