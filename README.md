@@ -67,7 +67,7 @@ Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 
 ## L'installer en 5 étapes
 
-À chaque étape terminée, une fenêtre de la mairie s'allume.
+Chaque étape est une borne sur la route du village : il y en a cinq.
 
 | | Ce que vous faites | Ce que vous y gagnez |
 |:---:|---|---|
@@ -81,7 +81,7 @@ Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 
 **Où écrire le nom de la commune ?** Pas dans Vibe : sur la [page simple](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/), tout en haut.
 
-[![Une mairie de village : installer l'assistant de mairie, pas à pas](video/affiche.jpg)](video/README.md)
+[![Un panneau d'entrée de village : installer l'assistant de mairie, pas à pas](video/affiche.jpg)](video/README.md)
 
 **Vous préférez regarder ?** [Le parcours en images et en texte](video/README.md) suit la matinée de Claire, secrétaire de mairie.
 
