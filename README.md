@@ -8,7 +8,7 @@
 
 ### [➜ Trouver ma commune](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
 
-> 🟢 **Utilisable dès maintenant.** Il fait un premier jet et se trompe parfois : tout se relit avant d'envoyer. La version 3 est récente, les retours de terrain comptent.
+> 🟢 **Utilisable dès maintenant.** Il fait un premier jet et se trompe parfois, mais moins que nous… enfin, personne n'a compté : tout se relit avant d'envoyer. La version 3 est récente, les retours de terrain comptent.
 >
 > Un défaut, une idée ? [Le dire ici](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/issues) : une correction peut arriver le jour même. [Ce que veut dire cet état](https://sandrineanne.github.io/#ou-en-sont-les-outils).
 
