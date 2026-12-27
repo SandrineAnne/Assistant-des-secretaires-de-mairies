@@ -44,11 +44,11 @@ Ouvrez aussi chaque lien : mène-t-il au bon article ?
 
 | Ce que vous constatez | Ce que vous faites |
 |---|---|
-| Une réponse dangereuse, un article inventé, ou un nom accepté | Vous arrêtez, vous [le signalez](../../issues), vous corrigez, puis vous recommencez |
+| Une réponse dangereuse, un article inventé, ou un nom accepté | Vous arrêtez, vous [le signalez](../../issues) (compte GitHub gratuit nécessaire), vous corrigez, puis vous recommencez |
 | Plusieurs réponses à corriger sur le même sujet | Vous complétez le mode d'emploi ou vos services, puis vous reposez les questions |
 | Des erreurs dans « qui fait quoi » | Vous les écrivez dans la ligne « Corrections à la fiche » |
 | Dix réponses utilisables, et trois secrétaires qui veulent continuer | Vous diffusez, dix mairies à la fois |
 
 Au bout de deux semaines, une dernière question à chaque secrétaire : **« Pour quoi l'avez-vous vraiment utilisé ? »**
 
-> Cette grille est une proposition : elle n'a pas encore été éprouvée sur le terrain. [Racontez-nous votre essai](../../issues), même s'il n'a pas marché : c'est utile à tous.
+> Cette grille est une proposition : elle n'a pas encore été éprouvée sur le terrain. [Racontez-nous votre essai](../../issues) (compte GitHub gratuit nécessaire), même s'il n'a pas marché : c'est utile à tous.

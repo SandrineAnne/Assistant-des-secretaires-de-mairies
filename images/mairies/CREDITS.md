@@ -25,4 +25,4 @@ Les photos viennent de Wikimedia Commons. Elles ont été redressées, détouré
 
 **Lettres** : Bodoni Moda et Hanken Grotesk, licence SIL Open Font.
 
-Vous êtes maire ou photographe et une image vous gêne ? [Dites-le-nous](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/issues) : elle sera retirée.
+Vous êtes maire ou photographe et une image vous gêne ? [Dites-le-nous](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/issues) (compte GitHub gratuit nécessaire) : elle sera retirée.

@@ -4,6 +4,8 @@ Cet assistant appartient à toutes celles et ceux qui s'en servent. Vous n'avez 
 
 ## Ce qui aide le plus
 
+Pour les trois premières lignes, il faut un compte GitHub, gratuit.
+
 | Vous pouvez… | Comment |
 |---|---|
 | **Signaler une erreur** dans une fiche ou une réponse | [Ouvrir un signalement](../../issues/new/choose) |
