@@ -8,6 +8,8 @@
 
 ### [➜ Trouver ma commune](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
 
+[![Guest star : Mistral Vibe, l'IA française. La vedette, c'est la française. Le mode d'emploi peut servir avec d'autres IA. Nous, on a choisi Mistral Vibe.](images/guest-star.webp)](INSTALLATION_MISTRAL_VIBE.md)
+
 > 🟢 **Utilisable dès maintenant.** Il fait un premier jet et se trompe parfois, mais moins que nous… enfin, personne n'a compté : tout se relit avant d'envoyer. La version 3 est récente, les retours de terrain comptent.
 >
 > Un défaut, une idée ? [Le dire ici](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/issues) : une correction peut arriver le jour même. [Ce que veut dire cet état](https://sandrineanne.github.io/#ou-en-sont-les-outils).
@@ -69,6 +71,8 @@ Aucun nom d'élu, d'agent ou d'habitant n'y figure.
 
 ![1. Choisissez votre commune, sur la page. 2. Copiez le mode d'emploi. 3. Collez-le dans votre projet Mistral Vibe.](images/mairies/6-trois-gestes.webp)
 
+<img src="images/drapeau-francais.svg" height="14" alt="Drapeau français"> **Guest star : Mistral Vibe, l'IA française.** C'est là que vous collez le mode d'emploi.
+
 Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 
 **Pourquoi ça marche ?** Une IA seule écrit bien, mais elle ne connaît ni votre métier ni votre commune. Vous lui donnez deux choses : un mode d'emploi, celui de ce dépôt, et une bibliothèque, avec Légifrance, l'IGN et data.gouv.fr.
@@ -79,7 +83,7 @@ Pour les questions de droit, reliez ensuite Légifrance. Une seule fois.
 
 | | Ce que vous faites | Ce que vous y gagnez |
 |:---:|---|---|
-| [![Étape 1](images/parcours/etape-1.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-1-ouvrir-votre-compte-mistral-vibe) | **[1. Ouvrir un compte gratuit](INSTALLATION_MISTRAL_VIBE.md#étape-1-ouvrir-votre-compte-mistral-vibe)**<br>Puis désactiver deux réglages, pour protéger vos échanges | Vous avez l'outil |
+| [![Étape 1](images/parcours/etape-1.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-1-ouvrir-votre-compte-mistral-vibe) | **[1. Ouvrir un compte gratuit](INSTALLATION_MISTRAL_VIBE.md#étape-1-ouvrir-votre-compte-mistral-vibe)**<br>Chez Mistral Vibe, l'IA française <img src="images/drapeau-francais.svg" height="14" alt="Drapeau français">. Puis désactiver deux réglages, pour protéger vos échanges | Vous avez l'outil |
 | [![Étape 2](images/parcours/etape-2.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-2-installer-les-instructions) | **[2. Donner le mode d'emploi](INSTALLATION_MISTRAL_VIBE.md#étape-2-installer-les-instructions)**<br>Choisir votre commune, copier, coller | **Il vous aide déjà** pour les courriers, les affiches et les articles |
 | [![Étape 3](images/parcours/etape-3.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-3-connecter-légifrance) | **[3. Relier les textes de loi](INSTALLATION_MISTRAL_VIBE.md#étape-3-connecter-légifrance)**<br>L'étape la plus technique, à faire une seule fois | Vous pouvez poser des questions de droit |
 | [![Étape 4](images/parcours/etape-4.jpg)](INSTALLATION_MISTRAL_VIBE.md#étape-4-ajouter-la-carte-les-chiffres-et-les-décisions-de-justice) | **[4. Ajouter la carte et les chiffres](INSTALLATION_MISTRAL_VIBE.md#étape-4-ajouter-la-carte-les-chiffres-et-les-décisions-de-justice)**<br>Même geste, sans compte ni mot de passe | Il lit le cadastre, l'urbanisme et des chiffres publics |
@@ -165,6 +169,12 @@ Au début de chaque conversation, l'assistant vous demande de confirmer qu'il n'
 <summary><b>Est-ce gratuit ?</b></summary>
 
 Le mode d'emploi, oui, entièrement. Mistral Vibe a une offre gratuite, limitée en nombre de messages, qui suffit pour essayer. Si vous l'utilisez tous les jours, il faudra sans doute un abonnement, seul ou à plusieurs communes. [Le guide d'achat](ACHAT_LICENCES.md) explique comment.
+</details>
+
+<details>
+<summary><b>Pourquoi Mistral Vibe ? Et avec une autre IA ?</b></summary>
+
+<img src="images/drapeau-francais.svg" height="14" alt="Drapeau français"> Parce que c'est l'IA française. Avec une autre, c'est possible aussi : le mode d'emploi est un simple texte. Il est long, et certaines IA le coupent. Le guide, la vidéo et les captures d'écran, eux, sont faits pour Mistral Vibe.
 </details>
 
 <details>

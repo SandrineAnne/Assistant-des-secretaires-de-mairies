@@ -3,8 +3,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://data.geopf.fr https://sandrineanne.github.io; media-src 'self' https://sandrineanne.github.io; connect-src 'self' https://geo.api.gouv.fr https://sandrineanne.github.io; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Préparez l’assistant de votre mairie</title>
-<meta name="description" content="Tapez le nom de votre commune : le mode d'emploi de son assistant IA est déjà écrit. Gratuit, pour toutes les mairies de France.">
-<meta property="og:title" content="L'assistant IA qui connaît déjà votre commune"><meta property="og:description" content="Mode d'emploi gratuit pour les secrétaires de mairie et les maires."><meta property="og:image" content="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/images/mairies/partage-reseaux.png"><meta property="og:type" content="website">
+<meta name="description" content="Tapez le nom de votre commune : le mode d'emploi de son assistant IA est déjà écrit. Gratuit, pour toutes les mairies de France. Guest star : Mistral Vibe, l'IA française.">
+<meta property="og:title" content="L'assistant IA qui connaît déjà votre commune"><meta property="og:description" content="Mode d'emploi gratuit pour les secrétaires de mairie et les maires. Guest star : Mistral Vibe, l'IA française."><meta property="og:image" content="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/images/mairies/partage-reseaux.png"><meta property="og:type" content="website">
 <link rel="preload" as="font" type="font/woff2" href="polices/bodoni-moda-800.woff2" crossorigin><link rel="stylesheet" href="style.css">
 <style>
 /* accueil */
@@ -19,6 +19,11 @@
 .sous{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;margin-top:12px}.sous p{margin:0}
 #reprendre{margin-top:22px}
 .rue{position:relative;height:clamp(150px,27vh,290px);margin-top:10px;border-bottom:clamp(38px,8vh,80px) solid var(--ocre2)}.rue img{position:absolute;bottom:0;height:auto;max-width:none}
+/* L’affiche : à droite du titre quand il y a la place, en bandeau au-dessus sinon */
+.accueil .star{margin-bottom:18px}@media(max-width:999px){.accueil .in{padding-top:22px}}
+@media(min-width:1000px){.accueil:not(:has(.semis)) .in{position:relative}.accueil:not(:has(.semis)) :is(.cherche,.sous){max-width:min(820px,100% - 290px)}
+.accueil:not(:has(.semis)) .star{position:absolute;right:clamp(16px,4vw,48px);top:clamp(28px,7vh,80px);width:clamp(218px,18vw,250px);margin:0;padding:0;display:block;text-align:center;transform:rotate(2.5deg);transition:transform .2s;box-shadow:0 18px 30px -16px #0f1419b3}.accueil:not(:has(.semis)) .star:hover{transform:rotate(0)}
+.accueil:not(:has(.semis)) .star>.fr{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:0;box-shadow:none;border-bottom:3px solid var(--encre)}.accueil:not(:has(.semis)) .star>span:last-child{display:block;padding:16px 10px 20px}.accueil:not(:has(.semis)) .star .role{font-size:19px}.accueil:not(:has(.semis)) .star .role::after{content:" ★"/""}.accueil:not(:has(.semis)) .star b{display:block;font-size:clamp(31px,2.7vw,36px);line-height:1.12;margin:4px 0 6px}.accueil:not(:has(.semis)) .star .ou{font-size:19px}}
 /* outil */
 .outil{display:grid;grid-template-columns:minmax(300px,27vw) minmax(0,1fr);align-items:start}
 .terr{position:sticky;top:0;height:100vh;background:var(--ardoise);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
@@ -58,6 +63,7 @@ textarea{width:100%;font:16px/1.4 "Hanken Grotesk",Arial,sans-serif;padding:14px
 
 <main>
 <section id="v-accueil" class="accueil"><div class="in">
+<a class="star" href="decouvrir.html#comprendre"><span class="fr" aria-hidden="true"></span><span><span class="role">Guest star</span><b>Mistral Vibe</b><span class="ou">l’IA française</span></span></a>
 <h1 tabindex="-1">Préparez l’assistant de votre mairie</h1>
 <p>Tapez le nom de votre commune. Son mode d’emploi est déjà écrit.</p>
 <div class="cherche"><label for="q">Votre commune ou votre intercommunalité</label><input id="q" type="text" placeholder="Nom ou code postal" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="choix" aria-autocomplete="list"><svg class="loupe" viewBox="0 0 30 30" fill="none" stroke="#0f1419" stroke-width="3" aria-hidden="true"><circle cx="12.5" cy="12.5" r="9.5"/><path d="M20 20l8 8"/></svg><ul id="choix" role="listbox" aria-label="Résultats" hidden></ul></div>
@@ -75,7 +81,7 @@ textarea{width:100%;font:16px/1.4 "Hanken Grotesk",Arial,sans-serif;padding:14px
 <dl class="cles" id="cles"></dl><h2 id="tq">Qui fait quoi</h2><table class="qui" id="qui"></table>
 <details id="tout"><summary></summary><div id="texte"></div></details></div>
 <div id="e-questions" hidden><h1 tabindex="-1">Six réponses que l’État n’a pas</h1><p class="chapo">C’est facultatif. Si vous ne savez pas, passez : l’assistant vous le redemandera.</p><div class="qs" id="qs"></div></div>
-<div id="e-installer" hidden><h1 tabindex="-1">Installez-le dans Mistral Vibe</h1><p class="chapo" id="chapoI">Une seule action à la fois. Vous pouvez vous arrêter et revenir : votre progression est gardée sur cet ordinateur. <button class="lien voirfilm" type="button" hidden>Voir la vidéo (3 min)</button></p>
+<div id="e-installer" hidden><h1 tabindex="-1">Installez-le dans Mistral&nbsp;Vibe&nbsp;<span class="fr" role="img" aria-label="Drapeau français"></span></h1><p class="chapo" id="chapoI">Une seule action à la fois. Vous pouvez vous arrêter et revenir : votre progression est gardée sur cet ordinateur. <button class="lien voirfilm" type="button" hidden>Voir la vidéo (3 min)</button></p>
 <div class="inst"><ol class="listeS" id="listeS"></ol><div class="pas" id="pas" aria-live="polite"></div></div></div>
 </div>
 <div class="pied"><span class="g"><button class="lien" id="retour" type="button">Retour</button><a href="#aide">Besoin d’aide ?</a></span><button class="fort" id="suite" type="button">Continuer</button></div></div></section>
@@ -157,9 +163,9 @@ $('#copie0').onclick=async e=>{const b=e.currentTarget;try{const t=await texte()
 $('#lien').onclick=async e=>flash(e.currentTarget,await colle(location.origin+location.pathname+'#'+sel.c)?'Lien copié':SITE.slice(8,30));
 
 /* ---- installation, une action à la fois ---- */
-const img=(f,a,w,h)=>`<img class="capt" loading="lazy" src="images/etapes/${f}.png" alt="${a}" width="${w}" height="${h}">`,V='<a class="btn" href="https://chat.mistral.ai" target="_blank" rel="noopener">Ouvrir Mistral Vibe</a>';
+const img=(f,a,w,h)=>`<img class="capt" loading="lazy" src="images/etapes/${f}.png" alt="${a}" width="${w}" height="${h}">`,V='<a class="btn" href="https://chat.mistral.ai" target="_blank" rel="noopener"><span class="fr" aria-hidden="true"></span>Ouvrir Mistral Vibe</a>';
 const S=[
-['Ouvrir un compte','J’ai un compte',()=>H(`<p>Mistral Vibe est une IA française. L’offre gratuite suffit pour commencer.</p><ol><li><span>Ouvrez le site <b>chat.mistral.ai</b>. Il s’ouvre dans un autre onglet, gardez celui-ci.</span></li><li><span>Cliquez sur <b>Sign up</b> (s’inscrire).</span></li><li><span>Utilisez l’adresse électronique de la mairie.</span></li></ol><p>${V}</p>`)],
+['Ouvrir un compte','J’ai un compte',()=>H(`<p><span class="fr" aria-hidden="true"></span> <b>Mistral Vibe est notre guest star : c’est l’IA française.</b> L’offre gratuite suffit pour commencer.</p><ol><li><span>Ouvrez le site <b>chat.mistral.ai</b>. Il s’ouvre dans un autre onglet, gardez celui-ci.</span></li><li><span>Cliquez sur <b>Sign up</b> (s’inscrire).</span></li><li><span>Utilisez l’adresse électronique de la mairie.</span></li></ol><p>${V}</p>`)],
 ['Protéger vos échanges','Les deux sont désactivés',()=>H(`<p>Sans ce réglage, ce que vous écrivez peut servir à améliorer l’IA de Mistral.</p><ol><li><span>Dans Vibe, cliquez sur votre nom, en bas à gauche, puis sur <b>Paramètres</b> et <b>Confidentialité</b>.</span></li><li><span>Désactivez <b>Autoriser l’utilisation de vos interactions avec Vibe pour entraîner les modèles d’IA de Mistral</b>.</span></li><li><span>Plus bas, désactivez aussi les <b>Apprentissages</b>.</span></li></ol>${img('1-confidentialite','La page Confidentialité de Vibe, avec les deux interrupteurs désactivés',1492,658)}`)],
 ['Créer un projet','Le projet est créé',()=>H(`<ol><li><span>Dans Vibe, à côté de <b>Projets</b>, cliquez sur <b>Nouveau Projet</b>.</span></li><li><span>Nommez-le <b>Assistant mairie</b>.</span></li><li><span>Cliquez sur <b>Créer</b>.</span></li></ol>${img('2-nouveau-projet','La fenêtre Créer un nouveau projet, avec le nom Assistant mairie',1026,758)}`)],
 ['Coller le mode d’emploi','C’est collé et enregistré',()=>{const z=E('textarea',{readOnly:true,hidden:true,rows:7});z.setAttribute('aria-label','Mode d’emploi à copier');const g=E('div',{className:'gros'}),m=E('p',{textContent:`Le mode d’emploi de ${sel.n} est prêt. Sa fiche est dedans.`}),b=E('button',{className:'fort',type:'button',textContent:'Copier le mode d’emploi'}),f=E('button',{className:'lien',type:'button',textContent:'Ou le garder dans un fichier'});m.setAttribute('role','status');

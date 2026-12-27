@@ -1,5 +1,7 @@
 # Installer l'assistant des secrétaires de mairie dans Mistral Vibe
 
+<img src="images/drapeau-francais.svg" height="14" alt="Drapeau français"> **Guest star : Mistral Vibe, l'IA française.**
+
 ![Trois gestes pour commencer : choisissez, copiez, collez](images/mairies/6-trois-gestes.webp)
 
 Ce guide s'adresse à une personne non informaticienne. À la fin, vous aurez :

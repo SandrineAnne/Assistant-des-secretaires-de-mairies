@@ -16,7 +16,7 @@ Toutes ces offres assemblent les mêmes trois briques. Pour les comparer, demand
 
 | Brique | À quoi elle sert | Dans notre assistant |
 |---|---|---|
-| **Le moteur** | Il comprend votre question et rédige | Mistral Vibe, fourni par Mistral |
+| **Le moteur** | Il comprend votre question et rédige | <img src="images/drapeau-francais.svg" height="14" alt="Drapeau français"> **Mistral Vibe**, l'IA française, notre guest star |
 | **Le mode d'emploi** | Il dit au moteur comment travailler : ton métier, tes règles, tes limites | **Les instructions de ce dépôt** |
 | **La bibliothèque** | Elle donne les textes, les cartes et les chiffres | Légifrance, IGN, data.gouv.fr et Libre justice, à connecter |
 

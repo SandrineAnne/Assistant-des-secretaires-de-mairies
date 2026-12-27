@@ -1,5 +1,7 @@
 # Acheter ses licences Mistral Vibe : seul, ou groupés à partir de 10
 
+<img src="images/drapeau-francais.svg" height="14" alt="Drapeau français"> **Guest star : Mistral Vibe, l'IA française.**
+
 Ce guide aide une mairie ou une intercommunalité à choisir la bonne formule, puis à acheter. Pour l'installation, voir [`INSTALLATION_MISTRAL_VIBE.md`](./INSTALLATION_MISTRAL_VIBE.md).
 
 > **Avant d'acheter, comparez.** D'autres offres existent, dont CmonIA, que le GIP RECIA doit proposer aux collectivités du Centre-Val de Loire. Demandez-lui la date et le prix avant de vous engager pour un an : voir [`COMPARER_LES_OFFRES.md`](./COMPARER_LES_OFFRES.md).
