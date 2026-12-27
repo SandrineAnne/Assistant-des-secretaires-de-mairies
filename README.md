@@ -12,7 +12,7 @@
 
 > 🟢 **Utilisable dès maintenant.** Il fait un premier jet et se trompe parfois, mais moins que nous… enfin, personne n'a compté : tout se relit avant d'envoyer. La version 3 est récente, les retours de terrain comptent.
 >
-> Un défaut, une idée ? [Le dire ici](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/issues) (compte GitHub gratuit nécessaire) : une correction peut arriver le jour même. [Ce que veut dire cet état](https://sandrineanne.github.io/#ou-en-sont-les-outils).
+> Un défaut, une idée ? [Écrire une carte postale](https://sandrineanne.github.io/ecrire/?outil=assistant-mairie), sans compte, ou [ouvrir un ticket](https://github.com/SandrineAnne/Assistant-des-secretaires-de-mairies/issues) (compte GitHub gratuit nécessaire) : une correction peut arriver le jour même. [Ce que veut dire cet état](https://sandrineanne.github.io/#ou-en-sont-les-outils).
 >
 > **DSI, OPSN, intercommunalité ?** [L'installer chez soi, ou le refaire à son nom](https://sandrineanne.github.io/reprendre/#assistant-mairie).
 
