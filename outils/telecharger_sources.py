@@ -2,7 +2,7 @@
 """Télécharge toutes les sources publiques des fiches. Usage : python3 telecharger_sources.py DOSSIER
 Il faut le module duckdb et environ 1 Go libre. Un fichier déjà présent n'est pas retéléchargé.
 Les années (comptes, impôts, dotations) sont choisies automatiquement : la plus récente qui soit complète."""
-import json, os, subprocess, sys, tarfile, time, urllib.parse, urllib.request, io
+import gzip, json, os, subprocess, sys, tarfile, time, urllib.parse, urllib.request, io
 import duckdb
 D = os.path.abspath(sys.argv[1]); os.makedirs(D + '/geo', exist_ok=True)
 OFGL = 'https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/'; ANN = 'https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/'
@@ -11,7 +11,9 @@ WFS = 'https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeatur
 UA = {'User-Agent': 'assistant-des-secretaires-de-mairie (github.com/SandrineAnne/Assistant-des-secretaires-de-mairies)'}
 q = duckdb.connect(); E = []; Q = lambda s: "'" + s.replace("'", "''") + "'"
 def ouvre(u, delai=900):
-    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=delai)
+    r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=delai)
+    # certains portails compressent leur réponse sans qu'on le demande
+    return gzip.GzipFile(fileobj=r) if (r.headers.get('Content-Encoding') or '').lower() == 'gzip' and not u.endswith(('.gz', '.tgz')) else r
 def essais(f, n=4):
     for i in range(n):
         try: return f()
