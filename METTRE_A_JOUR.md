@@ -12,7 +12,7 @@ Le robot met à jour la page, pas la fiche déjà collée dans votre assistant. 
 2. Collez-y vos instructions actuelles.
 3. Recopiez la version à jour dans Vibe.
 
-Vos réponses aux questions de l'assistant sont gardées. Au bout de six mois, l'assistant doit vous le rappeler.
+Vos réponses aux questions de l'assistant sont gardées. Après une correction importante d'une règle de droit, un bandeau le signale en haut de la page : n'attendez pas. Au bout de six mois, l'assistant doit vous le rappeler.
 
 ## Ce que fait le robot
 
@@ -27,6 +27,8 @@ Vos réponses aux questions de l'assistant sont gardées. Au bout de six mois, l
 **Il refuse la mise à jour**, par exemple, si une source ne répond pas, si un département manque, si une information disparaît de plus de 3 % des fiches, si les populations ou les dettes varient anormalement, ou si un numéro personnel semble présent.
 
 **Il ne relit pas le droit.** Les règles, les délais et les articles du mode d'emploi doivent être vérifiés par une personne. Les dates de relecture sont dans [l'accueil](README.md#est-ce-à-jour-).
+
+**Vous corrigez une règle ?** Changez aussi, dans `index.html`, le bandeau `id="neuf"` (texte et date de fin) et l'encadré « Corrigé le… » : c'est ce qui prévient les mairies déjà équipées.
 
 ## Que faire si le robot prévient ?
 

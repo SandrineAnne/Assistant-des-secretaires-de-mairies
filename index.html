@@ -62,6 +62,8 @@ textarea{width:100%;font:16px/1.4 "Hanken Grotesk",Arial,sans-serif;padding:14px
 <nav aria-label="Pages"><a href="#mettre-a-jour">Déjà installé&nbsp;?</a><a href="decouvrir.html">Exemples et questions</a><a href="#aide">Aide</a></nav></header>
 
 <main>
+<!-- Bandeau pour les mairies déjà équipées. À chaque correction importante : changer le texte et la date de fin (data-fin). -->
+<div class="neuf" id="neuf" role="note" data-fin="2027-06-30"><p><b>Déjà installé avant le 31 décembre 2026&nbsp;?</b> Deux délais ont été corrigés, pour le conseil et pour le budget.</p><a class="btn" href="#mettre-a-jour">Mettre à jour en deux minutes</a></div>
 <section id="v-accueil" class="accueil"><div class="in">
 <a class="star" href="decouvrir.html#comprendre"><span class="fr" aria-hidden="true"></span><span><span class="role">Guest star</span><b>Mistral Vibe</b><span class="ou">l’IA française</span></span></a>
 <h1 tabindex="-1">Préparez l’assistant de votre mairie</h1>
@@ -87,7 +89,8 @@ textarea{width:100%;font:16px/1.4 "Hanken Grotesk",Arial,sans-serif;padding:14px
 <div class="pied"><span class="g"><button class="lien" id="retour" type="button">Retour</button><a href="#aide">Besoin d’aide ?</a></span><button class="fort" id="suite" type="button">Continuer</button></div></div></section>
 
 <section id="v-maj" class="maj" hidden><h1 tabindex="-1">Mettez votre assistant à jour en deux minutes</h1>
-<p class="chapo">Les fiches sont refaites chaque mois, mais celle que vous avez collée dans Vibe ne change pas toute seule. Deux fois par an suffisent.</p>
+<p class="chapo">Les fiches sont refaites chaque mois, mais celle que vous avez collée dans Vibe ne change pas toute seule. Deux fois par an suffisent, sauf correction importante.</p>
+<div class="change"><h2>Corrigé le 31 décembre 2026</h2><ul><li><b>Installation classée</b> (certains élevages, carrière, méthaniseur…) : même une petite commune convoque son conseil 5 jours francs avant, avec une note de synthèse.</li><li><b>Budget</b> : le projet est envoyé aux élus 12 jours au moins avant la séance.</li></ul></div>
 <ol><li>Dans votre projet Vibe, cliquez sur <b>⋮</b>, puis <b>Paramètres du projet</b>.</li><li>Cliquez dans <b>Instructions supplémentaires</b>, sélectionnez tout (<b>Ctrl + A</b>) et copiez (<b>Ctrl + C</b>).</li><li>Collez ci-dessous (<b>Ctrl + V</b>).</li></ol>
 <label for="ancien">Vos instructions actuelles</label><textarea id="ancien" spellcheck="false"></textarea>
 <p style="margin:16px 0"><button class="fort" id="maj" type="button">Préparer la version à jour</button></p>
@@ -182,7 +185,7 @@ const NB=6;
 
 /* ---- affichage ---- */
 const VUES=()=>sel?.g==='communes'?[['fiche','Relire'],['questions','Compléter'],['installer','Installer']]:[['fiche','Relire'],['installer','Installer']];
-const seule=v=>{$('.barre').hidden=v==='outil';['accueil','outil','maj'].forEach(x=>$('#v-'+x).hidden=x!==v)};
+const seule=v=>{$('.barre').hidden=v==='outil';const nf=$('#neuf');nf.hidden=v!=='accueil'||Date.now()>Date.parse(nf.dataset.fin);['accueil','outil','maj'].forEach(x=>$('#v-'+x).hidden=x!==v)};
 const focus=e=>{scrollTo({top:0,behavior:'instant'});e?.focus({preventScroll:true})};
 const fiche=()=>{const s=sel,com=s.g==='communes',L=s.f.split('\n'),v=d=>(L.find(l=>l.startsWith('- '+d+' :'))||'').slice(2).replace(/^[^:]*: /,''),maj=t=>t&&t[0].toUpperCase()+t.slice(1);
  $('#tf').textContent=`Ce que l’assistant sait de ${com?s.n:'votre intercommunalité'}`;
@@ -218,6 +221,7 @@ document.querySelectorAll('a[href="#aide"]').forEach(a=>a.onclick=e=>{e.preventD
 
 /* ---- mise à jour ---- */
 const rateMaj=()=>{$('#majetat').textContent="La mise à jour n’a pas pu être préparée. Vérifiez la connexion, puis rechargez la page."};
+const regles=t=>(t.match(/Repères qui ont changé \(vérifiés le (\d\d\/\d\d\/\d{4})/)||[])[1];
 $('#maj').onclick=async()=>{const e=$('#majetat'),v=$('#ancien').value,z=$('#majsecours');z.hidden=true;await idx;
  if(!/COMPL[ÉE]MENTS|MA COMMUNE|MON INTERCOMMUNALIT/.test(v)){e.textContent="Ce texte ne ressemble pas au mode d’emploi. Vérifiez que vous avez tout sélectionné dans Instructions supplémentaires.";return}
  if(!I)return rateMaj();
@@ -228,6 +232,6 @@ $('#maj').onclick=async()=>{const e=$('#majetat'),v=$('#ancien').value,z=$('#maj
  try{t=await gab(sel.g)}catch{return rateMaj()}
  t=t.replace(/\[FICHE NON REMPLIE[^\]]*\]/,entete).replace(/\[INTERLOCUTEURS NON REMPLIS[^\]]*\]/,()=>sel.i);const n=coupe(t);if(m&&n)t=t.replace(n[2],()=>m[2].trim()+'\n');
  const ok=await colle(t);z.hidden=ok;z.value=t;if(!ok)z.select();
- e.replaceChildren(E('b',{textContent:ok?`C’est prêt et copié pour ${sel.n}. `:`C’est prêt pour ${sel.n} : copiez le texte ci-dessous. `}),`${av?`Ancienne fiche : ${av}. `:''}Nouvelle fiche : ${sel.j}. ${m?'Vos réponses sont gardées.':"Vos réponses n’ont pas été trouvées : l’assistant vous reposera ses questions."} Dans Vibe, sélectionnez tout, collez à la place, puis cliquez sur Enregistrer.`)};
+ e.replaceChildren(E('b',{textContent:ok?`C’est prêt et copié pour ${sel.n}. `:`C’est prêt pour ${sel.n} : copiez le texte ci-dessous. `}),`${av?`Ancienne fiche : ${av}. `:''}Nouvelle fiche : ${sel.j}. ${regles(t)?`Règles de droit vérifiées le ${regles(t)}${regles(v)&&regles(v)!==regles(t)?`, au lieu du ${regles(v)}`:''}. `:''}${m?'Vos réponses sont gardées.':"Vos réponses n’ont pas été trouvées : l’assistant vous reposera ses questions."} Dans Vibe, sélectionnez tout, collez à la place, puis cliquez sur Enregistrer.`)};
 }</script>
 </body></html>

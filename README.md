@@ -8,6 +8,9 @@
 
 ### [➜ Trouver ma commune](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/)
 
+> [!IMPORTANT]
+> **Vous l'avez installé avant le 31 décembre 2026 ?** Deux délais ont été corrigés, pour la convocation du conseil et pour le budget. **[Mettez votre assistant à jour en deux minutes](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour)** : vos réponses sont gardées. [Ce qui a changé](#est-ce-à-jour-).
+
 [![Guest star : Mistral Vibe, l'IA française. La vedette, c'est la française. Le mode d'emploi peut servir avec d'autres IA. Nous, on a choisi Mistral Vibe.](images/guest-star.webp)](INSTALLATION_MISTRAL_VIBE.md)
 
 > 🟢 **Utilisable dès maintenant.** Il fait un premier jet et se trompe parfois, mais moins que nous… enfin, personne n'a compté : tout se relit avant d'envoyer. La version 3 est récente, les retours de terrain comptent.
