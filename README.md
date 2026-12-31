@@ -1,9 +1,9 @@
 # L'assistant IA des secrétaires de mairie
 
 <p align="center">
-<a href="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/"><img src="https://sandrineanne.github.io/images/boutons/commune.png" width="205" alt="Trouver ma commune, sans compte"></a>
-<a href="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="205" alt="Mettre à jour, pas à pas, sans rien casser"></a>
-<a href="https://sandrineanne.github.io/ecrire/?outil=assistant-mairie"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="205" alt="Poser une question sur une carte postale"></a>
+<a href="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/"><img src="https://sandrineanne.github.io/images/boutons/commune.png" width="200" alt="Trouver ma commune, sans compte"></a>
+<a href="https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="200" alt="Mettre à jour, pas à pas, sans rien casser"></a>
+<a href="https://sandrineanne.github.io/ecrire/?outil=assistant-mairie"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="200" alt="Poser une question sur une carte postale"></a>
 </p>
 
 <p align="center"><b>Première visite ici ?</b> Rien à comprendre, rien à casser, pas de compte à créer. <a href="https://sandrineanne.github.io/premiere-visite/">GitHub, en deux minutes</a></p>
