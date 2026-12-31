@@ -16,8 +16,8 @@ Les fiches couvrent toutes les communes et intercommunalités de France. Elles s
 | Écoles, collèges, lycées | [Annuaire de l'éducation](https://www.data.gouv.fr/datasets/annuaire-de-leducation) | Décembre 2026 |
 | France services | [Structures labellisées](https://www.data.gouv.fr/datasets/liste-des-structures-labellisees-france-services), ANCT | 21 décembre 2026 |
 | Petites villes de demain, Villages d'avenir | [ANCT, sur data.gouv.fr](https://www.data.gouv.fr/) | Août et décembre 2026 |
-| Règles liées à la population | Code général des collectivités territoriales, code de l'urbanisme, code de la sécurité intérieure, sur Légifrance | En vigueur le 22 décembre 2026 |
-| Tribunal administratif compétent | Code de justice administrative, article R. 221-3 | En vigueur le 22 décembre 2026 |
+| Règles liées à la population | Code général des collectivités territoriales, code de l'urbanisme, code de la sécurité intérieure, sur Légifrance | En vigueur le 31 décembre 2026 |
+| Tribunal administratif compétent | Code de justice administrative, article R. 221-3 | En vigueur le 31 décembre 2026 |
 
 Données réutilisées selon la licence de chaque producteur, la Licence Ouverte pour la plupart.
 

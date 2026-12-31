@@ -251,7 +251,7 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 
 | Fichier | Vérifié le | À relire |
 |---|---|---|
-| Mode d'emploi de l'IA (textes de loi, contacts) | 22&nbsp;décembre&nbsp;2026 | Juin 2027 |
+| Mode d'emploi de l'IA et règles de droit des fiches | 31&nbsp;décembre&nbsp;2026 | Juin 2027 |
 | Fiches des communes et intercommunalités | [Voir le bilan](donnees/BILAN.md) | Chaque mois, par le robot |
 | Guide d'installation et parcours en images | 22&nbsp;décembre&nbsp;2026 | Janvier 2027, car Mistral annonce un changement des connecteurs |
 | Guide d'achat | 22&nbsp;décembre&nbsp;2026 | Juin 2027 |
@@ -261,6 +261,11 @@ Oui : Berger-Levrault, CmonIA, Delibia, le projet du Grand Est, Weka. Ils propos
 La version 3 est récente : elle doit encore être éprouvée sur le terrain.
 
 Chaque mois, un robot télécharge les données de l'État, les contrôle et met les nouvelles fiches en ligne.
+
+**Corrigé le 31 décembre 2026**, grâce au signalement d'un utilisateur, puis à une relecture des règles sur Légifrance :
+- **Installation classée** (certains élevages, carrière, méthaniseur…) : si une délibération porte dessus, même une petite commune convoque son conseil 5 jours francs avant, avec une note de synthèse ([L. 2121-12](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031069083)).
+- **Budget** : le projet est envoyé aux élus 12 jours au moins avant la séance, dans toutes les communes ([L. 1612-26](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051731792)).
+- **Plan communal de sauvegarde** : il tient aussi compte du risque informatique depuis le 25 décembre 2026 ([L. 731-3](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000055351020)).
 
 **Vous l'avez déjà installé ?** La fiche collée dans Vibe ne change pas toute seule. [Mettez-la à jour en deux minutes](https://sandrineanne.github.io/Assistant-des-secretaires-de-mairies/#mettre-a-jour) : vos réponses sont gardées.
 
